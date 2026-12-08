@@ -19,7 +19,7 @@ Si apre in due modi, PIN **2512**:
 - tieni premuto l'orologio della barra di stato per 3 secondi;
 - oppure Impostazioni › Informazioni sullo smartphone › tocca 7 volte «Numero build».
 
-Dalla regia: round 1, 2, 3 (portano l'ora a 21:15, 22:30, 23:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 10 ricerche per round, massimo 5 risultati, le app mostrano solo ciò che è stato trovato), foto del poker (opzione B del round 3), PIN di blocco, reset.
+Dalla regia: round 1, 2, 3 (portano l'ora a 21:15, 22:30, 23:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 10 ricerche per round, massimo 5 risultati, le app mostrano solo ciò che è stato trovato), appunto di Dario (opzione B del round 3), video dei calici anche sul telefono di Romina, PIN di blocco, reset.
 
 La guida completa con la mappa degli indizi è in [docs/REGIA.md](docs/REGIA.md) (contiene la soluzione).
 
@@ -28,9 +28,9 @@ La guida completa con la mappa degli indizi è in [docs/REGIA.md](docs/REGIA.md)
 - `tv.html` — il lucchetto della **lettera 12** da proiettare sulla TV: codice **1912**, poi la lettera si scrive da sola.
 - `riserva.html` — la riserva senza rete: schede numerate di tutti i contenuti e indice delle parole, da stampare.
 
-## Foto e vocali veri (facoltativo)
+## Foto, video e vocali
 
-Le foto sono disegnate dall'app. Per usare foto vere basta mettere un file `www/foto/<id>.jpg` con lo stesso id (l'elenco è in docs/REGIA.md); per i vocali `www/audio/<nome>` e il campo `audio` nel messaggio. Ogni push su `main` ricompila l'APK.
+L'app non include foto né filmati: mostra riquadri «da inserire» finché non carichi i file in `www/foto/<id>.jpg` e `www/video/calici-1|2|3.mp4`. L'elenco di cosa serve è in [docs/IMMAGINI.md](docs/IMMAGINI.md). Per i vocali `www/audio/<nome>` e il campo `audio` nel messaggio. Ogni push su `main` ricompila l'APK.
 
 ## Struttura
 
@@ -38,8 +38,8 @@ Le foto sono disegnate dall'app. Per usare foto vere basta mettere un file `www/
 www/            l'app (HTML, CSS, JS, font) — è anche il sito
   js/core.js    sistema: orologio della storia, round, notifiche, ricerca, gesti, regia
   js/apps.js    le app
-  js/foto.js    foto procedurali in SVG
-  data/         contenuti: comune.js (gruppi e chat condivise), romina.js, angelo.js
+  js/foto.js    documenti impaginati e riquadri per le foto da inserire
+  data/         contenuti: comune.js (gruppi e chat condivise), romina.js, angelo.js, extra.js (contorno)
 android/        guscio Android (WebView a tutto schermo)
 .github/        compilazione dell'APK e pubblicazione del sito
 ```

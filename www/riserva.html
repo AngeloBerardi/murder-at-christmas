@@ -40,8 +40,10 @@ function render(tel) {
   idx.forEach((e, n) => {
     const num = (tel === 'romina' ? 'R' : 'A') + String(n + 1).padStart(3, '0');
     const testo = e.it.testo || e.it.tr || (e.it.voce && e.it.voce.tr) || e.sotto || '';
-    const kw = (e.it.kw || '').trim();
-    html += `<div class="scheda r${e.it.round || 1}"><div class="n">${num}<small>round ${e.it.round || 1}</small></div><div><div class="t">${APPN[e.app] || e.app} · ${esc(e.titolo)}</div><div class="m">${e.it._t ? SYS.F.completa(e.it._t) : ''}${e.it.da && e.it.da !== 'me' && typeof e.it.da === 'string' ? ' · da ' + esc(SYS.nomeDi(e.it.da)) : e.it.da === 'me' ? ' · inviato' : ''}</div><div class="x">${esc(testo).slice(0, 600)}</div>${kw ? `<div class="k">Parole chiave: ${esc(kw)}</div>` : ''}</div></div>`;
+    const kwR = Object.entries(e.it.kwR || {});
+    const kw = [e.it.kw || '', ...kwR.map(x => x[1])].join(' ').trim();
+    const kwTesto = [(e.it.kw || '').trim(), ...kwR.map(x => `(dal round ${x[0]}) ${x[1]}`)].join(' ').trim();
+    html += `<div class="scheda r${e.it.round || 1}"><div class="n">${num}<small>round ${e.it.round || 1}</small></div><div><div class="t">${APPN[e.app] || e.app} · ${esc(e.titolo)}</div><div class="m">${e.it._t ? SYS.F.completa(e.it._t) : ''}${e.it.da && e.it.da !== 'me' && typeof e.it.da === 'string' ? ' · da ' + esc(SYS.nomeDi(e.it.da)) : e.it.da === 'me' ? ' · inviato' : ''}</div><div class="x">${esc(testo).slice(0, 600)}</div>${kwTesto ? `<div class="k">Parole chiave: ${esc(kwTesto)}</div>` : ''}</div></div>`;
     (kw + ' ' + e.titolo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)).forEach(w => { (parole[w] = parole[w] || new Set()).add(num); });
   });
   html += `</div><h2>Indice delle parole · ${D.proprietario.breve}</h2><table><tr><th>Parola</th><th>Schede</th></tr>${Object.keys(parole).sort().map(w => `<tr><td>${w}</td><td>${[...parole[w]].join(', ')}</td></tr>`).join('')}</table>`;

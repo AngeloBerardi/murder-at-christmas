@@ -8,8 +8,8 @@
   const sym = (n, f) => `<span class="sym${f ? ' f' : ''}">${n}</span>`;
 
   /* ---------- stato persistente ---------- */
-  const KEY = 'mac-telefono-v1';
-  const DEF = { tel: null, round: 1, inizio: {}, modo: 'libero', limite: 10, ricerche: {}, rivelati: [], letti: {}, opz: { oraViva: true, fotoPoker: false, pin: '' }, viste: {}, ultimoTick: null, sbloccato: false };
+  const KEY = 'mac-telefono-v2';
+  const DEF = { tel: null, round: 1, inizio: {}, modo: 'libero', limite: 10, ricerche: {}, rivelati: [], letti: {}, opz: { oraViva: true, appuntoDario: false, videoRomina: false, pin: '' }, viste: {}, ultimoTick: null, sbloccato: false };
   let S;
   try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); S.opz = Object.assign({}, DEF.opz, S.opz); } catch (e) { S = { ...DEF }; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
@@ -90,8 +90,10 @@
   }
 
   /* ---------- ricerca globale ---------- */
+  // parole chiave: quelle fisse più quelle che si aggiungono col round (es. il video che diventa leggibile)
+  function kwDi(it) { let k = it.kw || ''; if (it.kwR) for (const r in it.kwR) if (+r <= S.round) k += ' ' + it.kwR[r]; return k; }
   function indice() {
-    const out = [], add = (app, k, titolo, sotto, testo, it, apri, ic) => out.push({ app, k, titolo, sotto, testo: norm(testo + ' ' + (it.kw || '')), kw: norm(it.kw || ''), it, apri, ic });
+    const out = [], add = (app, k, titolo, sotto, testo, it, apri, ic) => out.push({ app, k, titolo, sotto, testo: norm(testo + ' ' + kwDi(it)), kw: norm(kwDi(it)), it, apri, ic });
     D.chat.forEach(c => c.msg.forEach((m, i) => add('wazzapp', m._k, chatNome(c), (m.da === 'me' ? 'Tu: ' : c.gruppo ? nomeDi(m.da).split(' ')[0] + ': ' : '') + (m.testo || (m.voce ? 'Messaggio vocale' : 'Foto')), [m.testo, m.voce && m.voce.tr, m.foto && fotoTesto(m.foto), chatNome(c), m.da !== 'me' ? nomeDi(m.da) : ''].join(' '), m, { app: 'wazzapp', chat: c.id, msg: i }, 'chat')));
     if (D.segnale) D.segnale.msg.forEach((m, i) => add('segnale', m._k, D.segnale.nome, (m.da === 'me' ? 'Tu: ' : '') + m.testo, m.testo + ' ' + D.segnale.nome, m, { app: 'segnale', msg: i }, 'lock'));
     D.sms.forEach(c => c.msg.forEach((m, i) => add('messaggi', m._k, nomeDi(c.id), m.testo, m.testo + ' ' + nomeDi(c.id), m, { app: 'messaggi', chat: c.id, msg: i }, 'sms')));
@@ -113,7 +115,7 @@
     if (D.casa) D.casa.registro.forEach(r => add('casa', r._k, r.testo, F.completa(r._t), r.testo, r, { app: 'casa' }, 'home'));
     return out;
   }
-  function fotoTesto(id) { const f = D.foto.find(x => x.id === id); if (!f) return ''; const p = f.p || {}; return [f.didascalia, f.luogo, f.kw, p.testo, p.titolo, p.negozio, (p.righe || []).join ? (p.righe || []).map(r => Array.isArray(r) ? r.join(' ') : r).join(' ') : '', (p.lato1 || []).join(' '), (p.lato2 || []).join(' '), (p.nomi || []).join(' '), p.nota1, p.nota2, p.insegna, p.scritta].filter(Boolean).join(' '); }
+  function fotoTesto(id) { const f = D.foto.find(x => x.id === id); if (!f) return ''; const p = f.p || {}; return [f.didascalia, f.luogo, kwDi(f), p.testo, p.titolo, p.negozio, (p.righe || []).join ? (p.righe || []).map(r => Array.isArray(r) ? r.join(' ') : r).join(' ') : '', (p.lato1 || []).join(' '), (p.lato2 || []).join(' '), (p.nomi || []).join(' '), p.nota1, p.nota2, p.insegna, p.scritta].filter(Boolean).join(' '); }
   function cerca(q, max) {
     const parole = norm(q).split(/\s+/).filter(w => w.length > 1);
     if (!parole.length) return [];
@@ -139,7 +141,7 @@
     D.chiamate.forEach(c => { if (c.tipo === 'persa' && inRange(c)) nuove.push({ id: c._k, app: 'telefono', titolo: 'Chiamata persa', testo: nomeDi(c.con), t: c._t, apri: { app: 'telefono' } }); });
     D.mail.forEach(m => { if (m.cartella === 'inbox' && inRange(m) && (!morte || m._t > morte)) nuove.push({ id: m._k, app: 'mail', titolo: m.da.nome, testo: m.ogg, t: m._t, apri: { app: 'mail', id: m.id } }); });
     D.eventi.forEach(e => { if (e.avviso && inRange(e)) nuove.push({ id: e._k, app: 'calendario', titolo: e.titolo, testo: F.hm(e._t) + (e.luogo ? ' · ' + e.luogo : ''), t: e._t, apri: { app: 'calendario', id: e._k } }); });
-    D.avvisi.forEach(e => { if (inRange(e)) nuove.push({ id: e._k, app: e.app, titolo: e.titolo, testo: e.testo, t: e._t, apri: e.apri || { app: e.app } }); });
+    D.avvisi.forEach(e => { if (!e.round && inRange(e)) nuove.push({ id: e._k, app: e.app, titolo: e.titolo, testo: e.testo, t: e._t, apri: e.apri || { app: e.app } }); });
     if (D.insta) D.insta.notifiche.forEach(e => { if (inRange(e)) nuove.push({ id: e._k, app: 'insta', titolo: 'Instaframe', testo: e.testo, t: e._t, apri: { app: 'insta' } }); });
     return nuove;
   }
@@ -151,7 +153,8 @@
     D.mail.forEach(m => add('mail', m)); D.note.forEach(m => add('note', m)); D.foto.forEach(m => add('foto', m)); D.registratore.forEach(m => add('registratore', m));
     D.eventi.forEach(m => add('calendario', m)); D.file.forEach(m => add('file', m));
     const T = { segnale: ['Segnale', 'messaggi da leggere'], wazzapp: ['Backup delle chat ripristinato', 'nuovi messaggi recuperati'], messaggi: ['Messaggi sincronizzati', 'nuovi messaggi'], mail: ['Sincronizzazione completata', 'nuove email scaricate'], note: ['Note sincronizzate', 'note ripristinate dal backup'], foto: ['Backup completato', 'elementi ripristinati dalla Cartella protetta'], registratore: ['Registrazioni', 'registrazioni recuperate'], calendario: ['Calendario sincronizzato', 'eventi aggiornati'], file: ['Download', 'file recuperati'] };
-    return Object.entries(per).map(([app, n]) => ({ id: 'r' + r + app, app, titolo: T[app][0], testo: n + ' ' + T[app][1], t: ora(), apri: { app } }));
+    const proprie = D.avvisi.filter(a => a.round === r).map(a => ({ id: a._k, app: a.app, titolo: a.titolo, testo: a.testo, t: ora(), apri: a.apri || { app: a.app } }));
+    return [...proprie, ...Object.entries(per).map(([app, n]) => ({ id: 'r' + r + app, app, titolo: T[app][0], testo: n + ' ' + T[app][1], t: ora(), apri: { app } }))];
   }
 
   /* ---------- app: registro e icone ---------- */
@@ -201,53 +204,189 @@
   const euro = n => (n < 0 ? '−' : '+') + ' ' + Math.abs(n).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
   /* ---------- finestre e navigazione ---------- */
-  const stack = []; // finestre aperte [{app, el, schermate:[]}]
+  const stack = [];          // finestre visibili [{app, el, schermate:[]}], l'ultima è in primo piano
+  const vive = new Map();    // app lasciate in memoria (si riaprono dov'erano)
+  let recenti = [];          // ordine delle app recenti
+  const EASE = 'cubic-bezier(.2,0,0,1)', EASE_IN = 'cubic-bezier(.3,0,.8,.15)', EASE_OUT = 'cubic-bezier(.05,.7,.1,1)';
+  const W = () => $('#device').clientWidth, H = () => $('#device').clientHeight;
+  function rettIcona(id) {
+    if (!id) return null;
+    const d = $('#device').getBoundingClientRect();
+    const sorgenti = $('#drawer').classList.contains('open') ? '#drawer' : '#home';
+    const el = $$(`${sorgenti} .app-ic[data-app="${id}"] .ico`).find(i => { const r = i.getBoundingClientRect(); return r.width && r.left >= d.left - 2 && r.right <= d.right + 2; });
+    if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height };
+  }
+  // fotogramma in cui la finestra a tutto schermo coincide con il rettangolo dell'icona
+  function versoIcona(r) {
+    const w = W(), hh = H(); r = r || { x: w * .36, y: hh * .42, w: w * .28, h: w * .28 };
+    const s = r.w / w, ch = r.h / s, top = (hh - ch) / 2;
+    return { transform: `translate(${r.x}px, ${r.y - top * s}px) scale(${s})`, clipPath: `inset(${top}px 0px ${top}px 0px round ${Math.min(ch, w) / 2}px)` };
+  }
+  const PIENO = { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px 0px 0px round 0px)' };
+  function sfondoHome(indietroAnim) {
+    const k = [{ transform: 'scale(.9)', opacity: .55 }, { transform: 'scale(1)', opacity: 1 }];
+    $('#home').animate(indietroAnim ? k : k.slice().reverse(), { duration: 360, easing: EASE_OUT });
+  }
+  function splash(el, id, entra) {
+    const s = h(`<div class="splash">${icona(id)}</div>`); el.appendChild(s);
+    const a = s.animate(entra ? [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .25 }, { opacity: 0, offset: 1 }] : [{ opacity: 0, offset: 0 }, { opacity: 1, offset: .7 }, { opacity: 1 }], { duration: entra ? 380 : 300, fill: 'forwards' });
+    if (entra) a.onfinish = () => s.remove(); return s;
+  }
+  function ricorda(id) { if (id === 'regia') return; recenti = [id, ...recenti.filter(x => x !== id)].slice(0, 7); }
+  // toglie una finestra dallo schermo tenendola in memoria
+  function parcheggia(win) {
+    win.el.getAnimations().forEach(a => a.cancel()); win.el.querySelectorAll('.splash').forEach(x => x.remove());
+    win.el.style.transform = ''; win.el.style.clipPath = ''; win.el.style.borderRadius = '';
+    win.el.querySelectorAll('video').forEach(v => v.pause());
+    win.el.remove(); if (win.app !== 'regia') vive.set(win.app, win);
+  }
+  function dimentica() { vive.clear(); recenti = []; }
   function apriApp(id, opz = {}, origine) {
     if (!APPS[id] || (APPS[id].se && !APPS[id].se())) return toast('App non disponibile');
-    chiudiTendina(); chiudiCassetto();
-    while (stack.length) { const w = stack.pop(); w.el.remove(); }
-    const el = h(`<div class="appwin ${APPS[id].cls || ''}"></div>`);
-    if (origine) { const r = origine.getBoundingClientRect(), d = $('#device').getBoundingClientRect(); el.style.setProperty('--ox', (r.left + r.width / 2 - d.left) + 'px'); el.style.setProperty('--oy', (r.top + r.height / 2 - d.top) + 'px'); }
-    $('#apps').appendChild(el);
-    const win = { app: id, el, schermate: [] };
-    stack.push(win);
+    const daHome = !stack.length || !!origine || $('#drawer').classList.contains('open');
+    const rett = origine && origine.querySelector('.ico') ? (() => { const r = origine.querySelector('.ico').getBoundingClientRect(), d = $('#device').getBoundingClientRect(); return { x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height }; })() : rettIcona(id);
+    chiudiTendina(); chiudiRecenti(false);
+    const deep = Object.keys(opz).some(k => !['app'].includes(k));
+    let win = (!deep && S.modo === 'libero') ? vive.get(id) : null;
+    vive.delete(id);
+    if (daHome) { while (stack.length) parcheggia(stack.pop()); }
+    else { const i = stack.findIndex(w => w.app === id); if (i >= 0) stack.splice(i, 1)[0].el.remove(); }
+    const nuova = !win;
+    if (nuova) win = { app: id, el: h(`<div class="appwin ${APPS[id].cls || ''}"></div>`), schermate: [] };
+    $('#apps').appendChild(win.el); stack.push(win); ricorda(id);
     barre(APPS[id].chiara);
-    APPS[id].apri(win, opz);
+    if (nuova) APPS[id].apri(win, opz);
+    if (daHome) {
+      win.el.animate([versoIcona(rett), PIENO], { duration: 420, easing: EASE_OUT }); splash(win.el, id, true); sfondoHome(false);
+    } else win.el.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: 340, easing: EASE_OUT });
+    setTimeout(() => { if (stack.includes(win)) { $('#drawer').classList.remove('open'); $('#drawer').style.transform = ''; } }, 430);
   }
-  // una schermata dentro l'app: render(el) disegna; push anima
+  // una schermata dentro l'app
   function schermata(win, html, anim = true) {
-    const el = h(`<div class="scr${anim && win.schermate.length ? ' push' : ''}">${html}</div>`);
+    const prima = win.schermate[win.schermate.length - 1];
+    const el = h(`<div class="scr">${html}</div>`);
     win.el.appendChild(el); win.schermate.push(el);
+    if (anim && prima && !win.fermo && stack.includes(win)) {
+      el.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: 340, easing: EASE_OUT });
+      prima.animate([{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: 'translateX(-22%)', filter: 'brightness(.55)' }], { duration: 340, easing: EASE_OUT });
+    }
     el.querySelectorAll('[data-back]').forEach(b => b.onclick = indietro);
     FOTO_REALI(el);
     return el;
   }
+  // ridisegna la schermata in primo piano senza animazione e senza perdere la posizione
+  function ridisegna(win, fn) {
+    const vecchia = win.schermate[win.schermate.length - 1];
+    const pos = vecchia ? [...vecchia.querySelectorAll('.body,.msgs')].map(e => e.scrollTop) : [];
+    win.fermo = true; if (vecchia) { win.schermate.pop(); vecchia.remove(); }
+    fn(); win.fermo = false;
+    const nuova = win.schermate[win.schermate.length - 1];
+    if (nuova) nuova.querySelectorAll('.body,.msgs').forEach((e, i) => { e.scrollTop = pos[i] || 0; });
+  }
+  // porta un elemento al centro scorrendo solo il suo contenitore (scrollIntoView sposterebbe tutto il telefono)
+  function centra(el) {
+    const box = el && el.closest('.body,.msgs,.list'); if (!box) return;
+    const a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    box.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+  }
   function indietro() {
     if ($('.pinpad')) return;
+    if ($('#recents').classList.contains('open')) return chiudiRecenti(true);
     if ($('#shade').classList.contains('open')) return chiudiTendina();
-    if ($('#drawer').classList.contains('open')) return chiudiCassetto();
     const w = stack[stack.length - 1];
-    if (!w) return;
+    if (!w) { if ($('#drawer').classList.contains('open')) chiudiCassetto(); return; }
     const top = w.el.lastElementChild;
-    if (top && top.dataset.overlay) { top.remove(); const s = w.el.querySelector('.scrim'); if (s) s.remove(); return; }
+    if (top && top.dataset.overlay) { if (top.chiudi) top.chiudi(); else { top.remove(); const s = w.el.querySelector('.scrim'); if (s) s.remove(); } return; }
     if (w.schermate.length > 1) {
-      const el = w.schermate.pop(); el.classList.add('pop'); setTimeout(() => el.remove(), 220);
+      const el = w.schermate.pop(); el.style.pointerEvents = 'none'; el.style.zIndex = 2;
+      el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: 280, easing: EASE, fill: 'forwards' }).onfinish = () => el.remove();
       const cur = w.schermate[w.schermate.length - 1]; if (cur._onshow) cur._onshow();
+      const ora_ = w.schermate[w.schermate.length - 1];
+      ora_.animate([{ transform: 'translateX(-22%)', filter: 'brightness(.55)' }, { transform: 'translateX(0)', filter: 'brightness(1)' }], { duration: 280, easing: EASE });
       return;
+    }
+    if (stack.length > 1) {
+      stack.pop(); w.el.style.pointerEvents = 'none';
+      w.el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], { duration: 280, easing: EASE }).onfinish = () => parcheggia(w);
+      barre(APPS[stack[stack.length - 1].app].chiara); return;
     }
     home();
   }
-  function home() {
-    chiudiTendina(); chiudiCassetto();
-    const w = stack.pop(); if (w) { w.el.classList.add('closing'); setTimeout(() => w.el.remove(), 250); }
-    barre(false); aggiornaHome();
+  function home(da) {
+    chiudiTendina(); chiudiRecenti(false);
+    if ($('#drawer').classList.contains('open') && !stack.length) return chiudiCassetto();
+    $('#drawer').classList.remove('open'); $('#drawer').style.transform = '';
+    const w = stack.pop();
+    while (stack.length) parcheggia(stack.shift());
+    barre(false);
+    if (!w) { vaiPagina(0); return; }
+    aggiornaHome();
+    w.el.style.pointerEvents = 'none';
+    splash(w.el, w.app, false); sfondoHome(true);
+    w.el.animate([da || PIENO, versoIcona(rettIcona(w.app))], { duration: 340, easing: EASE, fill: 'forwards' }).onfinish = () => { if (!stack.includes(w)) { parcheggia(w); w.el.style.pointerEvents = ''; } };
+    w.el.style.transform = '';
+  }
+  /* ---------- app recenti ---------- */
+  function apriRecenti() {
+    const R = $('#recents');
+    const attiva = stack[stack.length - 1];
+    while (stack.length) parcheggia(stack.pop());
+    $('#drawer').classList.remove('open'); chiudiTendina(); barre(false);
+    const lista = recenti.filter(id => vive.has(id)).reverse();
+    R.innerHTML = lista.length ? `<div class="rc-strip">${lista.map(id => `<div class="rc" data-app="${id}"><div class="rc-h">${iconaPiccola(id)}<span>${esc(NOMI[id] || 'Cerca')}</span></div><div class="rc-v"></div></div>`).join('')}</div><button class="rc-clear">Cancella tutto</button>` : '<div class="rc-empty">Nessun elemento recente</div>';
+    R.classList.add('open');
+    const scala = .68;
+    $$('.rc', R).forEach(c => {
+      const win = vive.get(c.dataset.app), v = $('.rc-v', c);
+      v.style.width = W() * scala + 'px'; v.style.height = H() * scala + 'px';
+      const guscio = h(`<div class="rc-shell" style="width:${W()}px;height:${H()}px;transform:scale(${scala})"></div>`);
+      guscio.appendChild(win.el); v.appendChild(guscio);
+      win.el.querySelectorAll('.body,.msgs').forEach(e => { if (e._pos != null) e.scrollTop = e._pos; });
+      let y0 = null, x0, dy = 0;
+      c.onpointerdown = e => { y0 = e.clientY; x0 = e.clientX; dy = 0; };
+      c.onpointermove = e => { if (y0 == null) return; dy = e.clientY - y0; if (dy < -10 && Math.abs(dy) > Math.abs(e.clientX - x0)) { c.style.transform = `translateY(${dy}px)`; c.style.opacity = 1 + dy / 500; } };
+      c.onpointercancel = () => { y0 = null; c.style.transform = ''; c.style.opacity = ''; };
+      c.onpointerup = e => {
+        if (y0 == null) return; const mosso = Math.hypot(e.clientX - x0, e.clientY - y0); y0 = null;
+        if (dy < -120) { c.animate([{ transform: c.style.transform }, { transform: `translateY(-${H()}px)`, opacity: 0 }], { duration: 220, easing: EASE_IN }).onfinish = () => { const id = c.dataset.app; recenti = recenti.filter(x => x !== id); vive.delete(id); c.remove(); if (!$$('.rc', R).length) chiudiRecenti(true); }; return; }
+        c.style.transform = ''; c.style.opacity = '';
+        if (mosso < 8) riapri(c.dataset.app, $('.rc-v', c));
+      };
+    });
+    const strip = $('.rc-strip', R); if (strip) strip.scrollLeft = 1e5;
+    const clr = $('.rc-clear', R); if (clr) clr.onclick = () => { dimentica(); chiudiRecenti(true); };
+    R.onclick = e => { if (e.target === R || e.target.classList.contains('rc-strip') || e.target.classList.contains('rc-empty')) chiudiRecenti(true); };
+    R.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+    if (attiva) { const c = R.querySelector(`.rc[data-app="${attiva.app}"] .rc-v`); c && c.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 320, easing: EASE_OUT }); }
+  }
+  function riapri(id, v) {
+    const win = vive.get(id); if (!win) return;
+    const r = v.getBoundingClientRect(), d = $('#device').getBoundingClientRect();
+    const s = r.width / W();
+    vive.delete(id); $('#recents').classList.remove('open');
+    $('#apps').appendChild(win.el); $('#recents').innerHTML = ''; stack.push(win); ricorda(id); barre(APPS[id].chiara);
+    win.el.animate([{ transform: `translate(${r.left - d.left}px, ${r.top - d.top}px) scale(${s})`, borderRadius: '40px' }, { transform: 'translate(0px,0px) scale(1)', borderRadius: '0px' }], { duration: 340, easing: EASE_OUT });
+  }
+  function chiudiRecenti(versoHome) {
+    const R = $('#recents'); if (!R || !R.classList.contains('open')) return;
+    $$('.rc', R).forEach(c => { const w = vive.get(c.dataset.app); if (w) w.el.remove(); });
+    R.classList.remove('open'); R.innerHTML = '';
+    if (versoHome) { aggiornaHome(); sfondoHome(true); }
   }
   function overlay(win, html, cls = 'sheet') {
     const scrim = h('<div class="scrim"></div>'), el = h(`<div class="${cls}" data-overlay="1">${html}</div>`);
-    const chiudi = () => { scrim.remove(); el.remove(); };
-    scrim.onclick = chiudi; win.el.append(scrim, el); FOTO_REALI(el); el.chiudi = chiudi; return el;
+    let chiuso = false;
+    const chiudi = () => {
+      if (chiuso) return; chiuso = true; delete el.dataset.overlay; el.style.pointerEvents = scrim.style.pointerEvents = 'none';
+      scrim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
+      el.animate(cls === 'sheet' ? [{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: EASE_IN, fill: 'forwards' }).onfinish = () => { scrim.remove(); el.remove(); };
+    };
+    scrim.onclick = chiudi; win.el.append(scrim, el); FOTO_REALI(el); el.chiudi = chiudi;
+    scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    const inp = el.querySelector('input'); if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const ok = el.querySelector('[data-ok]'); ok && ok.click(); } });
+    return el;
   }
-  window.__back = () => { if (stack.length || $('#shade').classList.contains('open') || $('#drawer').classList.contains('open')) { indietro(); return true; } return false; };
+  window.__back = () => { if (stack.length || $('#shade').classList.contains('open') || $('#drawer').classList.contains('open') || $('#recents').classList.contains('open')) { indietro(); return true; } return false; };
 
   /* ---------- foto vere opzionali ---------- */
   const reali = {};
@@ -284,9 +423,6 @@
 <div class="bottom"><div class="fp">${sym('fingerprint')}</div><div class="hint">Scorri verso l'alto per sbloccare</div></div>
 <div class="owner">${esc(D.proprietario.lockInfo || '')}</div>`;
     $$('.ncard', el).forEach(b => b.onclick = () => apriNotifica(b.dataset.n));
-    let y0 = null;
-    el.onpointerdown = e => { y0 = e.clientY; };
-    el.onpointerup = e => { if (y0 != null && y0 - e.clientY > 60) sblocca(); y0 = null; };
     $('.fp', el).onclick = () => sblocca();
   }
   let dopoSblocco = null;
@@ -308,55 +444,102 @@
     }
     S.sbloccato = true; save(); $('#lock').classList.add('gone'); aggiornaHome(); cb && setTimeout(cb, 200);
   }
-  function blocca() { S.sbloccato = false; save(); while (stack.length) stack.pop().el.remove(); chiudiTendina(); chiudiCassetto(); lockScreen(); $('#lock').classList.remove('gone'); barre(false); }
+  function blocca() { S.sbloccato = false; save(); chiudiRecenti(false); while (stack.length) parcheggia(stack.pop()); chiudiTendina(); chiudiCassetto(); pagina = 0; lockScreen(); $('#lock').classList.remove('gone'); barre(false); }
 
   function appIc(id, etichetta = true) {
     const b = badge(id);
     return `<button class="app-ic" data-app="${id}"><div class="wrap">${icona(id)}${b ? `<span class="badge">${b > 99 ? '99+' : b}</span>` : ''}</div>${etichetta ? `<span class="lbl">${NOMI[id]}</span>` : ''}</button>`;
   }
   function elencoApp() { return Object.keys(NOMI).filter(a => APPS[a] && (!APPS[a].se || APPS[a].se())); }
+  const DOCK = ['telefono', 'messaggi', 'wazzapp', 'browser', 'fotocamera'];
+  let pagina = 0;
+  function vaiPagina(p) {
+    pagina = Math.max(0, Math.min(1, p));
+    const el = $('#home .pages'); if (!el) return;
+    el.style.transition = ''; el.style.transform = `translateX(${-pagina * 100}%)`;
+    $$('#home .dots i').forEach((i, n) => i.classList.toggle('on', n === pagina));
+  }
+  function widgets(n) {
+    const prossimi = D.eventi.filter(e => (e.round || 1) <= S.round && e._t > n && !e.tutto).sort((a, b) => a._t - b._t).slice(0, 3);
+    const anno = D.foto.filter(f => vis(f) && !f.video && !f.cartella && f._t < P('2026-09-01 00:00') && !['documento', 'schermata', 'tabella'].includes(f.tipo)).sort((a, b) => b._t - a._t)[0];
+    return `<div class="wg-row"><button class="wg wg-clock" data-app="orologio"><b>${p2(n.getHours())}<br>${p2(n.getMinutes())}</b></button>
+<button class="wg wg-meteo" data-app="meteo">${sym('partly_cloudy_night', 1)}<b>${D.meteo ? D.meteo.ora : 3}°</b><span>Roma · poco nuvoloso</span></button></div>
+<button class="wg wg-cal" data-app="calendario"><span class="wg-t">${F.data(n)}</span>${prossimi.length ? prossimi.map(e => `<span class="wg-ev"><i style="background:${e.col || 'var(--acc)'}"></i><span>${esc(e.titolo)}<small>${F.data(e._t)} · ${F.hm(e._t)}</small></span></span>`).join('') : '<span class="wg-ev">Nessun evento in programma</span>'}</button>
+${anno ? `<button class="wg wg-foto" data-ricordo="${anno.id}">${FOTO.img(anno)}<span>Ricordi · ${F.completa(anno._t).split(',')[0]}</span></button>` : ''}`;
+  }
   function aggiornaHome() {
     const n = ora(), el = $('#home'), ev = D.eventi.filter(e => vis(e) || ((e.round || 1) <= S.round && e._t > n)).filter(e => e._t > n && e._t - n < 6 * 36e5).sort((a, b) => a._t - b._t)[0];
-    const grid = D.home || ['mail', 'calendario', 'foto', 'mappe', 'insta', 'note', 'musica', 'banca', 'orologio', 'meteo', 'shop', 'impostazioni'];
-    const dock = ['telefono', 'messaggi', 'wazzapp', 'browser', 'fotocamera'];
+    const grid = (D.home || ['mail', 'calendario', 'foto', 'mappe', 'insta', 'note', 'musica', 'banca', 'orologio', 'meteo', 'shop', 'impostazioni']).filter(a => APPS[a] && (!APPS[a].se || APPS[a].se()));
+    const altre = elencoApp().filter(a => !grid.includes(a) && !DOCK.includes(a) && a !== 'regia').slice(0, 8);
     el.innerHTML = `<div class="wall" style="${D.tema.sfondo}"></div>
-<div class="glance"><div class="d">${F.data(n)}</div><div class="w">${sym('partly_cloudy_night')} ${D.meteo ? D.meteo.ora : 3}°C · Roma</div>${ev ? `<div class="ev">${sym('event')} ${esc(ev.titolo)} · ${F.hm(ev._t)}</div>` : ''}</div>
-<div class="grid">${grid.filter(a => APPS[a]).map(a => appIc(a)).join('')}</div>
-<div class="dots"><i class="on"></i><i></i></div>
-<div class="dock">${dock.map(a => appIc(a, false)).join('')}</div>
+<div class="pages" style="transform:translateX(${-pagina * 100}%)">
+<section class="pag"><div class="glance"><div class="d">${F.data(n)}</div><div class="w">${sym('partly_cloudy_night')} ${D.meteo ? D.meteo.ora : 3}°C · Roma</div>${ev ? `<div class="ev">${sym('event')} ${esc(ev.titolo)} · ${F.hm(ev._t)}</div>` : ''}</div>
+<div class="grid">${grid.map(a => appIc(a)).join('')}</div></section>
+<section class="pag due"><div class="wgs">${widgets(n)}</div><div class="grid">${altre.map(a => appIc(a)).join('')}</div></section></div>
+<div class="dots"><i class="${pagina ? '' : 'on'}"></i><i class="${pagina ? 'on' : ''}"></i></div>
+<div class="dock">${DOCK.map(a => appIc(a, false)).join('')}</div>
 <button class="gsearch"><span class="g"></span><span class="t">Cerca nel telefono</span><span class="ic">${sym('mic')}</span><span class="ic">${sym('center_focus_weak')}</span></button>`;
     $$('.app-ic', el).forEach(b => b.onclick = () => apriApp(b.dataset.app, {}, b));
+    $$('.wg[data-app]', el).forEach(b => b.onclick = () => apriApp(b.dataset.app));
+    $$('[data-ricordo]', el).forEach(b => b.onclick = () => apriApp('foto', { id: b.dataset.ricordo }));
     $('.gsearch', el).onclick = () => apriApp('cerca');
+    FOTO_REALI(el);
   }
-  function apriCassetto() {
+  /* ---------- cassetto ---------- */
+  function riempiCassetto() {
     const el = $('#drawer'); const lista = elencoApp().sort((a, b) => NOMI[a].localeCompare(NOMI[b]));
-    el.innerHTML = `<div class="ds">${sym('search')}<input placeholder="Cerca app"></div><div class="list"><div class="grid">${lista.map(a => appIc(a)).join('')}</div></div>`;
+    const sugg = [...recenti, ...DOCK].filter((a, i, v) => NOMI[a] && v.indexOf(a) === i).slice(0, 4);
+    el.innerHTML = `<div class="ds">${sym('search')}<input placeholder="Cerca app"></div><div class="list"><div class="grid sugg">${sugg.map(a => appIc(a)).join('')}</div><div class="grid tutte">${lista.map(a => appIc(a)).join('')}</div></div>`;
     $$('.app-ic', el).forEach(b => b.onclick = () => apriApp(b.dataset.app, {}, b));
-    $('input', el).oninput = e => { const q = norm(e.target.value); $$('.app-ic', el).forEach(b => b.style.display = norm(NOMI[b.dataset.app]).includes(q) ? '' : 'none'); };
-    el.classList.add('open');
+    $('input', el).oninput = e => { const q = norm(e.target.value); $('.sugg', el).style.display = q ? 'none' : ''; $$('.tutte .app-ic', el).forEach(b => b.style.display = norm(NOMI[b.dataset.app]).includes(q) ? '' : 'none'); };
   }
-  function chiudiCassetto() { $('#drawer').classList.remove('open'); }
-  function apriTendina() {
+  function apriCassetto() { const el = $('#drawer'); if (!el.classList.contains('open')) riempiCassetto(); el.style.transition = ''; el.style.transform = ''; el.classList.add('open'); }
+  function chiudiCassetto() { const el = $('#drawer'); el.style.transition = ''; el.style.transform = ''; el.classList.remove('open'); const i = $('input', el); i && i.blur(); }
+
+  /* ---------- tendina ---------- */
+  const TILE = [
+    ['net', 'wifi', 'Internet', 'Casa Ada 5G'], ['bt', 'bluetooth', 'Bluetooth', ''], ['torcia', 'flashlight_on', 'Torcia', ''], ['dnd', 'do_not_disturb_on', 'Non disturbare', ''],
+  ];
+  const tiles = { net: true, bt: false, torcia: false, dnd: false };
+  let luce = 1;
+  function riempiTendina() {
     const el = $('#shade'), n = ora();
     el.innerHTML = `<div class="qhead"><div><div class="big">${F.hm(n)}</div><div>${F.data(n)}</div></div><div style="display:flex;gap:4px"><button class="ib" data-q="set">${sym('settings')}</button><button class="ib" data-q="lock">${sym('power_settings_new')}</button></div></div>
-<div class="tiles"><button class="tile on">${sym('wifi', 1)}<div><div class="t1">Internet</div><div class="t2">Casa Ada 5G</div></div></button><button class="tile">${sym('bluetooth')}<div><div class="t1">Bluetooth</div><div class="t2">Off</div></div></button>
-<button class="tile">${sym('flashlight_on')}<div><div class="t1">Torcia</div></div></button><button class="tile on">${sym('do_not_disturb_on', 1)}<div><div class="t1">Non disturbare</div><div class="t2">Off</div></div></button></div>
-<div class="bright"><i>${sym('brightness_medium')}</i></div>
+<div class="tiles">${TILE.map(t => `<button class="tile ${tiles[t[0]] ? 'on' : ''}" data-tile="${t[0]}">${sym(t[1], tiles[t[0]])}<div><div class="t1">${t[2]}</div><div class="t2">${t[3] || (tiles[t[0]] ? 'On' : 'Off')}</div></div></button>`).join('')}</div>
+<div class="bright"><i style="right:${(1 - luce) * 100}%">${sym('brightness_medium')}</i></div>
 <div class="nlist">${notifiche.length ? notifiche.map(ncard).join('') : '<div class="empty" style="padding:30px">Nessuna notifica</div>'}</div>
-<div class="nact"><button data-q="gest">Gestisci</button><button data-q="clr">Cancella tutto</button></div>`;
-    el.classList.add('open');
-    $$('.ncard', el).forEach(b => b.onclick = () => apriNotifica(b.dataset.n));
-    $$('.tile', el).forEach(b => b.onclick = () => b.classList.toggle('on'));
-    el.querySelector('[data-q=clr]').onclick = () => { notifiche = []; salvaNot(); apriTendina(); aggiornaTutto(); };
+<div class="nact"><button data-q="gest">Gestisci</button><button data-q="clr">Cancella tutto</button></div><div class="maniglia"></div>`;
+    $$('.ncard', el).forEach(b => { b.onclick = () => apriNotifica(b.dataset.n); scorriVia(b, () => { notifiche = notifiche.filter(x => x.id !== b.dataset.n); (S.viste.chiuse = S.viste.chiuse || []).push(b.dataset.n); salvaNot(); statusBar(); b.remove(); }); });
+    $$('.tile', el).forEach(b => b.onclick = () => { const k = b.dataset.tile; tiles[k] = !tiles[k]; b.classList.toggle('on', tiles[k]); if (k !== 'net') $('.t2', b).textContent = tiles[k] ? 'On' : 'Off'; if (k === 'torcia') toast(tiles[k] ? 'Torcia accesa' : 'Torcia spenta'); });
+    const bar = $('.bright', el);
+    const regola = e => { const r = bar.getBoundingClientRect(); luce = Math.max(.12, Math.min(1, (e.clientX - r.left) / r.width)); $('i', bar).style.right = (1 - luce) * 100 + '%'; $('#dim').style.opacity = (1 - luce) * .75; };
+    bar.onpointerdown = e => { bar.setPointerCapture(e.pointerId); regola(e); bar.onpointermove = regola; };
+    bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; };
+    el.querySelector('[data-q=clr]').onclick = () => {
+      const cs = $$('.ncard', el); cs.forEach((c, i) => c.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: 'translateX(110%)', opacity: 0 }], { duration: 220, delay: i * 40, easing: EASE_IN, fill: 'forwards' }));
+      setTimeout(() => { S.viste.chiuse = (S.viste.chiuse || []).concat(notifiche.map(n => n.id)); notifiche = []; salvaNot(); statusBar(); chiudiTendina(); }, 240 + cs.length * 40);
+    };
     el.querySelector('[data-q=set]').onclick = () => { chiudiTendina(); sblocca(() => apriApp('impostazioni')); };
     el.querySelector('[data-q=lock]').onclick = () => { chiudiTendina(); blocca(); };
     el.querySelector('[data-q=gest]').onclick = () => { chiudiTendina(); sblocca(() => apriApp('impostazioni', { sez: 'notifiche' })); };
   }
-  function chiudiTendina() { $('#shade').classList.remove('open'); }
+  function apriTendina() { const el = $('#shade'); if (!el.classList.contains('open')) riempiTendina(); el.style.transition = ''; el.style.transform = ''; el.classList.add('open'); }
+  function chiudiTendina() { const el = $('#shade'); if (!el) return; el.style.transition = ''; el.style.transform = ''; el.classList.remove('open'); }
+  // scorri via una notifica di lato
+  function scorriVia(el, via) {
+    let x0 = null, y0, dx = 0, preso = false;
+    el.style.touchAction = 'pan-y';
+    el.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; preso = false; });
+    el.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; if (!preso && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - y0)) { preso = true; el.setPointerCapture(e.pointerId); } if (preso) { el.style.transform = `translateX(${dx}px)`; el.style.opacity = 1 - Math.abs(dx) / 420; } });
+    const fine = () => { if (x0 == null) return; x0 = null; if (!preso) return; mangiaClick(); if (Math.abs(dx) > 110) el.animate([{ transform: el.style.transform }, { transform: `translateX(${Math.sign(dx) * 120}%)`, opacity: 0 }], { duration: 160 }).onfinish = via; else { el.animate([{ transform: el.style.transform }, { transform: 'translateX(0)' }], { duration: 220, easing: EASE_OUT }); el.style.transform = ''; el.style.opacity = ''; } };
+    el.addEventListener('pointerup', fine); el.addEventListener('pointercancel', fine);
+  }
   let huT;
   function headsUp(n) {
+    if (tiles.dnd) return;
     const el = $('#headsup'); el.innerHTML = ncard(n); el.classList.add('show');
     $('.ncard', el).onclick = () => { el.classList.remove('show'); apriNotifica(n.id); };
+    scorriVia($('.ncard', el), () => el.classList.remove('show'));
     clearTimeout(huT); huT = setTimeout(() => el.classList.remove('show'), 4200);
     if (navigator.vibrate) navigator.vibrate([0, 60, 80, 60]);
     suono();
@@ -364,37 +547,122 @@
   let actx;
   function suono() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, actx.currentTime); o.frequency.setValueAtTime(1320, actx.currentTime + .09); g.gain.setValueAtTime(.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(.12, actx.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + .35); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + .4); } catch (e) { } }
 
-  /* ---------- gesti ---------- */
+  /* ---------- gesti: tutto segue il dito ---------- */
+  function mangiaClick() {
+    const stop = e => { e.stopPropagation(); e.preventDefault(); };
+    window.addEventListener('click', stop, true); setTimeout(() => window.removeEventListener('click', stop, true), 60);
+  }
   function gesti() {
     const dev = $('#device');
-    let sx, sy, st, zona;
+    let g = null; // gesto in corso
+    const aperto = id => $(id).classList.contains('open');
+    const rilascia = (el, t) => { el.style.transition = ''; el.style.transform = t || ''; };
+    function scegli(g0, dx, dy) { // quale gesto è, una volta capita la direzione
+      const vert = Math.abs(dy) > Math.abs(dx), su = dy < 0, t = g0.target, w = stack[stack.length - 1];
+      if (aperto('#recents')) return null;
+      if (aperto('#shade')) { const l = t.closest('.nlist'); const fondo = !l || l.scrollTop + l.clientHeight >= l.scrollHeight - 2; return vert && su && fondo && !t.closest('.bright') ? 'chiudiTendina' : null; }
+      if (g0.zona === 'top' && vert && !su) return 'tendina';
+      if (!S.sbloccato) return vert && su && !t.closest('.pinpad') ? 'blocco' : null;
+      if (g0.zona === 'basso' && vert && su) return (w || aperto('#drawer')) ? (w ? 'casa' : 'chiudiCassetto') : 'basso';
+      if ((g0.zona === 'sx' && dx > 0 || g0.zona === 'dx' && dx < 0) && !vert && (w || aperto('#drawer'))) return 'indietro';
+      if (aperto('#drawer') && !w) { const l = t.closest('.list'); return vert && !su && (!l || l.scrollTop <= 0) ? 'chiudiCassetto' : null; }
+      if (!w) { if (vert) return su ? 'cassetto' : 'tendina'; return 'pagine'; }
+      return null;
+    }
     dev.addEventListener('pointerdown', e => {
-      const r = dev.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; st = Date.now();
-      const y = e.clientY - r.top, x = e.clientX - r.left;
-      zona = y < 44 ? 'top' : y > r.height - 40 ? 'bot' : x < 18 ? 'left' : x > r.width - 18 ? 'right' : (!stack.length && S.sbloccato && !$('#drawer').classList.contains('open') && !$('#shade').classList.contains('open')) ? 'home' : null;
+      if (g || e.button > 0 || e.target.closest('.setup,.regiapin')) return;
+      const r = dev.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      const libera = !stack.length || !S.sbloccato;
+      const zona = y < (libera ? 60 : 38) ? 'top' : y > r.height - 34 ? 'basso' : x < 22 ? 'sx' : x > r.width - 22 ? 'dx' : null;
+      g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0, tipo: undefined, zona, target: e.target, y1: y, fermoDa: performance.now() };
     }, true);
-    dev.addEventListener('pointerup', e => {
-      if (!zona) return; const dx = e.clientX - sx, dy = e.clientY - sy, z = zona; zona = null;
-      if (!S.sbloccato) return;
-      if (z === 'top' && dy > 40) return apriTendina();
-      if (z === 'bot' && dy < -30) { if ($('#drawer').classList.contains('open')) return chiudiCassetto(); return home(); }
-      if ((z === 'left' && dx > 50) || (z === 'right' && dx < -50)) return indietro();
-      if (z === 'home' && dy < -70 && Math.abs(dx) < 80) return apriCassetto();
-      if (z === 'home' && dy > 70 && Math.abs(dx) < 80) return apriTendina();
+    dev.addEventListener('pointermove', e => {
+      if (!g || e.pointerId !== g.id) return;
+      const now = performance.now(), dt = Math.max(1, now - g.t), dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      g.vx = (e.clientX - g.x) / dt; g.vy = (e.clientY - g.y) / dt;
+      if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 3) g.fermoDa = now;
+      g.x = e.clientX; g.y = e.clientY; g.t = now;
+      if (g.tipo === undefined) {
+        if (Math.hypot(dx, dy) < 10) return;
+        g.tipo = scegli(g, dx, dy);
+        if (!g.tipo) return;
+        try { dev.setPointerCapture(e.pointerId); } catch (x) { }
+        if (g.tipo === 'tendina' && !aperto('#shade')) riempiTendina();
+        if (g.tipo === 'cassetto') riempiCassetto();
+        if (g.tipo === 'indietro') $('#backhint').className = g.zona;
+        if (g.tipo === 'casa') g.win = stack[stack.length - 1];
+      }
+      if (!g.tipo) return;
+      const hh = H(), ww = W();
+      const drag = (el, t) => { el.style.transition = 'none'; el.style.transform = t; };
+      if (g.tipo === 'tendina') drag($('#shade'), `translateY(${Math.min(0, -hh + Math.max(0, dy) * 1.7)}px)`);
+      if (g.tipo === 'chiudiTendina') drag($('#shade'), `translateY(${Math.min(0, dy)}px)`);
+      if (g.tipo === 'cassetto') drag($('#drawer'), `translateY(${Math.max(0, hh + dy * 1.6)}px)`);
+      if (g.tipo === 'chiudiCassetto') drag($('#drawer'), `translateY(${Math.max(0, g.zona === 'basso' ? hh * Math.min(1, -dy / hh * 2) : dy)}px)`);
+      if (g.tipo === 'blocco') { const l = $('#lock'); l.style.transition = 'none'; l.style.transform = `translateY(${Math.min(0, dy * .7)}px)`; l.style.opacity = Math.max(.15, 1 + dy / (hh * .6)); }
+      if (g.tipo === 'pagine') { const resist = (pagina === 0 && dx > 0) || (pagina === 1 && dx < 0) ? .25 : 1; const el = $('#home .pages'); drag(el, `translateX(${-pagina * ww + dx * resist}px)`); }
+      if (g.tipo === 'casa') {
+        const d = Math.max(0, -dy), s = Math.max(.42, 1 - d / hh * .95);
+        g.k = { transform: `translate(${ww * (1 - s) / 2 + dx * .8}px, ${hh * (1 - s) - d * .62}px) scale(${s})`, clipPath: `inset(0px 0px 0px 0px round ${Math.min(44, d / 3)}px)` };
+        g.win.el.style.transform = g.k.transform; g.win.el.style.clipPath = g.k.clipPath;
+      }
+      if (g.tipo === 'indietro') {
+        const d = Math.min(1, Math.abs(dx) / 90), b = $('#backhint'); b.style.top = g.y1 + 'px'; b.style.opacity = d; b.style.transform = `translate(${(g.zona === 'sx' ? 1 : -1) * (d * 46 - 46)}px,-50%)`; b.classList.toggle('pronto', d >= .7);
+        const w = stack[stack.length - 1]; if (w) w.el.style.transform = `translateX(${(g.zona === 'sx' ? 1 : -1) * d * 14}px) scale(${1 - d * .04})`;
+      }
     }, true);
-    $('#navbar').onclick = () => { if (S.sbloccato) home(); };
-    $('#shade').addEventListener('pointerdown', e => { $('#shade')._y = e.clientY; });
-    $('#shade').addEventListener('pointerup', e => { if ($('#shade')._y - e.clientY > 80) chiudiTendina(); });
-    $('#drawer').addEventListener('pointerdown', e => { $('#drawer')._y = e.clientY; $('#drawer')._s = $('#drawer .list') && $('#drawer .list').scrollTop; });
-    $('#drawer').addEventListener('pointerup', e => { if (e.clientY - $('#drawer')._y > 90 && !$('#drawer')._s) chiudiCassetto(); });
+    const fine = (e, annulla) => {
+      if (!g || e.pointerId !== g.id) return;
+      const G = g; g = null;
+      const dx = (annulla ? G.x : e.clientX) - G.x0, dy = (annulla ? G.y : e.clientY) - G.y0, hh = H(), ww = W();
+      const veloce = v => !annulla && Math.abs(v) > .45;
+      if (!G.tipo) return;
+      mangiaClick();
+      if (G.tipo === 'tendina') { if (!annulla && (dy > hh * .18 || (veloce(G.vy) && G.vy > 0))) apriTendina(); else chiudiTendina(); }
+      if (G.tipo === 'chiudiTendina') { if (!annulla && (-dy > hh * .18 || (veloce(G.vy) && G.vy < 0))) chiudiTendina(); else rilascia($('#shade')); }
+      if (G.tipo === 'cassetto') { if (!annulla && (-dy > hh * .18 || (veloce(G.vy) && G.vy < 0))) { $('#drawer').classList.add('open'); rilascia($('#drawer')); } else chiudiCassetto(); }
+      if (G.tipo === 'chiudiCassetto') { if (!annulla && (Math.abs(dy) > hh * .16 || veloce(G.vy))) chiudiCassetto(); else rilascia($('#drawer')); }
+      if (G.tipo === 'blocco') { const l = $('#lock'); l.style.transition = ''; l.style.transform = ''; l.style.opacity = ''; if (!annulla && (-dy > hh * .16 || (veloce(G.vy) && G.vy < 0))) sblocca(); }
+      if (G.tipo === 'pagine') vaiPagina(pagina + ((-dx > ww * .22 || (veloce(G.vx) && G.vx < 0)) ? 1 : (dx > ww * .22 || (veloce(G.vx) && G.vx > 0)) ? -1 : 0));
+      if (G.tipo === 'basso') { if (!annulla && performance.now() - G.fermoDa > 180) apriRecenti(); else if (!annulla && -dy > 40) apriCassetto(); }
+      if (G.tipo === 'casa') {
+        const k = G.k || PIENO, fermo = performance.now() - G.fermoDa > 180;
+        if (!annulla && fermo && -dy > hh * .1) apriRecenti();
+        else if (!annulla && (-dy > hh * .16 || (G.vy < -.4))) { G.win.el.style.clipPath = ''; home(k); }
+        else { G.win.el.style.transform = ''; G.win.el.style.clipPath = ''; G.win.el.animate([k, PIENO], { duration: 280, easing: EASE_OUT }); }
+      }
+      if (G.tipo === 'indietro') {
+        const b = $('#backhint'), pronto = b.classList.contains('pronto') && !annulla; b.className = ''; b.style.opacity = 0;
+        const w = stack[stack.length - 1]; if (w) w.el.style.transform = '';
+        if (pronto) indietro();
+      }
+    };
+    dev.addEventListener('pointerup', e => fine(e, false), true);
+    dev.addEventListener('pointercancel', e => fine(e, true), true);
+    // quando un gesto parte dall'alto di una lista, la lista non deve scorrere
+    dev.addEventListener('touchmove', e => { if (g && g.tipo && e.cancelable) e.preventDefault(); else if (g && g.tipo === undefined && e.cancelable) { const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0; if (Math.hypot(dx, dy) > 4 && scegli(g, dx, dy)) e.preventDefault(); } }, { passive: false });
+    // il contenitore non deve mai scorrere (tastiera, messa a fuoco, animazioni)
+    dev.addEventListener('scroll', e => { const t = e.target; if (t === dev || t.matches && t.matches('.appwin,.scr,.layer,#home,#apps')) { if (t.scrollTop) t.scrollTop = 0; if (t.scrollLeft) t.scrollLeft = 0; } }, true);
+    // onda al tocco, come su Android
+    dev.addEventListener('pointerdown', e => {
+      const b = e.target.closest('.row,.set-row,.evrow,.ib,.chip,.tile,.btabs button,.pinpad .keys button,.calc .k button,.note,.btn,.nact button,.tl .it,.tile2,.fab,.dialog .acts button,.wg,.tasto');
+      if (!b) return;
+      const r = b.getBoundingClientRect(), d = dev.getBoundingClientRect();
+      const o = h(`<div class="onda" style="left:${r.left - d.left}px;top:${r.top - d.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(b.matches('.btabs button') ? b.querySelector('.pi') : b).borderRadius}"><i></i></div>`);
+      const m = Math.hypot(r.width, r.height) * 2, i = o.firstChild; i.style.cssText = `width:${m}px;height:${m}px;left:${e.clientX - r.left - m / 2}px;top:${e.clientY - r.top - m / 2}px`;
+      const via = () => { o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = () => o.remove(); ['pointerup', 'pointercancel'].forEach(v => window.removeEventListener(v, via, true)); };
+      ['pointerup', 'pointercancel'].forEach(v => window.addEventListener(v, via, true));
+      $('#onde').appendChild(o); setTimeout(() => o.remove(), 1200);
+    }, true);
     // regia: tieni premuto l'orologio della barra di stato per 3 secondi
     let lp;
     $('#statusbar').addEventListener('pointerdown', () => { lp = setTimeout(() => REGIA.chiedi(), 3000); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('#statusbar').addEventListener(ev, () => clearTimeout(lp)));
+    ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach(ev => $('#statusbar').addEventListener(ev, e => { if (ev !== 'pointermove' || Math.abs(e.movementY) > 6) clearTimeout(lp); }));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') indietro(); });
   }
 
   /* ---------- ciclo dell'orologio ---------- */
+  let ultimoMinuto = '';
   function tick(iniziale) {
     const n = ora(), prima = S.ultimoTick ? new Date(S.ultimoTick) : P(ROUND_ORA[1]);
     if (n > prima) {
@@ -408,13 +676,15 @@
     }
     statusBar();
     if (!S.sbloccato) { const c = $('#lock .clock'); if (c) c.innerHTML = `${p2(n.getHours())}<br>${p2(n.getMinutes())}`; }
-    if (!iniziale && n.getSeconds && Math.random() < .05) aggiornaHome();
+    const minuto = F.hm(n);
+    if (!iniziale && minuto !== ultimoMinuto && !stack.length && !$('#recents').classList.contains('open')) aggiornaHome();
+    ultimoMinuto = minuto;
   }
   function aggiornaTutto() { statusBar(); if (!S.sbloccato) lockScreen(); aggiornaHome(); }
 
   function impostaRound(r) {
     const vecchio = S.round;
-    S.round = r; S.inizio[r] = Date.now();
+    S.round = r; S.inizio[r] = Date.now(); if (r !== vecchio) dimentica();
     if (r !== vecchio) { S.ultimoTick = Math.min(S.ultimoTick || 0, P(ROUND_ORA[r]).getTime() - 60000); }
     save();
     if (r > vecchio) { const extra = notificheRound(r); notifiche = [...extra, ...notifiche]; salvaNot(); }
@@ -424,7 +694,7 @@
 
   /* ---------- avvio ---------- */
   function avvio() {
-    document.body.insertAdjacentHTML('beforeend', `<div id="device"><div id="home" class="layer"></div><div id="drawer" class="layer"></div><div id="apps" class="layer"></div><div id="lock" class="layer"></div><div id="shade" class="layer"></div><div id="headsup"></div><div id="statusbar"></div><div id="navbar"><div class="pill"></div></div><div id="toast"></div></div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div id="device"><div id="home" class="layer"></div><div id="drawer" class="layer"></div><div id="recents" class="layer"></div><div id="apps" class="layer"></div><div id="lock" class="layer"></div><div id="shade" class="layer"></div><div id="headsup"></div><div id="statusbar"></div><div id="navbar"><div class="pill"></div></div><div id="toast"></div><div id="backhint"><span class="sym">arrow_back</span></div><div id="onde"></div><div id="dim"></div></div>`);
     gesti();
     if (!S.tel || !TEL.dati[S.tel]) return REGIA.setup();
     D = TEL.dati[S.tel]; if (!D._prep) prepara(D);
@@ -460,11 +730,12 @@ ${Object.entries(TEL.dati).map(([id, d]) => `<button class="big" data-t="${id}">
       $$('button', el).forEach(b => b.onclick = () => { if (b.dataset.a === 'x') return el.remove(); if (b.dataset.a === 'd') { v = v.slice(0, -1); return dots(); } v += b.textContent; dots(); if (v.length === 4) { el.remove(); if (v === PIN_REGIA) REGIA.apri(); else toast('PIN errato'); } });
       $('#device').appendChild(el);
     },
-    apri() { S.sbloccato = true; save(); $('#lock').classList.add('gone'); apriApp('regia'); },
+    // chi entra in regia può cambiare cosa si vede: nessuna app deve restare in memoria con i contenuti di prima
+    apri() { S.sbloccato = true; save(); $('#lock').classList.add('gone'); chiudiRecenti(false); while (stack.length) stack.pop().el.remove(); dimentica(); apriApp('regia'); },
   };
 
   // API per le app
-  window.SYS = { $, $$, h, esc, norm, sym, S, save, ora, P, F, p2, vis, contatto, nomeDi, avatar, colore, chatNome, nonLetti, cerca, ricercheUsate, apriApp, schermata, overlay, indietro, home, toast, barre, euro, NOMI, icona, aggiornaHome, aggiornaTutto, impostaRound, blocca, notifiche: () => notifiche, setNotifiche: n => { notifiche = n; salvaNot(); }, get D() { return D; }, ROUND_ORA, FOTO_REALI, reset() { localStorage.removeItem(KEY); location.reload(); } };
+  window.SYS = { ridisegna, centra, dimentica, apriRecenti, kwDi, $, $$, h, esc, norm, sym, S, save, ora, P, F, p2, vis, contatto, nomeDi, avatar, colore, chatNome, nonLetti, cerca, ricercheUsate, apriApp, schermata, overlay, indietro, home, toast, barre, euro, NOMI, icona, aggiornaHome, aggiornaTutto, impostaRound, blocca, notifiche: () => notifiche, setNotifiche: n => { notifiche = n; salvaNot(); }, get D() { return D; }, ROUND_ORA, FOTO_REALI, reset() { localStorage.removeItem(KEY); location.reload(); } };
   SYS.usa = id => { D = TEL.dati[id]; if (!D._prep) prepara(D); return D; };
   SYS.indice = () => indice();
   if (!window.NO_AVVIO) window.addEventListener('DOMContentLoaded', () => setTimeout(avvio, 0));
