@@ -12,25 +12,25 @@ html, body { margin: 0; height: 100%; background: #070506; color: #eadfcf; font-
 .scena { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
   background: radial-gradient(ellipse at 50% 40%, #2a1314 0%, #0b0708 60%, #000 100%); }
 .neve { position: fixed; inset: 0; pointer-events: none; }
-.titolo { font-size: clamp(14px, 1.6vw, 22px); letter-spacing: .5em; text-transform: uppercase; color: #b98a5a; margin-bottom: 2.2vh; }
-.busta { width: min(56vw, 760px); aspect-ratio: 1.6; background: linear-gradient(160deg, #e7d9bd, #cdb893); border-radius: 6px; position: relative;
+.titolo { font-size: 2.4vh; letter-spacing: .5em; text-transform: uppercase; color: #b98a5a; margin-bottom: 2.2vh; }
+.busta { width: min(50vw, 58vh, 760px); aspect-ratio: 1.6; background: linear-gradient(160deg, #e7d9bd, #cdb893); border-radius: 6px; position: relative;
   box-shadow: 0 30px 80px rgba(0,0,0,.7); display: grid; place-items: center; transition: transform .8s cubic-bezier(.2,0,0,1), opacity .8s; }
 .busta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49.6%, rgba(0,0,0,.12) 50%, transparent 50.4%), linear-gradient(to bottom left, transparent 49.6%, rgba(0,0,0,.12) 50%, transparent 50.4%); }
 .sigillo { width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c0392b, #6d0f12 70%); box-shadow: 0 4px 12px rgba(0,0,0,.5), inset 0 0 0 6px rgba(0,0,0,.15);
   display: grid; place-items: center; font-family: Georgia, serif; font-size: clamp(30px, 4vw, 60px); color: #f1c9a5; position: relative; }
 .scritta { position: absolute; bottom: 8%; left: 0; right: 0; text-align: center; font-family: Georgia, serif; font-style: italic; color: #5a4632; font-size: clamp(14px, 1.7vw, 24px); }
-.pin { display: flex; gap: 1.6vw; margin-top: 5vh; }
-.pin i { width: clamp(50px, 6vw, 90px); aspect-ratio: .8; border-radius: 10px; border: 2px solid #6b4a35; display: grid; place-items: center; font-family: 'Mono'; font-size: clamp(28px, 4vw, 60px); font-style: normal; color: #f1c9a5; background: rgba(255,255,255,.03); }
+.pin { display: flex; gap: 1.6vw; margin-top: 4vh; }
+.pin i { height: 9vh; aspect-ratio: .8; border-radius: 10px; border: 2px solid #6b4a35; display: grid; place-items: center; font-family: 'Mono'; font-size: 5.5vh; font-style: normal; color: #f1c9a5; background: rgba(255,255,255,.03); }
 .pin i.on { border-color: #c0392b; }
 .pin.err { animation: scuoti .45s; }
 @keyframes scuoti { 20%,60% { transform: translateX(-14px); } 40%,80% { transform: translateX(14px); } }
-.tast { display: grid; grid-template-columns: repeat(3, clamp(54px, 5.4vw, 84px)); gap: 1.2vw; margin-top: 4vh; }
-.tast button { aspect-ratio: 1; border-radius: 50%; border: 1px solid #4a3328; background: rgba(255,255,255,.04); color: #eadfcf; font-size: clamp(20px, 2.2vw, 32px); font-family: 'GSF'; cursor: pointer; }
+.tast { display: grid; grid-template-columns: repeat(3, 6.2vh); gap: 1.4vh; margin-top: 3vh; }
+.tast button { aspect-ratio: 1; border-radius: 50%; border: 1px solid #4a3328; background: rgba(255,255,255,.04); color: #eadfcf; font-size: 2.8vh; font-family: 'GSF'; cursor: pointer; }
 .tast button:hover { background: rgba(255,255,255,.1); }
 .aiuto { position: fixed; bottom: 2vh; font-size: 13px; color: #5d4a40; }
 .lettera { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
-.foglio { width: min(78vw, 1100px); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #efe4cc, #dccaa4); color: #2a1d14; padding: 4vh 5vw; border-radius: 4px;
-  box-shadow: 0 40px 120px rgba(0,0,0,.8); font-family: 'Mono', monospace; font-size: clamp(14px, 1.55vw, 24px); line-height: 1.55; white-space: pre-wrap; transform: rotate(-.6deg); }
+.foglio { width: min(78vw, 1100px); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #efe4cc, #dccaa4); color: #2a1d14; padding: 3vh 4.5vw; border-radius: 4px;
+  box-shadow: 0 40px 120px rgba(0,0,0,.8); font-family: 'Mono', monospace; font-size: min(1.45vw, 2.4vh); line-height: 1.45; white-space: pre-wrap; transform: rotate(-.6deg); }
 .foglio .c { display: inline-block; width: .6em; height: 1.1em; background: #2a1d14; vertical-align: -0.15em; animation: lamp 1s steps(1) infinite; }
 @keyframes lamp { 50% { opacity: 0; } }
 .foglio b { color: #8e1b1b; font-weight: 700; }
