@@ -22,6 +22,7 @@
 - **Regia**: tieni premuto l'orologio in alto per 3 secondi (PIN **2512**).
 - **Round** 1, 2, 3: ore 21:15, 22:30, 23:45 della storia. Va cambiato **su ogni dispositivo**: i telefoni non comunicano tra loro.
 - **Solo ricerca**: le app mostrano solo ciò che è stato trovato (5 risultati, 10 ricerche per round). Il conteggio è **per dispositivo**: se la famiglia apre il telefono su più cellulari, decidete che si cerca da uno solo.
+- **Contorno**: messaggi, foto, spese e spostamenti da gennaio servono solo a rendere vero il telefono. Nella ricerca escono sempre dopo gli indizi e non finiscono nelle schede di riserva.
 - **Telefono libero**: si sfoglia tutto (utile per le prove).
 - **Video dei calici anche sul telefono di Romina**: spento di partenza (vedi «Da decidere»).
 - Prima di consegnare: «Blocca lo schermo e consegna».

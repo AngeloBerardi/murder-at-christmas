@@ -39,7 +39,7 @@ www/            l'app (HTML, CSS, JS, font) — è anche il sito
   js/core.js    sistema: orologio della storia, round, notifiche, ricerca, gesti, regia
   js/apps.js    le app
   js/foto.js    documenti impaginati e riquadri per le foto da inserire
-  data/         contenuti: comune.js (gruppi e chat condivise), romina.js, angelo.js, extra.js (contorno)
+  data/         contenuti: comune.js (gruppi e chat condivise), romina.js, angelo.js, extra.js (contorno), passato*.js (la vita da gennaio 2026: non conta per il caso)
 android/        guscio Android (WebView a tutto schermo)
 .github/        compilazione dell'APK e pubblicazione del sito
 ```

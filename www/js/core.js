@@ -125,7 +125,8 @@
       let sc = 0; for (const w of parole) { const re = new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); if (re.test(e.testo)) sc += 3; else if (e.testo.includes(w)) sc += 1; else { sc = -1; break; } if (e.kw && re.test(e.kw)) sc += 6; }
       if (sc > 0) out.push(Object.assign({ sc }, e));
     }
-    out.sort((a, b) => b.sc - a.sc || (b.it._t || 0) - (a.it._t || 0));
+    // il contorno (rumore) viene sempre dopo gli indizi veri
+    out.sort((a, b) => (a.it.rumore || 0) - (b.it.rumore || 0) || b.sc - a.sc || (b.it._t || 0) - (a.it._t || 0));
     return max ? out.slice(0, max) : out;
   }
   const ricercheUsate = () => S.ricerche[S.round] || 0;
@@ -461,7 +462,7 @@
   }
   function widgets(n) {
     const prossimi = D.eventi.filter(e => (e.round || 1) <= S.round && e._t > n && !e.tutto).sort((a, b) => a._t - b._t).slice(0, 3);
-    const anno = D.foto.filter(f => vis(f) && !f.video && !f.cartella && f._t < P('2026-09-01 00:00') && !['documento', 'schermata', 'tabella'].includes(f.tipo)).sort((a, b) => b._t - a._t)[0];
+    const anno = D.foto.filter(f => vis(f) && !f.rumore && !f.video && !f.cartella && f._t < P('2026-09-01 00:00') && !['documento', 'schermata', 'tabella'].includes(f.tipo)).sort((a, b) => b._t - a._t)[0];
     return `<div class="wg-row"><button class="wg wg-clock" data-app="orologio"><b>${p2(n.getHours())}<br>${p2(n.getMinutes())}</b></button>
 <button class="wg wg-meteo" data-app="meteo">${sym('partly_cloudy_night', 1)}<b>${D.meteo ? D.meteo.ora : 3}°</b><span>Roma · poco nuvoloso</span></button></div>
 <button class="wg wg-cal" data-app="calendario"><span class="wg-t">${F.data(n)}</span>${prossimi.length ? prossimi.map(e => `<span class="wg-ev"><i style="background:${e.col || 'var(--acc)'}"></i><span>${esc(e.titolo)}<small>${F.data(e._t)} · ${F.hm(e._t)}</small></span></span>`).join('') : '<span class="wg-ev">Nessun evento in programma</span>'}</button>

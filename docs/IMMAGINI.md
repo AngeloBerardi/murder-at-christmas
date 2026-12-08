@@ -73,3 +73,98 @@ Facoltativo: `foto/a-video.jpg` come copertina del video in galleria.
 ## Non serve fornirle
 
 Scontrino, polizza, estratto conti, schermate delle chat, appunto di Dario, lettera, verbale di cantiere e testamento sono documenti scritti impaginati dall'app, perché il testo è l'indizio (`r-scontrino`, `r-polizza`, `r-conti`, `r-screen1`, `r-screen2`, `r-appunto`, `r-lettera`, `a-cantiere`, `a-testamento`). Anche loro si possono sostituire con un file dello stesso nome.
+
+## Foto di contorno (la vita da gennaio) — tutte facoltative
+
+Non servono a risolvere il caso: danno spessore al telefono. Se non le metti resta il riquadro con la descrizione.
+
+### Con persone (le realizzi tu)
+
+| File | Telefono | Cosa deve mostrare |
+|---|---|---|
+| `z-r-gruppo-mare.jpg` | Romina | Quattro amiche in spiaggia la sera |
+| `z-r-chiara-capelli.jpg` | Romina | Chiara con i capelli appena tinti di rosso |
+| `z-r-coppia.jpg` | Romina | Selfie di Romina con Juan a una festa |
+| `z-r-vale-taglio.jpg` | Romina | Valeria Moretti con il taglio nuovo e la frangia |
+| `z-a-squadra.jpg` | Angelo | Cinque amici sudati sul campo da calcetto |
+
+### Oggetti e luoghi (repertorio)
+
+| File | Telefono | Cosa deve mostrare | Repertorio |
+|---|---|---|---|
+| `z-r-navona.jpg` | Romina | Bancarelle di Natale | [cerca](https://commons.wikimedia.org/w/index.php?search=Piazza%20Navona%20Christmas%20market&title=Special:MediaSearch&type=image) |
+| `z-r-pioggia.jpg` | Romina | Strada bagnata con le luci riflesse | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20rain%20street%20night&title=Special:MediaSearch&type=image) |
+| `z-r-zucca.jpg` | Romina | Vellutata di zucca | [cerca](https://commons.wikimedia.org/w/index.php?search=pumpkin%20soup&title=Special:MediaSearch&type=image) |
+| `z-r-foglie.jpg` | Romina | Viale pieno di foglie gialle | [cerca](https://commons.wikimedia.org/w/index.php?search=autumn%20leaves%20avenue%20Rome&title=Special:MediaSearch&type=image) |
+| `z-r-scrivania.jpg` | Romina | Scrivania sommersa di faldoni | [cerca](https://commons.wikimedia.org/w/index.php?search=desk%20with%20binders&title=Special:MediaSearch&type=image) |
+| `z-r-gatto-vale.jpg` | Romina | Gatto tigrato che dorme su un termosifone | [cerca](https://commons.wikimedia.org/w/index.php?search=sleeping%20tabby%20cat&title=Special:MediaSearch&type=image) |
+| `z-r-valigia.jpg` | Romina | La strada del ritorno | [cerca](https://commons.wikimedia.org/w/index.php?search=Via%20Flacca%20road&title=Special:MediaSearch&type=image) |
+| `z-r-borgo.jpg` | Romina | Vicolo bianco del borgo di Sperlonga | [cerca](https://commons.wikimedia.org/w/index.php?search=Sperlonga%20old%20town&title=Special:MediaSearch&type=image) |
+| `z-r-ombrelloni.jpg` | Romina | Ombrelloni e mare dall'alto | [cerca](https://commons.wikimedia.org/w/index.php?search=Sperlonga%20beach&title=Special:MediaSearch&type=image) |
+| `z-r-anguria.jpg` | Romina | Mezza anguria con un cucchiaio dentro | [cerca](https://commons.wikimedia.org/w/index.php?search=watermelon%20half&title=Special:MediaSearch&type=image) |
+| `z-r-tramonto.jpg` | Romina | Tramonto sui tetti | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20rooftops%20sunset&title=Special:MediaSearch&type=image) |
+| `z-r-gelato.jpg` | Romina | Due coni gelato | [cerca](https://commons.wikimedia.org/w/index.php?search=gelato%20cones&title=Special:MediaSearch&type=image) |
+| `z-r-concerto.jpg` | Romina | Palco di un concerto visto dagli spalti, luci dei telefoni | [cerca](https://commons.wikimedia.org/w/index.php?search=concert%20Stadio%20Olimpico&title=Special:MediaSearch&type=image) |
+| `z-r-lecce.jpg` | Romina | Piazza Sant'Oronzo la sera | [cerca](https://commons.wikimedia.org/w/index.php?search=Piazza%20Sant%20Oronzo%20Lecce&title=Special:MediaSearch&type=image) |
+| `z-r-mercatino.jpg` | Romina | Banco del mercatino con oggetti fatti a mano | [cerca](https://commons.wikimedia.org/w/index.php?search=craft%20market%20stall&title=Special:MediaSearch&type=image) |
+| `z-r-fiori-balcone.jpg` | Romina | Gerani sul balcone | [cerca](https://commons.wikimedia.org/w/index.php?search=geraniums%20balcony&title=Special:MediaSearch&type=image) |
+| `z-r-ulivi.jpg` | Romina | Ulivi e muretto a secco al tramonto | [cerca](https://commons.wikimedia.org/w/index.php?search=olive%20trees%20Salento&title=Special:MediaSearch&type=image) |
+| `z-r-pasqua.jpg` | Romina | Tavola di Pasqua con la famiglia: piatti pieni | [cerca](https://commons.wikimedia.org/w/index.php?search=Easter%20lunch%20Italy&title=Special:MediaSearch&type=image) |
+| `z-r-treno.jpg` | Romina | Campagna dal finestrino del treno | [cerca](https://commons.wikimedia.org/w/index.php?search=Italy%20countryside%20from%20train&title=Special:MediaSearch&type=image) |
+| `z-r-pamphilj.jpg` | Romina | Prato di Villa Pamphilj in primavera | [cerca](https://commons.wikimedia.org/w/index.php?search=Villa%20Doria%20Pamphilj&title=Special:MediaSearch&type=image) |
+| `z-r-ostia.jpg` | Romina | Spiaggia vuota a marzo | [cerca](https://commons.wikimedia.org/w/index.php?search=Ostia%20beach&title=Special:MediaSearch&type=image) |
+| `z-r-torta-ila.jpg` | Romina | Torta di compleanno fatta in casa con candele di cera | [cerca](https://commons.wikimedia.org/w/index.php?search=birthday%20cake%20candles&title=Special:MediaSearch&type=image) |
+| `z-r-pizza.jpg` | Romina | Due pizze e due birre | [cerca](https://commons.wikimedia.org/w/index.php?search=pizza%20and%20beer&title=Special:MediaSearch&type=image) |
+| `z-r-brunch.jpg` | Romina | Brunch: uova, toast, due cappuccini | [cerca](https://commons.wikimedia.org/w/index.php?search=brunch%20eggs%20toast&title=Special:MediaSearch&type=image) |
+| `z-r-neve.jpg` | Romina | Roma con la brina del mattino | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20frost&title=Special:MediaSearch&type=image) |
+| `z-r-orecchiette.jpg` | Romina | Piatto di orecchiette al sugo | [cerca](https://commons.wikimedia.org/w/index.php?search=orecchiette&title=Special:MediaSearch&type=image) |
+| `z-r-calza.jpg` | Romina | Calza della Befana fatta all'uncinetto, rossa e bianca | [cerca](https://commons.wikimedia.org/w/index.php?search=befana%20stocking&title=Special:MediaSearch&type=image) |
+| `z-r-cane.jpg` | Romina | Un cane con il papillon a una festa di Capodanno | [cerca](https://commons.wikimedia.org/w/index.php?search=dog%20bow%20tie&title=Special:MediaSearch&type=image) |
+| `z-r-capodanno.jpg` | Romina | Fuochi di Capodanno visti da un terrazzo | [cerca](https://commons.wikimedia.org/w/index.php?search=New%20Year%20fireworks%20Rome&title=Special:MediaSearch&type=image) |
+| `z-a-intonaco.jpg` | Angelo | Parete appena intonacata | [cerca](https://commons.wikimedia.org/w/index.php?search=freshly%20plastered%20wall&title=Special:MediaSearch&type=image) |
+| `z-a-pioggia.jpg` | Angelo | Campo allagato | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20rain%20street%20night&title=Special:MediaSearch&type=image) |
+| `z-a-quadro.jpg` | Angelo | Vecchio quadro elettrico con fili aggrovigliati | [cerca](https://commons.wikimedia.org/w/index.php?search=old%20electrical%20panel%20wiring&title=Special:MediaSearch&type=image) |
+| `z-a-piastrelle.jpg` | Angelo | Due piastrelle bianche a confronto | [cerca](https://commons.wikimedia.org/w/index.php?search=white%20ceramic%20tiles&title=Special:MediaSearch&type=image) |
+| `z-a-gatto.jpg` | Angelo | Gatto rosso su un muretto | [cerca](https://commons.wikimedia.org/w/index.php?search=sleeping%20tabby%20cat&title=Special:MediaSearch&type=image) |
+| `z-a-arrosticini.jpg` | Angelo | Vassoio di arrosticini | [cerca](https://commons.wikimedia.org/w/index.php?search=arrosticini&title=Special:MediaSearch&type=image) |
+| `z-a-gregge.jpg` | Angelo | Pecore che attraversano la strada | [cerca](https://commons.wikimedia.org/w/index.php?search=sheep%20crossing%20road%20Abruzzo&title=Special:MediaSearch&type=image) |
+| `z-a-lago.jpg` | Angelo | Lago di montagna con riflessi | [cerca](https://commons.wikimedia.org/w/index.php?search=Lago%20di%20Scanno&title=Special:MediaSearch&type=image) |
+| `z-a-majella.jpg` | Angelo | Sentiero di montagna | [cerca](https://commons.wikimedia.org/w/index.php?search=Majella%20trail&title=Special:MediaSearch&type=image) |
+| `z-a-cantiere-estate.jpg` | Angelo | Impalcatura sotto il sole | [cerca](https://commons.wikimedia.org/w/index.php?search=scaffolding%20Rome&title=Special:MediaSearch&type=image) |
+| `z-a-torneo.jpg` | Angelo | Porta da calcio vista da dietro la rete | [cerca](https://commons.wikimedia.org/w/index.php?search=football%20goal%20net&title=Special:MediaSearch&type=image) |
+| `z-a-carbonara.jpg` | Angelo | Padella di carbonara | [cerca](https://commons.wikimedia.org/w/index.php?search=spaghetti%20carbonara%20pan&title=Special:MediaSearch&type=image) |
+| `z-a-tramonto.jpg` | Angelo | Tramonto sulla ferrovia | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20rooftops%20sunset&title=Special:MediaSearch&type=image) |
+| `z-a-moto.jpg` | Angelo | Moto appena lavata davanti a un'officina | [cerca](https://commons.wikimedia.org/w/index.php?search=motorcycle%20parked&title=Special:MediaSearch&type=image) |
+| `z-a-torta.jpg` | Angelo | Torta con candeline: 33 | [cerca](https://commons.wikimedia.org/w/index.php?search=birthday%20cake%20candles&title=Special:MediaSearch&type=image) |
+| `z-a-garage.jpg` | Angelo | Garage vuoto con la saracinesca alzata | [cerca](https://commons.wikimedia.org/w/index.php?search=empty%20garage&title=Special:MediaSearch&type=image) |
+| `z-a-neve.jpg` | Angelo | Montagna innevata | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20frost&title=Special:MediaSearch&type=image) |
+| `z-a-muro.jpg` | Angelo | Muro demolito a metà, macerie per terra | [cerca](https://commons.wikimedia.org/w/index.php?search=demolished%20interior%20wall&title=Special:MediaSearch&type=image) |
+| `z-a-lasagna.jpg` | Angelo | Teglia di lasagne | [cerca](https://commons.wikimedia.org/w/index.php?search=lasagne%20tray&title=Special:MediaSearch&type=image) |
+| `z-a-tuscolana.jpg` | Angelo | Stanza in ristrutturazione, pareti scrostate | [cerca](https://commons.wikimedia.org/w/index.php?search=room%20under%20renovation&title=Special:MediaSearch&type=image) |
+| `z-a-campo.jpg` | Angelo | Campo da calcetto con la brina | [cerca](https://commons.wikimedia.org/w/index.php?search=five%20a%20side%20football%20pitch&title=Special:MediaSearch&type=image) |
+| `z-a-capodanno.jpg` | Angelo | Fuochi d'artificio dal balcone | [cerca](https://commons.wikimedia.org/w/index.php?search=New%20Year%20fireworks%20Rome&title=Special:MediaSearch&type=image) |
+
+### Post degli altri su Instaframe
+
+| File | Telefono | Cosa deve mostrare |
+|---|---|---|
+| `z-f-r1.jpg` | Romina | Lenticchie in una pentola enorme |
+| `z-f-r2.jpg` | Romina | Biglietti d'auguri fatti a mano |
+| `z-f-r3.jpg` | Romina | Tramonto dal Pincio |
+| `z-f-r4.jpg` | Romina | Una moto parcheggiata su una strada di campagna |
+| `z-f-r5.jpg` | Romina | File di bomboniere confezionate |
+| `z-f-r6.jpg` | Romina | Gatto dentro un lavandino |
+| `z-f-r7.jpg` | Romina | Mare piatto |
+| `z-f-r8.jpg` | Romina | Tagliere e due calici al bar |
+| `z-f-r9.jpg` | Romina | Strada di montagna con nebbia |
+| `z-f-r10.jpg` | Romina | Palline di Natale dipinte a mano |
+| `z-f-a1.jpg` | Angelo | Tavola apparecchiata dopo il pranzo |
+| `z-f-a2.jpg` | Angelo | Una moto con un fiocco sul manubrio |
+| `z-f-a3.jpg` | Angelo | Pallone al centro del campo |
+| `z-f-a4.jpg` | Angelo | Una moto parcheggiata su una strada di campagna |
+| `z-f-a5.jpg` | Angelo | Mazzo di peonie |
+| `z-f-a6.jpg` | Angelo | Ulivi e muretto a secco al tramonto |
+| `z-f-a7.jpg` | Angelo | Viale pieno di foglie gialle |
+| `z-f-a8.jpg` | Angelo | Panino enorme |
+| `z-f-a9.jpg` | Angelo | Strada di montagna con nebbia |
+| `z-f-a10.jpg` | Angelo | Albero di Natale piccolo |
