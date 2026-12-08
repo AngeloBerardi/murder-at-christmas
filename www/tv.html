@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La dodicesima lettera</title>
+<style>
+@font-face { font-family: 'GSF'; src: url(fonts/gsf-latin.woff2) format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'Mono'; src: url(fonts/mono.woff2) format('woff2'); font-weight: 100 700; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #070506; color: #eadfcf; font-family: 'GSF', sans-serif; overflow: hidden; user-select: none; }
+.scena { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 40%, #2a1314 0%, #0b0708 60%, #000 100%); }
+.neve { position: fixed; inset: 0; pointer-events: none; }
+.titolo { font-size: clamp(14px, 1.6vw, 22px); letter-spacing: .5em; text-transform: uppercase; color: #b98a5a; margin-bottom: 2.2vh; }
+.busta { width: min(56vw, 760px); aspect-ratio: 1.6; background: linear-gradient(160deg, #e7d9bd, #cdb893); border-radius: 6px; position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7); display: grid; place-items: center; transition: transform .8s cubic-bezier(.2,0,0,1), opacity .8s; }
+.busta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49.6%, rgba(0,0,0,.12) 50%, transparent 50.4%), linear-gradient(to bottom left, transparent 49.6%, rgba(0,0,0,.12) 50%, transparent 50.4%); }
+.sigillo { width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c0392b, #6d0f12 70%); box-shadow: 0 4px 12px rgba(0,0,0,.5), inset 0 0 0 6px rgba(0,0,0,.15);
+  display: grid; place-items: center; font-family: Georgia, serif; font-size: clamp(30px, 4vw, 60px); color: #f1c9a5; position: relative; }
+.scritta { position: absolute; bottom: 8%; left: 0; right: 0; text-align: center; font-family: Georgia, serif; font-style: italic; color: #5a4632; font-size: clamp(14px, 1.7vw, 24px); }
+.pin { display: flex; gap: 1.6vw; margin-top: 5vh; }
+.pin i { width: clamp(50px, 6vw, 90px); aspect-ratio: .8; border-radius: 10px; border: 2px solid #6b4a35; display: grid; place-items: center; font-family: 'Mono'; font-size: clamp(28px, 4vw, 60px); font-style: normal; color: #f1c9a5; background: rgba(255,255,255,.03); }
+.pin i.on { border-color: #c0392b; }
+.pin.err { animation: scuoti .45s; }
+@keyframes scuoti { 20%,60% { transform: translateX(-14px); } 40%,80% { transform: translateX(14px); } }
+.tast { display: grid; grid-template-columns: repeat(3, clamp(54px, 5.4vw, 84px)); gap: 1.2vw; margin-top: 4vh; }
+.tast button { aspect-ratio: 1; border-radius: 50%; border: 1px solid #4a3328; background: rgba(255,255,255,.04); color: #eadfcf; font-size: clamp(20px, 2.2vw, 32px); font-family: 'GSF'; cursor: pointer; }
+.tast button:hover { background: rgba(255,255,255,.1); }
+.aiuto { position: fixed; bottom: 2vh; font-size: 13px; color: #5d4a40; }
+.lettera { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
+.foglio { width: min(78vw, 1100px); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #efe4cc, #dccaa4); color: #2a1d14; padding: 4vh 5vw; border-radius: 4px;
+  box-shadow: 0 40px 120px rgba(0,0,0,.8); font-family: 'Mono', monospace; font-size: clamp(14px, 1.55vw, 24px); line-height: 1.55; white-space: pre-wrap; transform: rotate(-.6deg); }
+.foglio .c { display: inline-block; width: .6em; height: 1.1em; background: #2a1d14; vertical-align: -0.15em; animation: lamp 1s steps(1) infinite; }
+@keyframes lamp { 50% { opacity: 0; } }
+.foglio b { color: #8e1b1b; font-weight: 700; }
+.vai { position: fixed; right: 2vw; bottom: 2vh; display: flex; gap: 10px; }
+.vai button { background: rgba(0,0,0,.5); color: #c9a27a; border: 1px solid #4a3328; border-radius: 20px; padding: 8px 14px; font-family: GSF; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas class="neve"></canvas>
+<div class="scena" id="scena">
+  <div class="titolo">Da aprire a mezzanotte</div>
+  <div class="busta" id="busta"><div class="sigillo">XII</div><div class="scritta">Dodicesima e ultima. Il Corvo</div></div>
+  <div class="pin" id="pin"><i></i><i></i><i></i><i></i></div>
+  <div class="tast" id="tast"></div>
+  <div class="aiuto">Inserisci il codice con la tastiera o con il mouse · Backspace per cancellare</div>
+</div>
+<div class="lettera" id="lettera"><div class="foglio" id="foglio"></div></div>
+<div class="vai"><button id="veloce">Mostra tutto</button><button id="ricomincia">Chiudi</button></div>
+<script>
+const CODICE = '1912';
+const TESTO = `Dodicesima e ultima.
+
+Vi avevo promesso tutti i nomi. Eccoli. Anche i nostri.
+
+Il 19 dicembre di cinque anni fa, sulla Nomentana, al volante c'era *Ilaria Capuleti*. Seduta accanto a lei c'ero io, *Romina*. Marco Montecchi è rimasto sul ciglio della strada e noi non ci siamo fermate. L'auto l'ha riparata *Benjamin Montecchi*, in nero, senza fare domande.
+
+Il 23 ottobre di due anni fa l'Enoteca Capuleti non è bruciata per caso. *Daniela Capuleti* ha pagato. *Giordano Montecchi* ha acceso. *Angelo Montecchi* ha visto, ed è stato zitto. Dentro dormiva Tonino, il padre di Sara.
+
+E da anni c'è un Montecchi che vende la sua famiglia ai Capuleti, un tanto al mese: *Dario Montecchi*.
+
+Abbiamo scritto queste lettere perché nessuno, da stasera, possa più dire di non sapere. Non vi chiediamo di perdonarci. Vi chiediamo di rifare la tombola, l'anno prossimo, tutti insieme, sapendo tutto.
+
+Scusa, Sara. Scusa, Anna. Scusa, Marco.
+
+Romina e Angelo
+— il Corvo`;
+let v = '';
+const pin = document.getElementById('pin'), tast = document.getElementById('tast');
+'123456789 0⌫'.split('').forEach(k => { const b = document.createElement('button'); b.textContent = k === ' ' ? '' : k; if (k === ' ') b.style.visibility = 'hidden'; b.onclick = () => premi(k); tast.appendChild(b); });
+function disegna() { [...pin.children].forEach((i, n) => { i.textContent = v[n] ? '•' : ''; i.classList.toggle('on', n === v.length); }); }
+function premi(k) {
+  if (k === '⌫') { v = v.slice(0, -1); return disegna(); }
+  if (!/\d/.test(k) || v.length >= 4) return;
+  v += k; disegna();
+  if (v.length === 4) setTimeout(() => { if (v === CODICE) apri(); else { pin.classList.add('err'); setTimeout(() => { pin.classList.remove('err'); v = ''; disegna(); }, 500); } }, 250);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Backspace') premi('⌫'); else if (/^\d$/.test(e.key)) premi(e.key); else if (e.key === 'Enter' && document.getElementById('lettera').style.display === 'flex') tutto(); });
+disegna();
+let timer, i = 0, html = '';
+function fmt(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>'); }
+function apri() {
+  document.getElementById('busta').style.transform = 'scale(1.15) rotate(-4deg)'; document.getElementById('busta').style.opacity = '0';
+  setTimeout(() => { document.getElementById('scena').style.display = 'none'; document.getElementById('lettera').style.display = 'flex'; scrivi(); }, 900);
+}
+function scrivi() {
+  const f = document.getElementById('foglio');
+  timer = setInterval(() => {
+    if (i >= TESTO.length) { clearInterval(timer); f.innerHTML = fmt(TESTO); return; }
+    const ch = TESTO[i++]; const pausa = '.,'.includes(ch);
+    f.innerHTML = fmt(TESTO.slice(0, i).replace(/\*([^*]*)$/, '*$1*')) + '<span class="c"></span>';
+    if (pausa) { clearInterval(timer); setTimeout(scrivi, ch === '.' ? 380 : 140); }
+  }, 38);
+}
+function tutto() { clearInterval(timer); i = TESTO.length; document.getElementById('foglio').innerHTML = fmt(TESTO); }
+document.getElementById('veloce').onclick = tutto;
+document.getElementById('ricomincia').onclick = () => location.reload();
+// neve leggera
+const cv = document.querySelector('.neve'), cx = cv.getContext('2d'); let fi = [];
+function rs() { cv.width = innerWidth; cv.height = innerHeight; fi = Array.from({ length: 90 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: .6 + Math.random() * 2, s: .2 + Math.random() * .6 })); }
+rs(); addEventListener('resize', rs);
+(function loop() { cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,240,230,.35)'; fi.forEach(p => { p.y += p.s; p.x += Math.sin(p.y / 50) * .3; if (p.y > cv.height) { p.y = -4; p.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+// Telefoni delle vittime: WebView a tutto schermo che apre l'app web inclusa nell'APK (cartella www/ del repo).
+// Firma: chiave passata dal workflow (segreto ANDROID_KEYSTORE o chiave generata e tenuta nella cache delle Actions).
+plugins { id 'com.android.application' }
+
+def numero = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+def ks = System.getenv('ANDROID_KEYSTORE_FILE')
+
+android {
+    namespace 'io.github.angeloberardi.murderatchristmas'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'io.github.angeloberardi.murderatchristmas'
+        minSdk 24
+        targetSdk 34
+        versionCode numero
+        versionName "1.0.$numero"
+    }
+    sourceSets { main { assets.srcDirs = ['../../www'] } }
+    signingConfigs {
+        if (ks) {
+            firma {
+                storeFile file(ks)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias 'firma'
+                keyPassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.firma
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    aaptOptions { noCompress 'woff2' }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

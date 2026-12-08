@@ -1,0 +1,64 @@
+# App Android (cartella android/): WebView a tutto schermo con dentro i telefoni (www/). Compila l'APK sui runner di GitHub
+# e lo mette nella release «android»: link fisso da aprire sui due telefoni
+# https://github.com/AngeloBerardi/murder-at-christmas/releases/download/android/telefono.apk
+name: App Android
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'www/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: apk, cancel-in-progress: true }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Chiave di firma salvata (cache privata delle Actions)
+        uses: actions/cache@v4
+        with: { path: ~/firma-telefono, key: firma-murder-at-christmas-v1 }
+      - name: Chiave di firma
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS" ]; then
+            printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/firma.jks"; echo "ANDROID_KEYSTORE_PASSWORD=$KSP" >> "$GITHUB_ENV"
+          else
+            mkdir -p ~/firma-telefono
+            if [ ! -f ~/firma-telefono/firma.jks ]; then
+              head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' > ~/firma-telefono/pw
+              keytool -genkeypair -keystore ~/firma-telefono/firma.jks -storetype JKS -alias firma -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$(cat ~/firma-telefono/pw)" -keypass "$(cat ~/firma-telefono/pw)" -dname "CN=Murder at Christmas, C=IT"
+            fi
+            cp ~/firma-telefono/firma.jks "$RUNNER_TEMP/firma.jks"
+            echo "::add-mask::$(cat ~/firma-telefono/pw)"; echo "ANDROID_KEYSTORE_PASSWORD=$(cat ~/firma-telefono/pw)" >> "$GITHUB_ENV"
+          fi
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/firma.jks" >> "$GITHUB_ENV"
+      - name: Compila e firma
+        run: |
+          set -o pipefail
+          if ! gradle -p android assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log; then
+            { echo '### Errore di compilazione'; echo '```'; grep -A25 -E 'What went wrong|FAILURE|error:' build.log | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          cp "$(ls android/app/build/outputs/apk/release/*.apk | head -1)" telefono.apk
+          rm -f "$RUNNER_TEMP/firma.jks"
+      - uses: actions/upload-artifact@v4
+        with: { name: telefono-apk, path: telefono.apk }
+      - name: Release «android» con il link fisso
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android >/dev/null 2>&1 || gh release create android --title "Telefoni delle vittime (APK)" --notes "Apri questo link dal telefono Android, scarica telefono.apk e installalo. Al primo avvio scegli Romina o Angelo."
+          gh release upload android telefono.apk --clobber
+      - name: Log su ramo ci-log se qualcosa fallisce
+        if: failure()
+        run: |
+          mkdir -p /tmp/l && cp build.log /tmp/l/ 2>/dev/null || true
+          git config user.email ci@example.com && git config user.name ci
+          git checkout --orphan ci-log && git rm -rqf . && cp /tmp/l/* . 2>/dev/null; git add -A && git commit -qm "log $GITHUB_RUN_NUMBER" && git push -f origin ci-log

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riserva senza rete · telefoni delle vittime</title>
+<style>
+@font-face { font-family: 'GSF'; src: url(fonts/gsf-latin.woff2) format('woff2'); font-weight: 100 1000; }
+body { font-family: 'GSF', Arial, sans-serif; margin: 0; padding: 24px; color: #1d1b1e; background: #f6f2ee; font-size: 13px; }
+h1 { font-weight: 500; margin: 0 0 4px; } h2 { font-weight: 500; margin: 30px 0 8px; border-bottom: 2px solid #b3202a; padding-bottom: 4px; }
+.bar { display: flex; gap: 8px; margin: 12px 0 20px; flex-wrap: wrap; } .bar button { padding: 8px 14px; border-radius: 18px; border: 1px solid #aaa; background: #fff; cursor: pointer; } .bar button.on { background: #1d1b1e; color: #fff; }
+.scheda { break-inside: avoid; background: #fff; border: 1px solid #d8d0c8; border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; display: grid; grid-template-columns: 52px 1fr; gap: 10px; }
+.n { font-size: 20px; font-weight: 700; color: #b3202a; } .n small { display: block; font-size: 10px; color: #777; font-weight: 400; }
+.t { font-weight: 600; } .m { color: #666; font-size: 11.5px; } .x { white-space: pre-wrap; margin-top: 3px; } .k { margin-top: 4px; font-size: 11px; color: #8e1b1b; }
+.r2 { border-left: 4px solid #e8a33a; } .r3 { border-left: 4px solid #b3202a; }
+table { border-collapse: collapse; width: 100%; background: #fff; } td, th { border: 1px solid #d8d0c8; padding: 4px 6px; text-align: left; vertical-align: top; }
+.cols { columns: 2; column-gap: 14px; }
+@media print { body { background: #fff; padding: 0; } .bar { display: none; } .cols { columns: 2; } h2 { break-before: page; } }
+</style>
+</head>
+<body>
+<script>window.NO_AVVIO = true;</script>
+<script src="js/foto.js"></script>
+<script src="js/core.js"></script>
+<script src="js/apps.js"></script>
+<script src="data/comune.js"></script>
+<script src="data/romina.js"></script>
+<script src="data/angelo.js"></script>
+<h1>Riserva senza rete</h1>
+<div>Schede numerate dei due telefoni e indice delle parole. Se l'app non funziona, la regia legge la scheda corrispondente alla parola cercata. Bordo arancione = round 2, bordo rosso = round 3.</div>
+<div class="bar" id="bar"></div>
+<div id="out"></div>
+<script>
+const APPN = { wazzapp: 'WazzApp', messaggi: 'SMS', mail: 'Mail', note: 'Note', foto: 'Foto', calendario: 'Calendario', telefono: 'Chiamate', registratore: 'Registratore', file: 'File', mappe: 'Mappe', browser: 'Browser', banca: 'Banca', insta: 'Instaframe', shop: 'Amazzonia', casa: 'Casa', segnale: 'Segnale' };
+const STOP = new Set('il lo la i gli le un una uno di a da in con su per tra fra e o ma che non si mi ti ci vi ne è sono ho hai ha ha abbiamo del della dei delle al alla ai alle nel nella nei col come più tu io lui lei noi voi loro questo quella quello questa anche se poi già solo me te sei era ero sta sto mo tutto tutti dopo prima ora oggi ieri cosa chi'.split(' '));
+function render(tel) {
+  const D = SYS.usa(tel), idx = SYS.indice().filter(e => !e.it.opz).sort((a, b) => (a.it.round || 1) - (b.it.round || 1) || a.it._t - b.it._t);
+  let html = `<h2>Telefono di ${D.proprietario.nome} — lo ricevono i ${D.proprietario.famigliaIndaga}</h2><div class="cols">`;
+  const parole = {};
+  idx.forEach((e, n) => {
+    const num = (tel === 'romina' ? 'R' : 'A') + String(n + 1).padStart(3, '0');
+    const testo = e.it.testo || e.it.tr || (e.it.voce && e.it.voce.tr) || e.sotto || '';
+    const kw = (e.it.kw || '').trim();
+    html += `<div class="scheda r${e.it.round || 1}"><div class="n">${num}<small>round ${e.it.round || 1}</small></div><div><div class="t">${APPN[e.app] || e.app} · ${esc(e.titolo)}</div><div class="m">${e.it._t ? SYS.F.completa(e.it._t) : ''}${e.it.da && e.it.da !== 'me' && typeof e.it.da === 'string' ? ' · da ' + esc(SYS.nomeDi(e.it.da)) : e.it.da === 'me' ? ' · inviato' : ''}</div><div class="x">${esc(testo).slice(0, 600)}</div>${kw ? `<div class="k">Parole chiave: ${esc(kw)}</div>` : ''}</div></div>`;
+    (kw + ' ' + e.titolo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)).forEach(w => { (parole[w] = parole[w] || new Set()).add(num); });
+  });
+  html += `</div><h2>Indice delle parole · ${D.proprietario.breve}</h2><table><tr><th>Parola</th><th>Schede</th></tr>${Object.keys(parole).sort().map(w => `<tr><td>${w}</td><td>${[...parole[w]].join(', ')}</td></tr>`).join('')}</table>`;
+  return html;
+}
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const tel = new URLSearchParams(location.search).get('tel') || 'romina';
+const bar = document.getElementById('bar');
+['romina', 'angelo'].forEach(t => { const b = document.createElement('button'); b.textContent = 'Telefono di ' + TEL.dati[t].proprietario.breve; b.className = t === tel ? 'on' : ''; b.onclick = () => location.search = '?tel=' + t; bar.appendChild(b); });
+const p = document.createElement('button'); p.textContent = 'Stampa'; p.onclick = () => print(); bar.appendChild(p);
+const ind = document.createElement('button'); ind.textContent = 'Torna al telefono'; ind.onclick = () => location.href = 'index.html'; bar.appendChild(ind);
+document.getElementById('out').innerHTML = render(tel);
+</script>
+</body>
+</html>
