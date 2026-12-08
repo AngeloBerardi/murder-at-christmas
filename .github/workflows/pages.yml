@@ -1,5 +1,5 @@
-# Versione web dei telefoni (stessa app dell'APK) su GitHub Pages: utile per la TV (tv.html), per la riserva stampabile
-# e per aprire il telefono della propria famiglia dal browser di qualunque cellulare.
+# Versione web dei telefoni (stessa app dell'APK) pubblicata sul ramo gh-pages: utile per la TV (tv.html), per la riserva
+# stampabile e per aprire il telefono della propria famiglia dal browser di qualunque cellulare.
 # https://angeloberardi.github.io/murder-at-christmas/
 name: Sito
 on:
@@ -8,19 +8,16 @@ on:
     paths: ['www/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
-  deploy:
+  pubblica:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        with: { enablement: true }
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: www }
-      - id: d
-        uses: actions/deploy-pages@v4
+      - name: Copia www sul ramo gh-pages
+        run: |
+          cp -r www /tmp/sito && touch /tmp/sito/.nojekyll
+          cd /tmp/sito && git init -q -b gh-pages && git add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "sito $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
