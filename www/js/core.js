@@ -17,8 +17,8 @@
   if (!window.NO_AVVIO && params.get('tel') && !S.tel) { S.tel = params.get('tel'); save(); }
 
   /* ---------- tempo della storia ---------- */
-  const ROUND_ORA = { 1: '2026-12-19 21:15', 2: '2026-12-19 22:30', 3: '2026-12-19 23:45' };
-  const ROUND_FINE = { 1: '2026-12-19 22:29', 2: '2026-12-19 23:44', 3: '2026-12-20 00:59' };
+  const ROUND_ORA = { 1: '2026-12-19 16:15', 2: '2026-12-19 17:30', 3: '2026-12-19 18:45' };
+  const ROUND_FINE = { 1: '2026-12-19 17:29', 2: '2026-12-19 18:44', 3: '2026-12-19 19:59' };
   const P = s => { const [d, t = '00:00'] = s.split(' '); const [y, m, g] = d.split('-').map(Number); const [hh, mm] = t.split(':').map(Number); return new Date(y, m - 1, g, hh, mm); };
   function ora() {
     const base = P(ROUND_ORA[S.round]);

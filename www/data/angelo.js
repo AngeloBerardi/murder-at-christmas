@@ -1,4 +1,4 @@
-/* Telefono di Angelo Montecchi (33 anni, geometra allo Studio Rinaldi). Seconda vittima: muore alle 20:57 nella poltrona di Nonna Ada. Complice del Corvo.
+/* Telefono di Angelo Montecchi (33 anni, geometra allo Studio Rinaldi). Seconda vittima: muore alle 15:57 nella poltrona di Nonna Ada. Complice del Corvo.
    Lo ricevono i Capuleti, che indagano sui Montecchi. Parole degli spiriti: R1 «video», R2 «poker», R3 «nonna» (→ PIN 1912). */
 (function () {
   const C = COMUNE;
@@ -24,8 +24,8 @@
   const foto = [
     ...C.foto,
     C.video,
-    { id: 'a-albero', t: '2026-12-19 19:57', tipo: 'regali', luogo: 'Casa di Nonna Ada', didascalia: 'Sotto l\'albero', kw: 'albero lettere scatola dario pacchetti', p: { testo: '10 · 11 · 12 · A Dario', carta: '#6b1a1f', carta2: '#1d3b2a', nastro: '#d9b45a' } },
-    { id: 'a-credenza', t: '2026-12-19 20:29', tipo: 'calici', luogo: 'Casa di Nonna Ada', didascalia: 'Diciotto calici, pieni', kw: 'calici credenza prosecco brindisi', p: { pieni: true } },
+    { id: 'a-albero', t: '2026-12-19 14:57', tipo: 'regali', luogo: 'Casa di Nonna Ada', didascalia: 'Sotto l\'albero', kw: 'albero lettere scatola dario pacchetti', p: { testo: '10 · 11 · 12 · A Dario', carta: '#6b1a1f', carta2: '#1d3b2a', nastro: '#d9b45a' } },
+    { id: 'a-credenza', t: '2026-12-19 15:29', tipo: 'calici', luogo: 'Casa di Nonna Ada', didascalia: 'Diciotto calici, pieni', kw: 'calici credenza prosecco brindisi', p: { pieni: true } },
     { id: 'a-gio-orologio', t: '2026-02-02 21:15', tipo: 'polso', cartella: 'WazzApp', luogo: '', didascalia: '', kw: 'giordano orologio regalo polso compleanno', p: { cosa: 'orologio' } },
     { id: 'a-fortunato', t: '2026-12-13 23:35', tipo: 'ritratto', luogo: 'Via dei Durantini', didascalia: 'Fortunato e la sua fiaschetta', kw: 'fortunato fiaschetta sigaro festa', p: { giacca: '#7a1020', prop: 'sigaro', capelli: '#555555', fondo: '#221a1a' } },
     { id: 'a-brindisi2021', t: '2021-12-19 22:40', tipo: 'calici', luogo: 'Casa di Nonna Ada', didascalia: 'L\'ultimo brindisi con Marco', kw: '2021 marco ultimo brindisi trifoglio', p: { pieni: true, vecchio: true } },
@@ -42,7 +42,7 @@
     { id: 'a-nomentana', t: '2025-12-19 22:55', tipo: 'fiori', luogo: 'Via Nomentana, Roma', didascalia: 'Quattro anni', kw: 'marco nomentana fiori', p: { cartello: 'Via Nomentana', testo: 'M.' } },
     { id: 'a-testamento', t: '2026-12-01 09:40', tipo: 'carta', luogo: 'Casa', round: 1, didascalia: '', kw: 'testamento silvia quota', p: { testo: 'Io sottoscritto Angelo Montecchi, nato a Roma il 2 aprile 1993, nel pieno delle mie facoltà, dispongo che la mia quota dell\'appartamento di Viale Libia 138 vada a mia cugina Silvia Montecchi.\n\nRoma, 1 dicembre 2026\nAngelo Montecchi', righe: true, fs: 38, max: 34 } },
     { id: 'a-luci', t: '2026-12-08 18:20', tipo: 'luci', luogo: 'Piazza Navona', p: { or: true } },
-    { id: 'a-sera', t: '2026-12-19 18:58', tipo: 'citta', luogo: 'Viale Libia', p: { notte: true } },
+    { id: 'a-sera', t: '2026-12-19 13:58', tipo: 'citta', luogo: 'Viale Libia', p: { notte: false } },
   ];
 
   const chat = [
@@ -77,8 +77,8 @@
         ['2026-12-14 10:20', 'dario', 'Ragazzi ieri alla festa qualcuno ha visto una scatola di latta rossa, quella dei biscotti di mia madre? Era nello sgabuzzino. Ci tengo, è un ricordo.', { round: 2, kw: 'scatola latta dario biscotti' }],
         ['2026-12-14 10:25', 'fortunato', 'Te la sarai bevuta insieme al limoncello', { round: 2 }],
         ['2026-12-18 20:40', 'fortunato', 'Domani sigaro e fiaschetta. Chi non gradisce esce sul balcone', { kw: 'sigaro fiaschetta fortunato' }],
-        ['2026-12-19 21:20', 'silvia', 'Non ci credo. Non ci posso credere.', { nonletto: 1 }],
-        ['2026-12-19 22:40', 'benjamin', 'Io non c\'entro niente. Voglio che sia scritto da qualche parte. Io non c\'entro niente.', { nonletto: 1 }],
+        ['2026-12-19 16:20', 'silvia', 'Non ci credo. Non ci posso credere.', { nonletto: 1 }],
+        ['2026-12-19 17:40', 'benjamin', 'Io non c\'entro niente. Voglio che sia scritto da qualche parte. Io non c\'entro niente.', { nonletto: 1 }],
       ] },
     C.gruppo(C.serata, 'angelo'),
     C.gruppo(C.eredi, 'angelo'),
@@ -95,10 +95,10 @@
       ['2024-12-19 23:30', 'me', 'Tre anni. La felpa ce l\'ho ancora io.'],
       ['2025-12-19 22:58', 'me', 'Quattro anni. Sono passato a portarti i fiori.'],
       ['2026-07-12 03:10', 'me', 'Ho saputo chi c\'era in macchina. Una delle due me l\'ha detto lei, piangendo. Non arrabbiarti per quello che sto per fare.', { round: 2, kw: 'macchina marco saputo' }],
-      ['2026-12-19 18:30', 'me', 'Stasera si brinda di nuovo. Il tuo calice lo lascio vuoto. È per te.'],
+      ['2026-12-19 13:30', 'me', 'Oggi si brinda di nuovo. Il tuo calice lo lascio vuoto. È per te.'],
     ] },
     // Giordano
-    { id: 'giordano', ultimoAccesso: 'oggi alle 21:58', msg: [
+    { id: 'giordano', ultimoAccesso: 'oggi alle 16:58', msg: [
       ['2023-12-25 16:00', 'giordano', 'Mandami la foto col giubbotto che la metto su Instaframe 😎', { kw: 'giubbotto giallo moto' }],
       ['2023-12-25 16:02', 'me', 'Sembri un evidenziatore'],
       ['2024-10-23 10:14', 'giordano', 'Ange ma stanotte eri in giro a San Lorenzo? Mi è sembrato di vedere la tua macchina', { round: 2, kw: 'notte san lorenzo incendio enoteca' }],
@@ -114,12 +114,12 @@
       ['2026-11-12 23:40', 'giordano', 'Tutto a posto tra noi? Ultimamente mi guardi in un modo strano.', { kw: 'guardi giordano' }],
       ['2026-11-12 23:55', 'me', 'Vai a dormire Gio.'],
       ['2026-12-16 20:10', 'giordano', 'Sabato porto il sigaro buono, quello di Natale. Per Nonna. E il rosso.', { kw: 'sigaro' }],
-      ['2026-12-19 19:52', 'giordano', 'Sto parcheggiando. Hai già messo tutto sotto l\'albero?', { kw: 'albero lettere' }],
-      ['2026-12-19 19:53', 'me', 'Sì.'],
-      ['2026-12-19 19:53', 'giordano', 'Tutto tutto?'],
+      ['2026-12-19 14:52', 'giordano', 'Sto parcheggiando. Hai già messo tutto sotto l\'albero?', { kw: 'albero lettere' }],
+      ['2026-12-19 14:53', 'me', 'Sì.'],
+      ['2026-12-19 14:53', 'giordano', 'Tutto tutto?'],
     ] },
     // Dario
-    { id: 'dario', ultimoAccesso: 'oggi alle 22:31', msg: [
+    { id: 'dario', ultimoAccesso: 'oggi alle 17:31', msg: [
       ['2026-10-15 18:02', 'dario', 'Ti ho visto in posta a Piazza Bologna 😄 che spedivi?', { round: 2, kw: 'posta piazza bologna dario spedivi segue' }],
       ['2026-10-15 18:10', 'me', 'Bollette.', { round: 2 }],
       ['2026-10-15 18:11', 'dario', 'Le bollette si pagano con l\'app, Ange 😄', { round: 2 }],
@@ -130,22 +130,22 @@
       ['2026-12-14 10:30', 'dario', 'Hai visto la mia scatola di latta? Quella dei biscotti. Non la trovo dopo la festa.', { round: 2, kw: 'scatola latta biscotti' }],
       ['2026-12-14 10:45', 'me', 'No.', { round: 2 }],
       ['2026-12-14 10:46', 'dario', 'Strano. Se la trovi riportamela. Ci tengo. Davvero.', { round: 2 }],
-      ['2026-12-19 18:40', 'dario', 'Stasera il brindisi lo chiamo io, ok? Alle 8:45 in punto, un colpo di cucchiaino e su i calici. Tu non fare il solito ritardatario 🥂', { kw: 'brindisi cucchiaino calici dario' }],
+      ['2026-12-19 13:40', 'dario', 'Oggi il brindisi lo chiamo io, ok? Alle 15:45 in punto, un colpo di cucchiaino e su i calici. Tu non fare il solito ritardatario 🥂', { kw: 'brindisi cucchiaino calici dario' }],
     ] },
     // Mamma (Anna)
-    { id: 'anna', alias: 'Mamma', ultimoAccesso: 'oggi alle 22:12', msg: [
+    { id: 'anna', alias: 'Mamma', ultimoAccesso: 'oggi alle 17:12', msg: [
       ['2026-11-07 10:20', 'anna', 'Il Corvo ha scritto della colletta di Maria Capuleti. Non dovrei, ma un po\' godo.'],
       ['2026-11-30 21:40', 'anna', 'Ti hanno visto con una Capuleti. Sotto casa sua, a Monteverde. Tuo fratello si rivolta nella tomba.', { kw: 'capuleti monteverde romina' }],
       ['2026-11-30 21:52', 'me', 'Mamma non è come pensi.'],
       ['2026-11-30 21:55', 'anna', 'L\'investigatore dice che quella notte in macchina erano due donne. Due Capuleti. E tu ci vai a cena.', { kw: 'investigatore macchina due donne capuleti marco' }],
       ['2026-11-30 21:58', 'me', 'Quale investigatore?'],
       ['2026-11-30 22:01', 'anna', 'Quello che pago da cinque anni, visto che la polizia ha archiviato. Al volante una Capuleti, accanto un\'altra. Mi manca solo il nome.'],
-      ['2026-11-30 22:10', 'me', 'Mamma, il 19 sera saprai tutto. Te lo prometto. Fidati di me una volta.'],
-      ['2026-12-19 17:30', 'anna', 'Porta la felpa di Marco. Voglio che ci sia anche lui.'],
-      ['2026-12-19 17:33', 'me', 'Ce l\'ho addosso.'],
+      ['2026-11-30 22:10', 'me', 'Mamma, il 19 saprai tutto. Te lo prometto. Fidati di me una volta.'],
+      ['2026-12-19 12:30', 'anna', 'Porta la felpa di Marco. Voglio che ci sia anche lui.'],
+      ['2026-12-19 12:33', 'me', 'Ce l\'ho addosso.'],
     ] },
     // Benjamin
-    { id: 'benjamin', ultimoAccesso: 'oggi alle 22:40', msg: [
+    { id: 'benjamin', ultimoAccesso: 'oggi alle 17:40', msg: [
       ['2026-11-06 09:15', 'benjamin', 'Ange ieri niente poker, Dario ha detto che giovedì aveva gente sua. In tre anni non ha mai saltato un giovedì. Tu sai qualcosa?', { round: 2, kw: 'poker giovedi dario gente durantini' }],
       ['2026-11-06 09:30', 'me', 'Io? Io non ci vengo nemmeno al poker.', { round: 2 }],
       ['2026-11-06 09:31', 'benjamin', 'Gio dice che c\'era pure lui. Ma non era una partita. Boh. Strano forte.', { round: 2, kw: 'poker giordano' }],
@@ -155,7 +155,7 @@
       ['2026-11-18 13:02', 'benjamin', 'Lascia stare davvero Ange.'],
     ] },
     // Silvia
-    { id: 'silvia', ultimoAccesso: 'oggi alle 21:20', msg: [
+    { id: 'silvia', ultimoAccesso: 'oggi alle 16:20', msg: [
       ['2026-10-17 08:10', 'me', 'Silvia mi dispiace per la lettera. Davvero.'],
       ['2026-10-17 08:30', 'silvia', 'Grazie. Ma se vendessimo la casa sarebbe tutto risolto, lo sai vero? 150 mila mi salvano.'],
       ['2026-12-18 19:00', 'silvia', 'Ange ma è vero che hai fatto testamento a mio favore? Me l\'ha detto la segretaria del notaio per sbaglio 😳', { kw: 'testamento silvia quota' }],
@@ -164,34 +164,34 @@
       ['2026-12-18 19:30', 'me', 'Sto bene. È solo per sicurezza. Non lo dire a nessuno.'],
     ] },
     // Fortunato
-    { id: 'fortunato', ultimoAccesso: 'oggi alle 22:05', msg: [
+    { id: 'fortunato', ultimoAccesso: 'oggi alle 17:05', msg: [
       ['2026-10-07 00:40', 'fortunato', 'Diana dice che ti ha visto in posta il giorno prima della lettera su me e Valeria. Se sei stato tu ti stacco la testa.', { kw: 'fortunato posta lettera valeria minaccia' }],
       ['2026-10-07 08:00', 'me', 'Non sono stato io Fortunato.'],
       ['2026-10-07 08:01', 'fortunato', 'Vedremo.'],
-      ['2026-12-19 20:26', 'fortunato', 'Dobbiamo parlare. Dopo il brindisi. Ho trovato una cosa nella borsa di una persona e non so che fare.', { kw: 'borsa fortunato trovato bozza' }],
-      ['2026-12-19 20:28', 'me', 'Dopo il brindisi.'],
+      ['2026-12-19 15:26', 'fortunato', 'Dobbiamo parlare. Dopo il brindisi. Ho trovato una cosa nella borsa di una persona e non so che fare.', { kw: 'borsa fortunato trovato bozza' }],
+      ['2026-12-19 15:28', 'me', 'Dopo il brindisi.'],
     ] },
     // Diana
-    { id: 'diana', ultimoAccesso: 'oggi alle 21:45', msg: [
+    { id: 'diana', ultimoAccesso: 'oggi alle 16:45', msg: [
       ['2026-10-07 09:20', 'diana', 'Lunedì ti ho visto imbucare una busta bianca alla cassetta di Piazza Bologna. Il giorno prima della lettera su mio marito. Dimmi che non sei tu.', { kw: 'diana posta busta cassetta piazza bologna' }],
       ['2026-10-07 09:45', 'me', 'Diana non sono io. Spedisco preventivi per lo studio.'],
       ['2026-10-07 09:46', 'diana', 'Di lunedì sera? A mano? Se sei tu ti rovino, Angelo. Ti rovino come hai rovinato me.'],
     ] },
     // Juan
-    { id: 'juan', ultimoAccesso: 'oggi alle 21:48', msg: [
+    { id: 'juan', ultimoAccesso: 'oggi alle 16:48', msg: [
       ['2026-09-06 01:10', 'juan', 'Tu e Romina. Lo so. Vi ho visti in macchina a luglio, sotto casa sua.', { kw: 'juan romina angelo macchina luglio' }],
       ['2026-09-06 08:30', 'me', 'Juan non è come pensi. Non stiamo insieme.'],
       ['2026-09-06 08:31', 'juan', 'E allora che fate? Le parole crociate?'],
       ['2026-12-13 01:30', 'juan', 'Sabato mi siedo vicino a lei. E guardo te.'],
     ] },
     // Maria Capuleti
-    { id: 'maria', ultimoAccesso: 'oggi alle 21:41', msg: [
+    { id: 'maria', ultimoAccesso: 'oggi alle 16:41', msg: [
       ['2026-11-08 07:30', 'maria', 'Il Corvo sei tu. Ti si legge in faccia. Pentiti finché sei in tempo, Dio vede tutto.', { kw: 'maria corvo accusa' }],
       ['2026-11-08 08:15', 'me', 'Maria, non sono io. Mi dispiace per la colletta.'],
       ['2026-12-16 07:12', 'maria', 'Sabato mi siedo vicino a te. Così ti guardo negli occhi quando arriva il momento.'],
     ] },
     // Chiara
-    { id: 'chiara', ultimoAccesso: 'oggi alle 22:40', msg: [
+    { id: 'chiara', ultimoAccesso: 'oggi alle 17:40', msg: [
       ['2025-02-14 22:00', 'chiara', 'Ti ho lasciato una lettera nella cassetta. Non ridere. Leggila e basta.'],
       ['2025-02-15 10:00', 'me', 'L\'ho letta Chiara. Sei bellissima e ti voglio bene. Ma non così. Mi dispiace.'],
       ['2025-02-15 10:05', 'chiara', 'Ok. Fai finta che non te l\'ho mai scritta.'],
@@ -200,25 +200,25 @@
       ['2026-11-28 19:51', 'chiara', 'Non c\'è niente da spiegare. Spero che ti succeda la stessa cosa. Che tutti sappiano tutto di te.'],
     ] },
     // Sara
-    { id: 'sara', ultimoAccesso: 'oggi alle 21:20', msg: [
+    { id: 'sara', ultimoAccesso: 'oggi alle 16:20', msg: [
       ['2026-12-11 23:30', 'sara', 'Dario Montecchi mi ha detto dov\'eri la notte dell\'enoteca. Davanti alla porta. Mio padre è morto là dentro. Assassino.', { round: 2, kw: 'sara enoteca notte assassino dario incendio' }],
-      ['2026-12-11 23:45', 'me', 'Sara non è come pensi. Sabato a mezzanotte saprai tutto, te lo giuro su mio fratello.', { round: 2 }],
+      ['2026-12-11 23:45', 'me', 'Sara non è come pensi. Sabato alle sette saprai tutto, te lo giuro su mio fratello.', { round: 2 }],
       ['2026-12-11 23:46', 'sara', 'Su tuo fratello. Che coraggio.', { round: 2 }],
     ] },
     // Romina (chat di famiglia, nessun segreto)
-    { id: 'romina', ultimoAccesso: 'oggi alle 20:44', msg: [
+    { id: 'romina', ultimoAccesso: 'oggi alle 15:44', msg: [
       ['2026-04-15 21:10', 'me', 'Grazie per oggi. Nonna sarebbe stata contenta di vedervi tutti, anche se litigate.'],
       ['2026-04-15 21:30', 'romina', 'Grazie a te Angelo. Mi dispiace per tutto.'],
       ['2026-07-11 09:15', 'romina', 'Sabato svuotiamo casa di Nonna, vieni anche tu? Ci sono le cose di tuo fratello in soffitta.'],
       ['2026-07-11 09:20', 'me', 'Ci sono.'],
       ['2026-12-12 13:50', 'romina', 'I calici di Nonna sono nella cassa in cantina, me li porti su tu?'],
-      ['2026-12-12 13:52', 'me', 'Sì. I ciondoli ce li hai tu?'],
+      ['2026-12-12 13:52', 'me', 'Sì. I cartoncini coi nomi li hai tu?'],
     ] },
     { id: 'luca', msg: [
       ['2026-12-18 13:00', 'luca', 'Domenica partitella alle 11?'],
       ['2026-12-18 13:20', 'me', 'Domenica alle 10 ho il notaio, se faccio in tempo arrivo'],
-      ['2026-12-19 22:15', 'luca', 'Fratè allora domani dopo il notaio daje? Ti tengo il posto in porta 🧤', { nonletto: 1 }],
-      ['2026-12-19 23:40', 'luca', 'Oh tutto bene? Non visualizzi', { nonletto: 1 }],
+      ['2026-12-19 17:15', 'luca', 'Fratè allora domani dopo il notaio daje? Ti tengo il posto in porta 🧤', { nonletto: 1 }],
+      ['2026-12-19 18:40', 'luca', 'Oh tutto bene? Non visualizzi', { nonletto: 1 }],
     ] },
     { id: 'rinaldi', msg: [['2026-12-18 17:00', 'rinaldi', 'Angelo il preventivo di Via Catania lo mandiamo lunedì. Buon weekend'], ['2026-12-18 17:10', 'me', 'Perfetto geometra, buon weekend']] },
   ];
@@ -229,10 +229,10 @@
   ];
 
   const chiamate = [
-    ['2026-12-19 23:40', 'luca', 'persa', ''],
-    ['2026-12-19 22:16', 'luca', 'persa', ''],
-    ['2026-12-19 18:20', 'anna', 'in', '2:10'],
-    ['2026-12-19 17:06', 'romina', 'in', '0:58', { kw: 'romina chiamata' }],
+    ['2026-12-19 18:40', 'luca', 'persa', ''],
+    ['2026-12-19 17:16', 'luca', 'persa', ''],
+    ['2026-12-19 13:20', 'anna', 'in', '2:10'],
+    ['2026-12-19 12:06', 'romina', 'in', '0:58', { kw: 'romina chiamata' }],
     ['2026-12-18 19:25', 'silvia', 'in', '5:42'],
     ['2026-12-14 10:50', 'dario', 'persa', '', { round: 2 }],
     ['2026-12-14 10:48', 'dario', 'persa', '', { round: 2 }],
@@ -255,9 +255,9 @@
       testo: 'Ordine n. 171-5530982-6611 · Totale 18,90 €\nLucchetto a combinazione a 4 cifre, ottone massiccio, arco 38 mm.\nConsegna prevista: martedì 15 dicembre.', letta: 1 },
     { id: 'm5', t: '2026-11-10 11:20', cartella: 'inbox', da: { nome: 'Ing. Marco Paris – Edilnova', mail: 'm.paris@edilnova.it' }, ogg: 'Proposta di acquisto Viale Libia 138',
       testo: 'Gentili eredi,\n\nla nostra proposta: euro 1.200.000 a corpo, pagamento all\'atto. La proposta decade il 20 dicembre.\n\nCordialmente\nMarco Paris', letta: 1 },
-    { id: 'm6', t: '2026-12-19 22:58', cartella: 'inbox', da: { nome: 'Fit', mail: 'no-reply@fit-app.com' }, ogg: 'Nessun battito rilevato', testo: 'Non rileviamo il battito dalle 20:57 di oggi. Controlla che l\'orologio sia indossato correttamente.' },
+    { id: 'm6', t: '2026-12-19 17:58', cartella: 'inbox', da: { nome: 'Fit', mail: 'no-reply@fit-app.com' }, ogg: 'Nessun battito rilevato', testo: 'Non rileviamo il battito dalle 15:57 di oggi. Controlla che l\'orologio sia indossato correttamente.' },
     { id: 'm7', t: '2026-12-18 23:30', cartella: 'bozze', a: 'Sara Rinaldi', ogg: 'Per Sara', round: 3, kw: 'sara enoteca padre incendio visto bozza',
-      testo: 'Sara,\n\nla notte del 23 ottobre 2024 tornavo a piedi dal concerto e sono passato per via dei Volsci. Ho visto il fumo, e ho visto un uomo uscire dal retro e correre verso la macchina. L\'ho riconosciuto.\n\nNon ho chiamato nessuno. Non ho detto niente. Tuo padre era dentro.\n\nNon sono stato io a bruciarla. Ma ho taciuto, ed è quasi la stessa cosa. Stasera, a mezzanotte, dirò il suo nome davanti a tutti. È il minimo che ti devo.\n\nAngelo' },
+      testo: 'Sara,\n\nla notte del 23 ottobre 2024 tornavo a piedi dal concerto e sono passato per via dei Volsci. Ho visto il fumo, e ho visto un uomo uscire dal retro e correre verso la macchina. L\'ho riconosciuto.\n\nNon ho chiamato nessuno. Non ho detto niente. Tuo padre era dentro.\n\nNon sono stato io a bruciarla. Ma ho taciuto, ed è quasi la stessa cosa. Oggi, alle sette, dirò il suo nome davanti a tutti. È il minimo che ti devo.\n\nAngelo' },
   ];
 
   const note = [
@@ -267,26 +267,26 @@
       testo: 'Le mie due: 71.\nIl 7 la maglia di Marco, l\'1 la mia, in porta.\nLe prime due le ha scelte R.' },
     { id: 'n3', t: '2026-12-14 00:30', titolo: 'D.', round: 2, kw: 'dario poker giovedi durantini segue daniela',
       testo: 'Dario.\n· Mi segue da ottobre. 15/10 era fuori dalla posta di Piazza Bologna, nella Golf grigia.\n· Il giovedì poker in via dei Durantini 62. Gio sempre, Benji quasi sempre. Il 5/11 l\'ha annullato: «gente mia».\n· Daniela Capuleti sa sempre le cose di casa nostra prima di noi. Da anni. Chi glielo dice?\n· Si è offerto di chiamare il brindisi. Lui. Che ai brindisi di Nonna arrivava sempre dopo.', foto: ['a-posta'] },
-    { id: 'n4', t: '2026-12-15 22:00', titolo: 'Scatola di D.', round: 2, kw: 'scatola latta quaderno dario mezzanotte',
-      testo: 'Presa domenica 13 alla sua festa, nello sgabuzzino dietro i cappotti.\nDentro: un quaderno. Date, cifre, iniziali. E una foto.\nNon la apro io. La deve aprire lui, a mezzanotte, davanti a tutti.\nLucchetto nuovo da Amazzonia.', foto: ['a-scatola'] },
+    { id: 'n4', t: '2026-12-15 22:00', titolo: 'Scatola di D.', round: 2, kw: 'scatola latta quaderno dario sette',
+      testo: 'Presa domenica 13 alla sua festa, nello sgabuzzino dietro i cappotti.\nDentro: un quaderno. Date, cifre, iniziali. E una foto.\nNon la apro io. La deve aprire lui, alle sette, davanti a tutti.\nLucchetto nuovo da Amazzonia.', foto: ['a-scatola'] },
     { id: 'n5', t: '2024-10-23 03:05', titolo: 'Quella notte', round: 2, kw: 'incendio enoteca notte volsci tonino visto',
       testo: '23 ottobre 2024, verso le 2.\nVia dei Volsci. Tornavo a piedi dall\'Atlantico.\nPrima l\'odore, poi il fumo dalle grate.\nUno usciva dal retro dell\'enoteca e correva verso una macchina. L\'ho riconosciuto subito: lo conosco da quando siamo nati.\nHo fatto due foto senza pensare. Non ho chiamato nessuno.\nIl vecchio Tonino era dentro.' },
-    { id: 'n6', t: '2026-12-19 16:00', titolo: 'Stasera', fissata: 1, colore: '#3b3a1d',
-      testo: '☑ lettere 10, 11, 12\n☑ scatola (incartata: «A Dario, da aprire davanti a tutti a mezzanotte»)\n☑ calici di Nonna x18 (su da cantina)\n☑ felpa di Marco\n☐ 20:30 filmare i calici\n☐ non guardare Gio\n☐ non bere troppo' },
+    { id: 'n6', t: '2026-12-19 11:00', titolo: 'Oggi', fissata: 1, colore: '#3b3a1d',
+      testo: '☑ lettere 10, 11, 12\n☑ scatola (incartata: «A Dario, da aprire davanti a tutti alle sette»)\n☑ calici di Nonna x18 (su da cantina)\n☑ felpa di Marco\n☐ 15:30 filmare i calici\n☐ non guardare Gio\n☐ non bere troppo' },
     { id: 'n7', t: '2026-07-12 04:00', titolo: 'Marco', kw: 'marco nomentana',
-      testo: 'Il 19 dicembre si rifà il brindisi. A casa di Nonna, con tutti.\nE a mezzanotte si dice tutto. Anche quello che ho visto io.\nAltrimenti non ha senso niente.' },
-    { id: 'n11', t: '2026-12-19 20:29', titolo: 'Video dei calici', kw: 'video calici credenza libreria riprendere filmare',
-      testo: '20:30 → telefono sulla libreria, di fronte alla credenza. Lasciarlo andare fino al brindisi.\nPer Nonna Ada: un quarto d\'ora di casa piena, i calici in fila.\n(non toccare il telefono se no si ferma)' },
+      testo: 'Il 19 dicembre si rifà il brindisi. A casa di Nonna, con tutti.\nE alle sette si dice tutto. Anche quello che ho visto io.\nAltrimenti non ha senso niente.' },
+    { id: 'n11', t: '2026-12-19 15:29', titolo: 'Video dei calici', kw: 'video calici credenza libreria riprendere filmare',
+      testo: '15:30 → telefono sulla libreria, di fronte alla credenza. Lasciarlo andare fino al brindisi.\nPer Nonna Ada: un quarto d\'ora di casa piena, i calici in fila.\n(non toccare il telefono se no si ferma)' },
     { id: 'n8', t: '2026-11-24 10:30', titolo: 'Via Catania 41', testo: 'Bagno 2,10 × 1,85\nCucina 3,40 × 2,60\nUmidità parete nord → preventivo deumidificazione\nCliente: sig.ra Pace, chiamare dopo le 18' },
     { id: 'n9', t: '2026-12-02 21:00', titolo: 'Formazione domenica', testo: 'Porta: io\nDifesa: Luca, Ste\nAttacco: Mirko, Dado\nRiserva: Pippo (se si sveglia)' },
-    { id: 'n10', t: '2026-12-10 20:00', titolo: 'Regali', testo: 'Mamma → cornice con la foto di Marco a Ostia\nSilvia → buono spesa\nGio → niente\nR. → niente. La verità, a mezzanotte.' },
+    { id: 'n10', t: '2026-12-10 20:00', titolo: 'Regali', testo: 'Mamma → cornice con la foto di Marco a Ostia\nSilvia → buono spesa\nGio → niente\nR. → niente. La verità, alle sette.' },
   ];
 
   const eventi = [
-    { t: '2026-12-19 20:00', fine: '00:30', titolo: 'Brindisi di Nonna Ada', luogo: 'Viale Libia 138, int. 9', col: '#b3202a', note: 'Portare calici, lettere, scatola.', kw: 'brindisi' },
-    { t: '2026-12-19 20:30', fine: '20:45', titolo: 'Filmare i calici', luogo: 'Casa di Nonna Ada', col: '#2c6bed', kw: 'video filmare calici' },
-    { t: '2026-12-19 22:30', titolo: 'Promemoria: mezzanotte, la scatola di Dario', avviso: 'All\'ora dell\'evento', round: 2, col: '#2c6bed', kw: 'scatola dario mezzanotte promemoria', note: 'Farla aprire a lui. Davanti a tutti.' },
-    { t: '2026-12-19 23:55', titolo: 'Mezzanotte · lettera', avviso: 'All\'ora dell\'evento', round: 3, col: '#2c6bed', kw: 'mezzanotte lettera' },
+    { t: '2026-12-19 15:00', fine: '19:30', titolo: 'Brindisi di Nonna Ada', luogo: 'Viale Libia 138, int. 9', col: '#b3202a', note: 'Portare calici, lettere, scatola.', kw: 'brindisi' },
+    { t: '2026-12-19 15:30', fine: '15:45', titolo: 'Filmare i calici', luogo: 'Casa di Nonna Ada', col: '#2c6bed', kw: 'video filmare calici' },
+    { t: '2026-12-19 17:30', titolo: 'Promemoria: alle sette, la scatola di Dario', avviso: 'All\'ora dell\'evento', round: 2, col: '#2c6bed', kw: 'scatola dario sette promemoria', note: 'Farla aprire a lui. Davanti a tutti.' },
+    { t: '2026-12-19 18:55', titolo: 'Le sette · lettera', avviso: 'All\'ora dell\'evento', round: 3, col: '#2c6bed', kw: 'sette lettera' },
     { t: '2026-12-20 10:00', fine: '11:30', titolo: 'Notaio Ferri', luogo: 'Via Po 22', col: '#37474f' },
     { t: '2026-12-20 11:00', titolo: 'Calcetto', luogo: 'Tor Sapienza', ripeti: 'Ogni domenica', col: '#2e7d32' },
     { t: '2026-12-13 21:00', titolo: 'Festa 50 anni Dario', luogo: 'Via dei Durantini 62' },
@@ -297,7 +297,7 @@
   ];
 
   window.TEL.def('angelo', {
-    proprietario: { nome: 'Angelo Montecchi', breve: 'Angelo', numero: '+39 339 640 1187', mail: 'angelo.montecchi@gmeil.it', morte: '2026-12-19 20:57', famigliaIndaga: 'Capuleti (indagano sui Montecchi)', boot: 'Angelo', lockInfo: 'Angelo Montecchi · in caso di emergenza: Mamma 06 4423 1809', connessi: 'Bluetooth · Orologio di Angelo' },
+    proprietario: { nome: 'Angelo Montecchi', breve: 'Angelo', numero: '+39 339 640 1187', mail: 'angelo.montecchi@gmeil.it', morte: '2026-12-19 15:57', famigliaIndaga: 'Capuleti (indagano sui Montecchi)', boot: 'Angelo', lockInfo: 'Angelo Montecchi · in caso di emergenza: Mamma 06 4423 1809', connessi: 'Bluetooth · Orologio di Angelo' },
     tema: { acc: '#9ecaff', acc2: '#d1e4ff', onAcc: '#00315b', accC: '#1f4a75', sfondo: 'background:url(foto/w-angelo.jpg) center/cover,radial-gradient(120% 80% at 80% 10%,#1f4a75,transparent 60%),radial-gradient(100% 70% at 10% 95%,#24304f,transparent 65%),#0d1420' },
     batteria: 41,
     home: ['mail', 'calendario', 'foto', 'mappe', 'insta', 'note', 'musica', 'banca', 'salute', 'segnale', 'registratore', 'impostazioni'],
@@ -313,7 +313,7 @@
         { nome: 'Cassetta postale', ind: 'Piazza Bologna, angolo Via Lorenzo il Magnifico', icona: 'markunread_mailbox', kw: 'posta cassetta piazza bologna' },
       ],
       cronologia: [
-        ['2026-12-19 18:55', 'Casa di Nonna Ada', 'Viale Libia 138, Roma', '', { fino: 'ora', icona: 'home' }],
+        ['2026-12-19 13:55', 'Casa di Nonna Ada', 'Viale Libia 138, Roma', '', { fino: 'ora', icona: 'home' }],
         ['2026-12-13 21:05', 'Via dei Durantini 62', 'Pietralata', '3 h 10 min', { icona: 'cake', nota: 'festa di Dario' }],
         ['2026-11-26 21:40', 'Cassetta postale Piazza Bologna', 'Piazza Bologna', '3 min', { icona: 'markunread_mailbox', kw: 'posta cassetta' }],
         ['2026-11-16 21:35', 'Cassetta postale Piazza Bologna', 'Piazza Bologna', '2 min', { icona: 'markunread_mailbox' }],
@@ -347,7 +347,7 @@
     },
     banca: { saldo: '4.906,12 €', iban: 'IT21 B036 6903 2000 0071 5520 914', tipo: 'Smart',
       mov: [
-        ['2026-12-19 18:40', 'Enoteca Il Goccetto', -34, 'Cibo e spesa'], ['2026-12-14 21:05', 'Amazzonia – lucchetto', -18.9, 'Shopping', { round: 2 }],
+        ['2026-12-19 13:40', 'Enoteca Il Goccetto', -34, 'Cibo e spesa'], ['2026-12-14 21:05', 'Amazzonia – lucchetto', -18.9, 'Shopping', { round: 2 }],
         ['2026-12-13 20:30', 'Pasticceria – torta per Dario', -42, 'Regali'], ['2026-12-10 09:00', 'Stipendio Studio Rinaldi', 1720, 'Entrate', { ic: 'work' }],
         ['2026-12-01 09:31', 'Studio Notarile Ferri', -250, 'Servizi', { nota: 'Deposito testamento olografo' }],
         ['2026-11-26 19:10', 'Tabaccheria Piazza Bologna – francobolli', -3.9, 'Servizi', { ic: 'mail', kw: 'francobolli posta' }], ['2026-11-16 19:02', 'Tabaccheria Piazza Bologna – francobolli', -3.9, 'Servizi', { ic: 'mail' }],
@@ -358,18 +358,18 @@
     insta: {
       utente: 'angelo.mntc', nome: 'Angelo', bio: 'geometra · portiere scarso · 🕊 M.', follower: 233, seguiti: 190,
       amici: [['romina', 'romi.capuleti'], ['giordano', 'gio.montecchi'], ['silvia', 'silvia.mntc'], ['luca', 'luca.portiere']],
-      feed: [{ t: '2026-12-19 18:40', foto: 'a-sera', da: 'romina', utente: 'romi.capuleti', testo: 'Casa di Nonna è di nuovo accesa 🎄 stasera si brinda', piace: 'angelo.mntc e altri 38' }],
+      feed: [{ t: '2026-12-19 13:40', foto: 'a-sera', da: 'romina', utente: 'romi.capuleti', testo: 'Casa di Nonna è di nuovo accesa 🎄 oggi si brinda', piace: 'angelo.mntc e altri 38' }],
       post: [
         { t: '2025-12-19 23:30', foto: 'a-nomentana', testo: 'Quattro anni. 🕊', piace: 'silvia.mntc e altri 52', commenti: [['romi.capuleti', '🕯'], ['gio.montecchi', 'Sempre con noi fratè']] },
         { t: '2023-12-25 16:10', foto: 'a-gio-giallo', testo: 'Natale coi cugini. Il giubbotto si vede dallo spazio 🏍😂', piace: 'gio.montecchi e altri 41', commenti: [['gio.montecchi', 'Invidia']] },
         { t: '2021-06-14 22:00', foto: 'a-marco', testo: 'Vent\'anni il mio fratellino', piace: 'mamma e altri 88' },
       ],
-      storie: [{ t: '2026-12-19 18:45', foto: 'a-albero', testo: 'I calici di Nonna tornano.', viste: ['romi.capuleti', 'gio.montecchi', 'silvia.mntc', 'dario_mntc', 'chiaracap'] }],
+      storie: [{ t: '2026-12-19 13:45', foto: 'a-albero', testo: 'I calici di Nonna tornano.', viste: ['romi.capuleti', 'gio.montecchi', 'silvia.mntc', 'dario_mntc', 'chiaracap'] }],
       dm: [{ id: 'dm-chiara', nome: 'chiaracap', con: 'chiara', handle: 'Chiara Capuleti', msg: [['2025-02-14 21:50', 'chiara', 'Non guardare la cassetta della posta stasera. Anzi sì. Guardala.'], ['2025-02-15 10:10', 'me', 'Ti ho scritto su WazzApp ❤️ Ti voglio bene Chiara']] }],
       notifiche: [],
     },
     musica: { playlist: [{ nome: 'Marco 🕊', col: '#5e35b1', ic: 'favorite' }, { nome: 'Calcetto pre-partita', col: '#2e7d32' }, { nome: 'Cantiere', col: '#ef6c00' }, { nome: 'Brani che ti piacciono', col: '#3949ab', ic: 'favorite' }],
-      recenti: [{ t: '2026-12-19 18:10', titolo: 'Fairytale of New York', artista: 'The Pogues', col: '#1b5e20' }, { t: '2026-12-19 17:50', titolo: 'Notte prima degli esami', artista: 'Antonello Venditti', col: '#37474f', dove: 'Playlist Marco 🕊' }, { t: '2026-12-15 23:30', titolo: 'Hurt', artista: 'Johnny Cash', col: '#212121' }] },
+      recenti: [{ t: '2026-12-19 13:10', titolo: 'Fairytale of New York', artista: 'The Pogues', col: '#1b5e20' }, { t: '2026-12-19 12:50', titolo: 'Notte prima degli esami', artista: 'Antonello Venditti', col: '#37474f', dove: 'Playlist Marco 🕊' }, { t: '2026-12-15 23:30', titolo: 'Hurt', artista: 'Johnny Cash', col: '#212121' }] },
     shop: { ordini: [
       { t: '2026-12-14 21:05', articolo: 'Lucchetto a combinazione 4 cifre, ottone, arco 38 mm', prezzo: '18,90 €', ic: 'lock', col: '#9e7a2e', round: 2, kw: 'lucchetto scatola' },
       { t: '2026-12-10 18:00', articolo: 'Supporto da tavolo per smartphone, regolabile', prezzo: '9,90 €', ic: 'smartphone', col: '#546e7a', kw: 'video supporto telefono' },
@@ -377,19 +377,19 @@
       { t: '2026-11-20 12:00', articolo: 'Guanti da portiere taglia 10', prezzo: '29,00 €', ic: 'sports_soccer', col: '#2e7d32' },
     ] },
     salute: { giorni: [
-      { t: '2026-12-19 20:57', passi: 6412, km: 4.6, notaBattito: 'Ritmo irregolare dalle 20:47 · nessun battito dalle 20:57', battito: [['20:00', 82], ['20:15', 88], ['20:30', 79], ['20:45', 121], ['20:47', 58], ['20:49', 132], ['20:51', 47], ['20:53', 41], ['20:55', 34], ['20:56', 22], ['20:57', 0], ['21:05', 0]], kw: 'battito cuore orologio 20:57 irregolare' },
+      { t: '2026-12-19 15:57', passi: 6412, km: 4.6, notaBattito: 'Ritmo irregolare dalle 15:47 · nessun battito dalle 15:57', battito: [['15:00', 82], ['15:15', 88], ['15:30', 79], ['15:45', 121], ['15:47', 58], ['15:49', 132], ['15:51', 47], ['15:53', 41], ['15:55', 34], ['15:56', 22], ['15:57', 0], ['16:05', 0]], kw: 'battito cuore orologio 15:57 irregolare' },
       { t: '2026-12-18 22:00', passi: 8890, km: 6.4 }, { t: '2026-12-17 22:00', passi: 7210, km: 5.1 }, { t: '2026-12-13 23:59', passi: 11240, km: 8.0, nota: 'festa' },
       { t: '2026-11-05 23:00', passi: 9020, km: 6.5 }, { t: '2026-10-15 22:00', passi: 10330, km: 7.4 },
     ] },
     registratore: [
-      { t: '2026-12-18 00:40', titolo: 'Per mezzanotte', dur: '1:34', round: 3, kw: 'confessione incendio mezzanotte visto',
-        tr: 'Mi chiamo Angelo Montecchi. Il 23 ottobre di due anni fa, alle due di notte, ero in via dei Volsci. Ho visto un uomo uscire dal retro dell\'enoteca dei Capuleti mentre il fumo usciva dalle grate. Era uno di noi. Un Montecchi. Non ho chiamato nessuno. Dentro c\'era Tonino, il papà di Sara. … Stasera dirò il suo nome davanti a tutti. Poi dirò il mio.' },
+      { t: '2026-12-18 00:40', titolo: 'Per le sette', dur: '1:34', round: 3, kw: 'confessione incendio sette visto',
+        tr: 'Mi chiamo Angelo Montecchi. Il 23 ottobre di due anni fa, alle due di notte, ero in via dei Volsci. Ho visto un uomo uscire dal retro dell\'enoteca dei Capuleti mentre il fumo usciva dalle grate. Era uno di noi. Un Montecchi. Non ho chiamato nessuno. Dentro c\'era Tonino, il papà di Sara. … Oggi dirò il suo nome davanti a tutti. Poi dirò il mio.' },
       { t: '2026-11-24 10:20', titolo: 'Via Catania 41', dur: '0:38', tr: 'Bagno due e dieci per uno e ottantacinque. Cucina tre e quaranta per due e sessanta. Umidità sulla parete nord, sentire la signora Pace per il preventivo.' },
     ],
     file: [{ t: '2026-12-01 10:16', nome: 'Copia_testamento.jpg', tipo: 'JPG', dim: '1,8 MB', foto: 'a-testamento' }, { t: '2026-11-10 11:25', nome: 'Proposta_Edilnova_VialeLibia138.pdf', tipo: 'PDF', dim: '210 KB', testo: 'EDILNOVA S.r.l.\nProposta irrevocabile di acquisto\n\nImmobile: Roma, Viale Libia 138, int. 9 (mq 142)\nPrezzo offerto: euro 1.200.000,00\nValidità: fino al 20/12/2026\nCondizione: sottoscrizione di tutti gli otto coeredi.' }],
-    sveglie: [{ ora: '07:00', nome: 'Cantiere', giorni: 'lun–ven', on: true }, { ora: '23:58', nome: 'Mezzanotte', giorni: 'sab 19 dic', on: true }, { ora: '09:00', nome: 'Notaio', giorni: 'dom 20 dic', on: true }],
-    avvisi: [{ t: '2026-12-19 20:47', app: 'salute', titolo: 'Fit', testo: 'Rilevato ritmo cardiaco irregolare. Se non ti senti bene chiedi aiuto.' }, { t: '2026-12-19 20:58', app: 'salute', titolo: 'Fit', testo: 'Nessun battito rilevato dalle 20:57' },
-      { t: '2026-12-19 21:15', round: 2, app: 'foto', titolo: 'Video migliorato', testo: '«Per Nonna Ada»: la versione stabilizzata è pronta', apri: { app: 'foto', id: 'a-video' } },
-      { t: '2026-12-19 22:30', round: 3, app: 'foto', titolo: 'Dettaglio pronto', testo: '«Per Nonna Ada»: ingrandimento delle mani completato', apri: { app: 'foto', id: 'a-video' } }],
+    sveglie: [{ ora: '07:00', nome: 'Cantiere', giorni: 'lun–ven', on: true }, { ora: '18:58', nome: 'Le sette', giorni: 'sab 19 dic', on: true }, { ora: '09:00', nome: 'Notaio', giorni: 'dom 20 dic', on: true }],
+    avvisi: [{ t: '2026-12-19 15:47', app: 'salute', titolo: 'Fit', testo: 'Rilevato ritmo cardiaco irregolare. Se non ti senti bene chiedi aiuto.' }, { t: '2026-12-19 15:58', app: 'salute', titolo: 'Fit', testo: 'Nessun battito rilevato dalle 15:57' },
+      { t: '2026-12-19 16:15', round: 2, app: 'foto', titolo: 'Video migliorato', testo: '«Per Nonna Ada»: la versione stabilizzata è pronta', apri: { app: 'foto', id: 'a-video' } },
+      { t: '2026-12-19 17:30', round: 3, app: 'foto', titolo: 'Dettaglio pronto', testo: '«Per Nonna Ada»: ingrandimento delle mani completato', apri: { app: 'foto', id: 'a-video' } }],
   });
 })();

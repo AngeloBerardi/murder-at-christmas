@@ -3,13 +3,13 @@
 I file vanno in `www/foto/` (video in `www/video/`) con il nome esatto della tabella. Finché mancano, il telefono mostra un riquadro «Foto da inserire».
 Da GitHub: apri la cartella → **Add file → Upload files** → **Commit changes**. L'APK e il sito si rigenerano da soli in pochi minuti.
 
-**Essenziale** = serve per risolvere il caso o per un indizio chiave: va messa prima della serata.
+**Essenziale** = serve per risolvere il caso o per un indizio chiave: va messa prima del gioco.
 
 ## Con persone (le realizzi tu)
 
 | File | Telefono | Round | Cosa deve mostrare |
 |---|---|---|---|
-| `x-gruppo.jpg` | entrambi | 1 | **Essenziale.** Foto di gruppo del 19/12 alle 20:09 in salotto: si devono vedere l'orologio d'oro (cinturino verde) di Giordano e il braccialetto rosso di Ilaria. |
+| `x-gruppo.jpg` | entrambi | 1 | **Essenziale.** Foto di gruppo del 19/12 alle 15:09 in salotto: si devono vedere l'orologio d'oro (cinturino verde) di Giordano e il braccialetto rosso di Ilaria. |
 | `a-gio-orologio.jpg` | Angelo | 1 | **Essenziale.** Polso di Giordano con l'orologio d'oro, cinturino verde. |
 | `r-ila-braccialetto.jpg` | Romina | 1 | **Essenziale.** Polso di Ilaria col braccialetto rosso. |
 | `a-incendio.jpg` | Angelo | 2 | **Essenziale.** Notte, fuoco, insegna «ENOTECA CAPULETI», una sagoma scura irriconoscibile. |
@@ -27,14 +27,14 @@ Il link apre la ricerca su Wikimedia Commons: controlla la licenza della foto ch
 
 | File | Telefono | Round | Cosa deve mostrare | Repertorio |
 |---|---|---|---|---|
-| `x-ciondoli.jpg` | entrambi | 1 | **Essenziale.** Ciondoli d'argento sui calici: stella e campana ben distinguibili. | [cerca](https://commons.wikimedia.org/w/index.php?search=silver%20charm%20star%20bell%20wine%20glass&title=Special:MediaSearch&type=image) |
+| `x-nomi.jpg` | entrambi | 1 | **Essenziale.** I calici di Nonna in fila sulla credenza, ognuno con davanti il cartoncino col nome (segnabicchiere): si devono leggere i nomi, soprattutto «Romina» e «Angelo» ai due capi della fila. | [cerca](https://commons.wikimedia.org/w/index.php?search=place%20cards%20wine%20glasses%20table&title=Special:MediaSearch&type=image) |
 | `x-calici.jpg` | entrambi | 1 | I calici di cristallo di Nonna, vuoti, sul tavolo. | [cerca](https://commons.wikimedia.org/w/index.php?search=antique%20crystal%20wine%20glasses%20table&title=Special:MediaSearch&type=image) |
 | `r-calici-ada.jpg` | Romina | 1 | I calici nella vetrina (luglio). | [cerca](https://commons.wikimedia.org/w/index.php?search=crystal%20glasses%20display%20cabinet&title=Special:MediaSearch&type=image) |
 | `a-credenza.jpg` | Angelo | 1 | Calici pieni sulla credenza (18). | [cerca](https://commons.wikimedia.org/w/index.php?search=full%20wine%20glasses%20tray%20christmas&title=Special:MediaSearch&type=image) |
 | `a-brindisi2021.jpg` | Angelo | 1 | Calici pieni del 2021, foto un po' vecchia. | [cerca](https://commons.wikimedia.org/w/index.php?search=champagne%20glasses%20toast%20christmas&title=Special:MediaSearch&type=image) |
 | `r-prosecco.jpg` | Romina | 1 | Bottiglie di prosecco in enoteca. | [cerca](https://commons.wikimedia.org/w/index.php?search=prosecco%20bottles&title=Special:MediaSearch&type=image) |
-| `r-vinbrule.jpg` | Romina | 1 | Vin brulé. | [cerca](https://commons.wikimedia.org/w/index.php?search=mulled%20wine%20mug&title=Special:MediaSearch&type=image) |
-| `r-albero.jpg` | Romina | 1 | Buste e pacchi sotto l'albero (se si legge: «brindisi · dieci · mezzanotte»). | [cerca](https://commons.wikimedia.org/w/index.php?search=presents%20under%20christmas%20tree&title=Special:MediaSearch&type=image) |
+| `r-caffe.jpg` | Romina | 1 | Caffè e panettone sul tavolo. | [cerca](https://commons.wikimedia.org/w/index.php?search=coffee%20panettone%20table&title=Special:MediaSearch&type=image) |
+| `r-albero.jpg` | Romina | 1 | Buste e pacchi sotto l'albero (se si legge: «brindisi · dieci · le sette»). | [cerca](https://commons.wikimedia.org/w/index.php?search=presents%20under%20christmas%20tree&title=Special:MediaSearch&type=image) |
 | `a-albero.jpg` | Angelo | 1 | Pacchi sotto l'albero (se si legge: «10 · 11 · 12 · A Dario»). | [cerca](https://commons.wikimedia.org/w/index.php?search=christmas%20gifts%20under%20tree&title=Special:MediaSearch&type=image) |
 | `r-regali-ila.jpg` | Romina | 1 | **Essenziale.** Regali con carta a glitter dorati. | [cerca](https://commons.wikimedia.org/w/index.php?search=golden%20glitter%20gift%20wrapping&title=Special:MediaSearch&type=image) |
 | `r-casa.jpg` | Romina | 1 | Salotto con albero acceso. | [cerca](https://commons.wikimedia.org/w/index.php?search=living%20room%20christmas%20tree%20lights&title=Special:MediaSearch&type=image) |
@@ -48,7 +48,7 @@ Il link apre la ricerca su Wikimedia Commons: controlla la licenza della foto ch
 | `r-mare2.jpg` | Romina | 1 | Mare di Sperlonga di giorno. | [cerca](https://commons.wikimedia.org/w/index.php?search=Sperlonga%20spiaggia&title=Special:MediaSearch&type=image) |
 | `r-roma.jpg` | Romina | 1 | Roma dal Gianicolo. | [cerca](https://commons.wikimedia.org/w/index.php?search=Roma%20panorama%20Gianicolo&title=Special:MediaSearch&type=image) |
 | `r-roma-notte.jpg` | Romina | 1 | Roma di notte. | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20night%20rooftops&title=Special:MediaSearch&type=image) |
-| `a-sera.jpg` | Angelo | 1 | Viale Libia la sera. | [cerca](https://commons.wikimedia.org/w/index.php?search=Viale%20Libia%20Roma&title=Special:MediaSearch&type=image) |
+| `a-sera.jpg` | Angelo | 1 | Viale Libia di giorno. | [cerca](https://commons.wikimedia.org/w/index.php?search=Viale%20Libia%20Roma&title=Special:MediaSearch&type=image) |
 | `a-calcetto.jpg` | Angelo | 1 | Campo da calcetto. | [cerca](https://commons.wikimedia.org/w/index.php?search=five-a-side%20football%20pitch&title=Special:MediaSearch&type=image) |
 | `a-scatola.jpg` | Angelo | 2 | **Essenziale.** Scatola di latta con lucchetto a combinazione. | [cerca](https://commons.wikimedia.org/w/index.php?search=tin%20box%20combination%20padlock&title=Special:MediaSearch&type=image) |
 | `r-auto.jpg` | Romina | 3 | **Essenziale.** Panda rossa di notte davanti al civico 62 (05/11). | [cerca](https://commons.wikimedia.org/w/index.php?search=red%20Fiat%20Panda%20night%20street&title=Special:MediaSearch&type=image) |
@@ -56,13 +56,13 @@ Il link apre la ricerca su Wikimedia Commons: controlla la licenza della foto ch
 
 ## Video (`www/video/`)
 
-Il telefono va lasciato a registrare sulla libreria, rivolto alla credenza: le mani devono comparire alle 20:38 (calice con la stella) e alle 20:41 (calice con la campana). Clip brevi, ben sotto i 100 MB a file (limite di GitHub).
+Il telefono va lasciato a registrare sulla libreria, rivolto alla credenza: le mani devono comparire alle 15:38 (calice di Romina) e alle 15:41 (calice di Angelo); i segnabicchiere con i nomi devono leggersi. Clip brevi, ben sotto i 100 MB a file (limite di GitHub).
 
 | File | Round | Contenuto |
 |---|---|---|
 | `calici-1.mp4` | 1 | Originale: poca luce, mosso; non si deve capire chi è. |
-| `calici-2.mp4` | 2 | Migliorato: stabilizzato e schiarito; sigaro, unghie con glitter, ciondoli. |
-| `calici-3.mp4` | 3 | Dettaglio sulle mani: orologio d'oro al calice con la stella, braccialetto rosso a quello con la campana. |
+| `calici-2.mp4` | 2 | Migliorato: stabilizzato e schiarito; sigaro, unghie con glitter, segnabicchiere con i nomi leggibili. |
+| `calici-3.mp4` | 3 | Dettaglio sulle mani: orologio d'oro al calice di Romina, braccialetto rosso a quello di Angelo. |
 
 Facoltativo: `foto/a-video.jpg` come copertina del video in galleria.
 

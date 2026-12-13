@@ -968,7 +968,7 @@ ${[['Numero di telefono', Pp.numero], ['Modello', 'Pixel 8 (GKWS6)'], ['Versione
       const el = schermata(win, tb('Regia', '', true) + `<div class="body regia">
 <p>Telefono di <b>${esc(D().proprietario.nome)}</b>. Ora nella storia: <b>${F.data(ora())} ${F.hm(ora())}</b>.</p>
 <h3>Round</h3><div class="seg">${[1, 2, 3].map(r => `<button data-r="${r}" class="${s.round === r ? 'on' : ''}">Round ${r}<br><small>${SYS.ROUND_ORA[r].slice(11)}</small></button>`).join('')}</div>
-<p>Il round sblocca i contenuti del round e porta l'orologio all'ora della storia (21:15, 22:30, 23:45). Arrivano le notifiche nuove.</p>
+<p>Il round sblocca i contenuti del round e porta l'orologio all'ora della storia (16:15, 17:30, 18:45). Arrivano le notifiche nuove.</p>
 <h3>Modalità</h3><div class="seg"><button data-m="libero" class="${s.modo === 'libero' ? 'on' : ''}">Telefono libero</button><button data-m="ricerca" class="${s.modo === 'ricerca' ? 'on' : ''}">Solo ricerca</button></div>
 <p>«Solo ricerca» è la regola del documento: le app mostrano solo ciò che è stato trovato con la ricerca, max 5 risultati, <b>${s.limite}</b> ricerche per round (usate in questo round: ${SYS.ricercheUsate()}).</p>
 <div class="seg" style="margin-top:6px">${[5, 10, 15, 99].map(n => `<button data-l="${n}" class="${s.limite === n ? 'on' : ''}">${n === 99 ? '∞' : n}</button>`).join('')}</div>

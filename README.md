@@ -9,7 +9,7 @@ App Android che trasforma un telefono nel cellulare di **Romina Capuleti** o di 
 
 1. Dal telefono Android apri: **https://github.com/AngeloBerardi/murder-at-christmas/releases/download/android/telefono.apk**
 2. Installa l'APK (consenti l'installazione da origini sconosciute). L'app si chiama «Telefono».
-3. Al primo avvio scegli **Romina** o **Angelo**. Il telefono si apre sulla schermata di blocco alle 21:15 della storia.
+3. Al primo avvio scegli **Romina** o **Angelo**. Il telefono si apre sulla schermata di blocco alle 16:15 della storia.
 
 La stessa app gira anche nel browser: **https://angeloberardi.github.io/murder-at-christmas/?tel=romina** (o `?tel=angelo`). Serve per far aprire il telefono della famiglia a tutti i suoi membri, come prevede il documento.
 
@@ -19,7 +19,7 @@ Si apre in due modi, PIN **2512**:
 - tieni premuto l'orologio della barra di stato per 3 secondi;
 - oppure Impostazioni › Informazioni sullo smartphone › tocca 7 volte «Numero build».
 
-Dalla regia: round 1, 2, 3 (portano l'ora a 21:15, 22:30, 23:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 10 ricerche per round, massimo 5 risultati, le app mostrano solo ciò che è stato trovato), appunto di Dario (opzione B del round 3), video dei calici anche sul telefono di Romina, PIN di blocco, reset.
+Dalla regia: round 1, 2, 3 (portano l'ora a 16:15, 17:30, 18:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 10 ricerche per round, massimo 5 risultati, le app mostrano solo ciò che è stato trovato), appunto di Dario (opzione B del round 3), video dei calici anche sul telefono di Romina, PIN di blocco, reset.
 
 La guida completa con la mappa degli indizi è in [docs/REGIA.md](docs/REGIA.md) (contiene la soluzione).
 

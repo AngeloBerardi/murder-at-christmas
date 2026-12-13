@@ -5,7 +5,7 @@
 ## La soluzione in breve
 
 - Il Corvo è **Romina**, con **Angelo** complice.
-- **Giordano** avvelena il calice con la **stella** (Romina) alle 20:38; **Ilaria** quello con la **campana** (Angelo) alle 20:41. Si sono scambiati le vittime.
+- **Giordano** avvelena il calice di **Romina** alle 15:38; **Ilaria** quello di **Angelo** alle 15:41. Si sono scambiati le vittime.
 - **Dario**, informatore pagato da Daniela, ha messo insieme il patto giovedì **5 novembre** e ha chiamato il brindisi.
 
 ## Le cose fisiche da allineare all'app
@@ -14,13 +14,13 @@
 |---|---|---|
 | PIN della lettera 12 (TV, `tv.html`) | **1912** | Telefono di Angelo, nota «Nonna», round 3 (parola: «nonna») |
 | Lucchetto della scatola di Dario | **4771** | **47** nel telefono di Romina (nota «Scatola D.»), **71** in quello di Angelo (nota «Scatola»), round 3 |
-| Appunto nella scatola | «Gio 5/11 — I. campana, G. stella» | Opzione B: Regia › «Appunto di Dario» lo fa comparire anche sul telefono di Romina |
-| Calici | stella = Romina, campana = Angelo | Nota «Calici 19/12», foto dei ciondoli |
+| Appunto nella scatola | «Gio 5/11 — I. → calice di A., G. → calice di R.» | Opzione B: Regia › «Appunto di Dario» lo fa comparire anche sul telefono di Romina |
+| Calici | Romina a un capo della fila, Angelo all'altro, ognuno col suo segnabicchiere (cartoncino col nome) | Nota «Calici 19/12», foto «I calici col nome» (`x-nomi`) |
 
 ## Come si usa
 
 - **Regia**: tieni premuto l'orologio in alto per 3 secondi (PIN **2512**).
-- **Round** 1, 2, 3: ore 21:15, 22:30, 23:45 della storia. Va cambiato **su ogni dispositivo**: i telefoni non comunicano tra loro.
+- **Round** 1, 2, 3: ore 16:15, 17:30, 18:45 della storia (pomeriggio). Va cambiato **su ogni dispositivo**: i telefoni non comunicano tra loro.
 - **Solo ricerca**: le app mostrano solo ciò che è stato trovato (5 risultati, 10 ricerche per round). Il conteggio è **per dispositivo**: se la famiglia apre il telefono su più cellulari, decidete che si cerca da uno solo.
 - **Contorno**: messaggi, foto, spese e spostamenti da gennaio servono solo a rendere vero il telefono. Nella ricerca escono sempre dopo gli indizi e non finiscono nelle schede di riserva.
 - **Telefono libero**: si sfoglia tutto (utile per le prove).
@@ -29,8 +29,8 @@
 
 ## Blocchi dentro i telefoni
 
-- **Segnale** (chat segreta, Romina = «Stella» per Angelo, Angelo = «Campana» per Romina) si apre al round 2.
-- La nota «Spedizioni» di Romina è bloccata: password **campana** («il ciondolo di chi mi aiuta»).
+- **Segnale** (chat segreta; i soprannomi di quando erano piccoli: Romina = «Stella» per Angelo, Angelo = «Campana» per Romina) si apre al round 2.
+- La nota «Spedizioni» di Romina è bloccata: password **campana** («come chiamo chi mi aiuta»: il nome con cui ha salvato Angelo su Segnale).
 - Wi-Fi di casa: `NonnaAda1962`.
 - **Cartella protetta**: sul telefono di Angelo le foto dell'incendio (sagoma al round 2, giubbotto giallo al round 3); su quello di Romina la lettera, poi al round 3 la Panda e gli screenshot del 2021.
 
@@ -47,7 +47,7 @@
 
 ## Il video dei calici
 
-Nel telefono di Angelo, in tre versioni: **Originale** (round 1), **Migliorato** (round 2), **Dettaglio** (round 3: orologio d'oro di Giordano alla stella, braccialetto rosso di Ilaria alla campana). I file vanno in `www/video/`: vedi [IMMAGINI.md](IMMAGINI.md).
+Nel telefono di Angelo, in tre versioni: **Originale** (round 1), **Migliorato** (round 2), **Dettaglio** (round 3: orologio d'oro di Giordano al calice di Romina, braccialetto rosso di Ilaria a quello di Angelo). I file vanno in `www/video/`: vedi [IMMAGINI.md](IMMAGINI.md).
 
 ## Il cancello
 
@@ -55,9 +55,9 @@ Con i soli contenuti dei round 1 e 2 non si arriva agli assassini: servono il te
 
 ## Da decidere (punti del documento)
 
-1. Il video parte alle 20:30 ma le mani compaiono alle 20:38 e 20:41: l'app lo tratta come un telefono lasciato a registrare sulla libreria. Giratelo così.
-2. La busta della lettera 11 dice «Da aprire alle dieci», ma il round 2 nella storia è alle 22:30.
-3. I Montecchi non hanno il telefono di Angelo, eppure devono vedere la mano di Ilaria sulla campana: o accendete «Video dei calici anche sul telefono di Romina», o lo mostrate voi.
+1. Il video parte alle 15:30 ma le mani compaiono alle 15:38 e 15:41: l'app lo tratta come un telefono lasciato a registrare sulla libreria. Giratelo così.
+2. La busta della lettera 11 dice «Da aprire alle cinque e mezza»: coincide con il round 2 (17:30).
+3. I Montecchi non hanno il telefono di Angelo, eppure devono vedere la mano di Ilaria sul calice di Angelo: o accendete «Video dei calici anche sul telefono di Romina», o lo mostrate voi.
 4. Nell'app la chat con Danilo non fa il nome di Ilaria da sola (c'è un elenco di chi è passato), così l'opzione A del round 2 conserva il suo peso.
 
 ## Immagini, video, vocali
