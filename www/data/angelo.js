@@ -262,7 +262,7 @@
 
   const note = [
     { id: 'n1', t: '2026-12-15 22:40', titolo: 'Nonna', round: 3, colore: '#1d2f5b', kw: 'nonna pin codice lettera 12 dodicesima 1912',
-      testo: 'PIN dell\'ultima lettera: 1912.\nIl 19 dicembre: il compleanno di Nonna e il suo brindisi.\nSolo chi c\'era ai suoi brindisi poteva arrivarci.' },
+      testo: 'PIN della dodicesima lettera: 1912.\nIl 19 dicembre: il compleanno di Nonna e il suo brindisi.\nSolo chi c\'era ai suoi brindisi poteva arrivarci.' },
     { id: 'n2', t: '2026-12-15 22:42', titolo: 'Scatola', round: 3, kw: 'scatola lucchetto cifre codice dario 71',
       testo: 'Le mie due: 71.\nIl 7 la maglia di Marco, l\'1 la mia, in porta.\nLe prime due le ha scelte R.' },
     { id: 'n3', t: '2026-12-14 00:30', titolo: 'D.', round: 2, kw: 'dario poker giovedi durantini segue daniela',

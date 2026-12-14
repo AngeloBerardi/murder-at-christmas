@@ -298,8 +298,8 @@
       testo: 'Il tuo pacco è stato consegnato.\n\n· Carta pergamena anticata A4, 50 fogli\n· Buste bianche senza finestra, 100 pz\n· Guanti in nitrile monouso, 100 pz', letta: 1 },
     { id: 'm10', t: '2026-12-19 14:05', cartella: 'bozze', a: '', ogg: 'Per Vale', round: 2, kw: 'bozza vale lettera',
       testo: 'Vale, se stai leggendo questa mail vuol dire che oggi non è andata come doveva.\n\nNon ho scritto le lettere per cattiveria. Le ho scritte perché cinque anni fa ho visto morire un ragazzo e ho taciuto, e Angelo ha visto morire un uomo e ha taciuto. Abbiamo deciso di smettere di tacere tutti e due, insieme.\n\nLa mia parte della casa è tua perché tu non la venderai. Fai rifare il brindisi di Nonna. Ogni anno.' },
-    { id: 'm11', t: '2026-12-19 13:50', cartella: 'programmata', programmata: 'sab 19 dic, 19:30', a: 'cronaca@corrieredellacapitale.it', ogg: 'Le lettere del Corvo – la dodicesima', round: 3, kw: 'dodicesima lettera giornale sette programmata',
-      testo: 'Alla redazione,\n\nin allegato la dodicesima e ultima lettera di una serie di dodici. Riguarda due morti avvenute a Roma: la notte del 19 dicembre 2021 sulla Via Nomentana e la notte del 23 ottobre 2024 in via dei Volsci.\n\nSe riceverete questa mail, significa che non sono riuscita a leggerla io alle sette.\n\nR.C.', all: [{ nome: 'dodicesima.pdf', dim: '1,1 MB · protetto da password', tipo: 'PDF' }] },
+    { id: 'm11', t: '2026-12-19 13:50', cartella: 'programmata', programmata: 'sab 19 dic, 19:30', a: 'cronaca@corrieredellacapitale.it', ogg: 'Le lettere del Corvo – l\'ultima', round: 3, kw: 'ultima lettera giornale sette programmata',
+      testo: 'Alla redazione,\n\nin allegato l\'ultima lettera della serie. Riguarda due morti avvenute a Roma: la notte del 19 dicembre 2021 sulla Via Nomentana e la notte del 23 ottobre 2024 in via dei Volsci.\n\nSe riceverete questa mail, significa che non sono riuscita a leggerla io alle sette.\n\nR.C.', all: [{ nome: 'ultima-lettera.pdf', dim: '1,1 MB · protetto da password', tipo: 'PDF' }] },
   ];
 
   const note = [
