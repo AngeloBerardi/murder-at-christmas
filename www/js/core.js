@@ -83,8 +83,11 @@
   const nomeDi = id => id === 'me' ? 'Tu' : (contatto(id).nomeC);
   const COLORI = ['#c2185b', '#7b1fa2', '#3949ab', '#0288d1', '#00897b', '#689f38', '#f57c00', '#6d4c41', '#5e35b1', '#d81b60', '#00838f', '#ef6c00'];
   function colore(id) { const c = D.contatti.find(x => x.id === id); if (c && c.col) return c.col; let s = 0; for (const ch of String(id)) s += ch.charCodeAt(0); return COLORI[s % COLORI.length]; }
+  // ritratti degli invitati (www/ritratti/<id>.jpg); Romina e Angelo, i padroni dei telefoni, restano con l'iniziale
+  const RITRATTI = ['anna', 'dario', 'giordano', 'fortunato', 'benjamin', 'silvia', 'valeriav', 'sara', 'diana', 'juan', 'ilaria', 'daniela', 'maria', 'chiara', 'danilo', 'valeriam'];
   function avatar(id, cls = '') {
     const c = contatto(id), n = (c.nome || '?').replace(/[^A-Za-zÀ-ÿ0-9]/g, '');
+    if (!c.foto && RITRATTI.includes(id)) return `<div class="av ${cls}" style="background:${colore(id)} url('ritratti/${id}.jpg') center/cover"></div>`;
     if (c.foto) { const f = D.foto.find(x => x.id === c.foto) || { id: c.foto, tipo: 'luci', p: {} }; return `<div class="av ${cls}" style="background-image:url('${FOTO.svg(f)}')"></div>`; }
     return `<div class="av ${cls}" style="background:${colore(id)}">${esc((n[0] || '?').toUpperCase())}</div>`;
   }
