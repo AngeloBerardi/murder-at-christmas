@@ -139,7 +139,7 @@
       ['2026-11-30 21:52', 'me', 'Mamma non è come pensi.'],
       ['2026-11-30 21:55', 'anna', 'L\'investigatore dice che quella notte in macchina erano due donne. Due Capuleti. E tu ci vai a cena.', { kw: 'investigatore macchina due donne capuleti marco' }],
       ['2026-11-30 21:58', 'me', 'Quale investigatore?'],
-      ['2026-11-30 22:01', 'anna', 'Quello che pago da cinque anni, visto che la polizia ha archiviato. Al volante una Capuleti, accanto un\'altra. Mi manca solo il nome.'],
+      ['2026-11-30 22:01', 'anna', 'Quello che pago da cinque anni, visto che la polizia ha archiviato. Al volante uno dei Capuleti, accanto un altro. Mi manca solo il nome.'],
       ['2026-11-30 22:10', 'me', 'Mamma, il 19 saprai tutto. Te lo prometto. Fidati di me una volta.'],
       ['2026-12-19 12:30', 'anna', 'Porta la felpa di Marco. Voglio che ci sia anche lui.'],
       ['2026-12-19 12:33', 'me', 'Ce l\'ho addosso.'],
