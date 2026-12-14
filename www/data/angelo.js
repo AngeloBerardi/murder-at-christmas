@@ -137,7 +137,7 @@
       ['2026-11-07 10:20', 'anna', 'Il Corvo ha scritto della colletta di Maria Capuleti. Non dovrei, ma un po\' godo.'],
       ['2026-11-30 21:40', 'anna', 'Ti hanno visto con una Capuleti. Sotto casa sua, a Monteverde. Tuo fratello si rivolta nella tomba.', { kw: 'capuleti monteverde romina' }],
       ['2026-11-30 21:52', 'me', 'Mamma non è come pensi.'],
-      ['2026-11-30 21:55', 'anna', 'L\'investigatore dice che quella notte in macchina erano due donne. Due Capuleti. E tu ci vai a cena.', { kw: 'investigatore macchina due donne capuleti marco' }],
+      ['2026-11-30 21:55', 'anna', 'L\'investigatore dice che quella notte in macchina c\'erano due Capuleti. E tu ci vai a cena.', { kw: 'investigatore macchina due capuleti marco' }],
       ['2026-11-30 21:58', 'me', 'Quale investigatore?'],
       ['2026-11-30 22:01', 'anna', 'Quello che pago da cinque anni, visto che la polizia ha archiviato. Al volante uno dei Capuleti, accanto un altro. Mi manca solo il nome.'],
       ['2026-11-30 22:10', 'me', 'Mamma, il 19 saprai tutto. Te lo prometto. Fidati di me una volta.'],
