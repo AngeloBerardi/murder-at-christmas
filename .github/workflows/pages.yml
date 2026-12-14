@@ -1,11 +1,12 @@
 # Versione web dei telefoni (stessa app dell'APK) pubblicata sul ramo gh-pages: utile per la TV (tv.html), per la riserva
 # stampabile e per aprire il telefono della propria famiglia dal browser di qualunque cellulare.
 # https://angeloberardi.github.io/murder-at-christmas/
+# Il sito degli invitati (cartella sito/) è servito sotto /giocatori/: https://angeloberardi.github.io/murder-at-christmas/giocatori/
 name: Sito
 on:
   push:
     branches: [main]
-    paths: ['www/**', '.github/workflows/pages.yml']
+    paths: ['www/**', 'sito/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,9 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copia www sul ramo gh-pages
+      - name: Copia www (e il sito degli invitati in /giocatori/) sul ramo gh-pages
         run: |
           cp -r www /tmp/sito && touch /tmp/sito/.nojekyll
+          mkdir -p /tmp/sito/giocatori && cp -r sito/. /tmp/sito/giocatori/
           cd /tmp/sito && git init -q -b gh-pages && git add -A
           git -c user.name=ci -c user.email=ci@example.com commit -qm "sito $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder at Christmas — Il brindisi di Nonna Ada</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b100e">
+<meta name="description" content="Il sito degli invitati a Murder at Christmas: la storia, i personaggi, le regole e la tua scheda segreta.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Murder at Christmas — Il brindisi di Nonna Ada">
+<meta property="og:description" content="Un giallo di Natale da recitare. Qui trovi la storia, i personaggi e la tua scheda segreta.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Murder at Christmas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="font/cormorant-garamond-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="font/lora-400-normal.woff2">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+<main>
+
+<section class="vista" id="v-home">
+<div class="hero">
+    <span class="occhiello">un giallo di Natale per diciotto</span>
+    <h1>Murder<em>at</em>Christmas</h1>
+    <div class="sub">Il brindisi di Nonna Ada</div>
+    <div class="quando">Si gioca dopo il pranzo, verso le tre del pomeriggio. Nella storia è sabato 19 dicembre, in viale Libia 138</div>
+    <svg id="calici" viewBox="0 0 520 120" role="img" aria-label="Calici di cristallo in fila sulla credenza"></svg>
+  </div>
+  <p>È un giallo da recitare, e i personaggi siete voi. Due famiglie che si sopportano a fatica tornano nella casa della nonna per un brindisi, convocate da qualcuno che conosce i loro segreti.</p>
+  <div class="foglio">
+    <p>Il 19 dicembre, alle tre, a casa di Nonna Ada. Come quando eravate una famiglia sola: il caffè, il panettone, i calici della nonna, alle sette. Venite tutti. Chi manca sarà il primo nome dell'ultima lettera.</p>
+    <p class="firma">— Il Corvo</p>
+  </div>
+  <div class="azioni">
+    <a class="btn" id="mia" href="#famiglie">Apri la mia scheda</a>
+    <a class="btn alt" href="#storia">Leggi la storia</a>
+  </div>
+  <h3>Che cosa fare prima di venire</h3>
+  <div class="tre">
+    <div><b class="n">1</b><p>Cerca il tuo nome tra i personaggi e apri la scheda con il codice che ti ha mandato la regia. Se tocchi il link ricevuto in privato, si apre da sola.</p></div>
+    <div><b class="n">2</b><p>Leggila con calma. Dice chi sei, che cosa nascondi, come vestirti e che cosa rispondere. Prepara maglione e accessori proprio come c'è scritto, perché qualcuno li guarderà.</p></div>
+    <div><b class="n">3</b><p>Non farla leggere a nessuno, neanche ai tuoi. In fondo ci sono cinque buste chiuse, e ognuna si apre quando la regia ti dà la parola.</p></div>
+  </div>
+  <div class="card" id="tienilo"><h3 style="margin-top:0">Tienilo sul telefono</h3><p id="tienilo-t"></p></div>
+  <div class="porte">
+    <a href="#storia"><strong>La storia</strong><span>Chi era Nonna Ada e che cosa è successo dopo</span></a>
+    <a href="#famiglie"><strong>I personaggi</strong><span>Chi è chi, e dove si trova la tua scheda</span></a>
+    <a href="#lettere"><strong>Le lettere</strong><span>Le nove arrivate finora</span></a>
+    <a href="#regole"><strong>Il gioco</strong><span>Dopo il pranzo: che cosa succederà e come si gioca</span></a>
+    <a href="#taccuino"><strong>Taccuino</strong><span>Per segnare i tuoi sospetti</span></a>
+    <a href="#domande"><strong>Domande</strong><span>Quelle che fanno tutti</span></a>
+  </div>
+</section>
+
+<section class="vista" id="v-storia">
+<span class="occhiello">quello che in famiglia sanno tutti</span>
+  <h2>La storia</h2>
+  <div class="card riassunto">
+    <h3>In poche parole</h3>
+    <p>Ogni 19 dicembre Nonna Ada riuniva le sue due famiglie, i Montecchi e i Capuleti. Cinque anni fa, dopo il brindisi, il giovane Marco Montecchi fu investito e ucciso. Due anni fa, nell'incendio dell'enoteca dei Capuleti, è morto il cantiniere.</p>
+    <p>Ada se n'è andata in primavera lasciando la casa a otto nipoti, che hanno tempo fino a domenica mattina per venderla. Intanto un anonimo, che si firma il Corvo, spedisce in giro i loro segreti, e oggi li ha convocati tutti.</p>
+  </div>
+
+  <h3>Nonna Ada</h3>
+  <p>Ada era nata Montecchi e nel 1962 aveva sposato un Capuleti. Per tenere insieme le due famiglie aveva un'abitudine: ogni 19 dicembre, il giorno del suo compleanno, invitava tutti a pranzo e, dopo il caffè, metteva in fila sulla credenza i suoi calici di cristallo, ognuno con il nome di un nipote scritto a mano su un cartoncino. Quelli ai due capi della fila toccavano ai nipoti che le stavano più vicini. Poi c'erano il panettone e le chiacchiere fino a sera, e per un giorno sembravano davvero una famiglia sola.</p>
+
+  <h3>L'ultimo brindisi</h3>
+  <p>L'abitudine è finita cinque anni fa. Quella sera Marco Montecchi, il fratello minore di Angelo, che aveva vent'anni, tornava a casa a piedi dopo il brindisi. Era già buio, poco dopo le cinque, quando sulla via Nomentana un'auto lo investì e proseguì senza fermarsi. Un testimone raccontò di aver visto un'utilitaria con due persone a bordo, ma il colpevole non è mai stato trovato. Da allora i calici sono rimasti in vetrina.</p>
+
+  <h3>L'incendio</h3>
+  <p>Tre anni dopo, in una notte di ottobre, è andata a fuoco l'Enoteca Capuleti di via dei Volsci, che la famiglia aveva aperto nel 1958. Nel retro dormiva Tonino, il vecchio cantiniere, e non è riuscito a salvarsi. Si parlò di un corto circuito, anche se in pochi ci hanno creduto, a cominciare da sua figlia Sara. Dopo quella seconda morte ognuna delle due famiglie si è convinta che il colpevole, di tutte e due, stia nell'altra.</p>
+
+  <h3>La casa</h3>
+  <p>Nonna Ada è morta in aprile e ha lasciato l'appartamento di viale Libia a otto nipoti: Angelo, Giordano, Benjamin e Silvia tra i Montecchi; Romina, Ilaria, Chiara e Danilo tra i Capuleti (Silvia ha il cognome Montecchi, ma è cresciuta a casa di Zia Daniela). Un costruttore, Edilnova, offre un milione e duecentomila euro, cioè centocinquantamila a testa, a patto che tutti e otto firmino dal notaio entro le dieci di domenica 20 dicembre. Sei di loro firmerebbero anche subito. Gli altri due, Romina e Angelo, dicono di no.</p>
+
+  <h3>Il Corvo</h3>
+  <p>A settembre hanno cominciato ad arrivare delle lettere senza nome, battute a macchina su carta antica. Ognuna consegna a una famiglia un segreto dell'altra, e in due mesi hanno fatto saltare un matrimonio, spinto una moglie a mettere il marito fuori di casa e messo un farmacista sotto indagine. Nessuno sa chi le scriva. Una settimana fa, poi, tutti hanno ricevuto lo stesso biglietto, che li aspetta il 19 dicembre in casa della nonna. <a href="#lettere">Le lettere sono qui</a>.</p>
+
+  <h3>Oggi</h3>
+  <p>E così sono tornati. La casa è calda, l'albero acceso, la tavola apparecchiata per diciotto, e i calici di Nonna Ada aspettano sulla credenza. Sotto l'albero ci sono tre pacchetti. Sul primo è scritto «Da aprire dopo il brindisi», sul secondo «Da aprire alle cinque e mezza», sul terzo «Da aprire alle sette».</p>
+
+  <h3>Le date</h3>
+  <ul class="crono">
+    <li><b>1962</b>Ada Montecchi sposa un Capuleti.</li>
+    <li><b>19 dicembre di cinque anni fa</b>Marco muore sulla Nomentana. È l'ultimo brindisi.</li>
+    <li><b>Ottobre di due anni fa</b>Brucia l'enoteca e muore Tonino.</li>
+    <li><b>Aprile</b>Muore Nonna Ada.</li>
+    <li><b>Maggio</b>Gli eredi si dividono sulla vendita.</li>
+    <li><b>Luglio</b>Le due famiglie svuotano insieme la casa, e i calici escono dalla vetrina.</li>
+    <li><b>Da settembre a novembre</b>Arrivano le nove lettere del Corvo.</li>
+    <li><b>Dicembre</b>Il Corvo convoca tutti.</li>
+    <li><b>19 dicembre, ore 20</b>Si torna a brindare.</li>
+  </ul>
+  <h3>I luoghi che sentirai nominare</h3>
+  <dl class="luoghi">
+    <dt>La casa di Nonna Ada</dt><dd>Viale Libia 138, interno 9. È qui che si gioca.</dd>
+    <dt>La via Nomentana</dt><dd>Al chilometro 9, ogni 19 dicembre, qualcuno lascia dei fiori.</dd>
+    <dt>Via dei Volsci, a San Lorenzo</dt><dd>Dove restano i muri anneriti dell'enoteca.</dd>
+    <dt>Lo studio del notaio Ferri</dt><dd>Via Po 22. L'appuntamento è domenica alle 10.</dd>
+    <dt>La farmacia Capuleti</dt><dd>Via Nomentana 412. Dietro il banco c'è Danilo.</dd>
+    <dt>La carrozzeria Montecchi</dt><dd>Via Tiburtina 1140, il regno di Benjamin.</dd>
+    <dt>San Giuseppe al Trionfale</dt><dd>La parrocchia di Maria.</dd>
+  </dl>
+</section>
+
+<section class="vista" id="v-famiglie">
+<span class="occhiello">diciotto a tavola</span>
+  <h2>I personaggi</h2>
+  <p>Toccando un nome si legge quello che di quella persona sanno tutti. La scheda segreta si apre soltanto con il codice di chi la interpreta.</p>
+  <div id="elenco"></div>
+</section>
+
+<section class="vista" id="v-lettere">
+<span class="occhiello">il fascicolo</span>
+  <h2>Le lettere del Corvo</h2>
+  <p>Ne sono arrivate nove tra settembre e novembre, quasi sempre alla famiglia avversaria di chi veniva nominato. Rileggile con attenzione, perché oggi quasi tutti hanno un motivo per avercela con chi le ha scritte.</p>
+  <div id="fascicolo"></div>
+  <div class="card" style="text-align:center">
+    <h3 style="margin-top:0">Le ultime tre</h3>
+    <p style="margin:0">La decima, l'undicesima e la dodicesima sono sotto l'albero, incartate come regali. Se ne apre una per round.</p>
+  </div>
+</section>
+
+<section class="vista" id="v-regole">
+<span class="occhiello">dopo il pranzo, circa tre ore e mezza</span>
+  <h2>Il gioco</h2>
+  <p>Non c'è un copione da imparare. Ti basta sapere che cosa succederà, più o meno in quest'ordine, e lasciare i tempi alla regia. Il pranzo è un pranzo: il gioco comincia alla fine, con un brindisi. Gli orari che trovi nelle schede sono quelli della storia: si parte alle 15 del 19 dicembre, e poi i round durano quanto decide la regia.</p>
+
+  <div class="atto">
+    <h4>Il giorno prima</h4>
+    <p>Ti arriva un messaggio con una parola. Apre la prima busta della tua scheda, quella che dice che cosa farai quando il gioco comincia. Leggila quando sei solo.</p>
+  </div>
+  <div class="atto">
+    <h4>Il pranzo</h4>
+    <p>A tavola si mangia e si chiacchiera da amici, senza recitare. Il maglione di Natale sì, e la scheda resta sul telefono.</p>
+  </div>
+  <div class="atto">
+    <h4>Alla fine del pranzo</h4>
+    <p>La regia ti dà un sacchetto con il tuo nome e il fascicolo delle nove lettere. Nel sacchetto ci sono le tue quattro carte, che terrai scoperte davanti a te per tutto il gioco.</p>
+    <p>Da quel momento sei il tuo personaggio e per la storia sono le tre del pomeriggio. Si ascolta il racconto dei calici di Nonna Ada, si fa la foto di gruppo e si chiacchiera, magari della casa, visto che domani si firma.</p>
+  </div>
+  <div class="atto">
+    <h4>I calici</h4>
+    <p>La regia annuncia che i calici sono pieni. Stanno in fila sulla credenza, ognuno con il cartoncino del suo nome, e per un quarto d'ora restano lì, mentre tutti girano per la stanza e magari prendono il caffè.</p>
+    <p>Se la tua busta ti ha dato qualcosa da fare, il momento è questo. Intanto tieni gli occhi aperti, perché quello che vedi ti servirà più tardi.</p>
+  </div>
+  <div class="atto">
+    <h4>Il brindisi</h4>
+    <p>Si alza il bicchiere alla memoria di Nonna Ada. Quello che succede dopo lo vedrete: da lì la festa diventa un'indagine, e nessuno esce finché non si sa la verità.</p>
+  </div>
+  <div class="atto">
+    <h4>L'indagine</h4>
+    <p>Dura tre round, e ognuno comincia aprendo uno dei pacchetti sotto l'albero. Ogni volta la regia dice una parola, che apre la busta successiva della tua scheda.</p>
+    <p>Le famiglie indagano a rovescio, i Montecchi sui Capuleti e i Capuleti sui Montecchi, così nessuno può coprire i suoi. Chi non porta nessuno dei due cognomi siede dalla parte scritta nella sua scheda. Si può interrogare chiunque, in qualunque momento.</p>
+  </div>
+  <div class="atto">
+    <h4>Il verbale</h4>
+    <p>Dopo l'ultima lettera ogni famiglia ha un quarto d'ora per mettere d'accordo i suoi su una sola versione: chi è stato, con che cosa, perché, e che cosa ha capito di tutto il resto. Non ci sono punti. Vince chi si avvicina di più alla verità.</p>
+  </div>
+  <div class="atto">
+    <h4>La verità</h4>
+    <p>La regia racconta com'è andata. Con l'ultima parola si apre l'ultima busta, e ciascuno scopre che fine fa il suo personaggio.</p>
+  </div>
+
+  <h3>Con che cosa si indaga</h3>
+  <p><b>Le carte.</b> Ognuno ha quattro carte, che tiene scoperte davanti a sé per tutto il gioco: due «mezzo», cioè cose che porta con sé, e due «traccia», cioè segni che lascia. Servono a fare domande («perché ti porti dietro questo?») e a dare un volto agli indizi: se nel video o in un telefono compare un oggetto o un segno, si guarda chi ha davanti la carta giusta. Se c'è un delitto, l'arma e la traccia del colpevole sono tra le sue. Ma tutti hanno carte sospette, e molte si somigliano. Chi ha una carta ne dà la spiegazione scritta sotto, oppure ne inventa una credibile. Nel verbale si indicano arma e traccia, e conta anche questo.</p>
+  <p><b>I telefoni.</b> Se qualcuno dovesse morire, il suo telefono passa alla famiglia che indaga, con chat, vocali, foto, video, note e mail. Non si può sfogliare. Si scrive una parola e compaiono al massimo cinque risultati; ogni famiglia ha dieci ricerche per round, e certe cose si sbloccano soltanto più avanti.</p>
+  <p><b>Le testimonianze.</b> Nella busta del secondo o del terzo round troverai qualcosa che hai visto durante la festa. È merce di scambio, quindi non regalarla. E ricorda che non tutti raccontano il vero.</p>
+  <p><b>Gli spiriti.</b> Chi muore continua a giocare. All'inizio di ogni round gli spiriti posano un segnalino su sei tessere al centro del tavolo (<em>Come sono morto, Perché, Chi mi stava vicino, Cosa nasconde l'assassino, Il doppio gioco, Un dettaglio</em>) e sussurrano a qualcuno una parola da cercare nel telefono. Nomi non ne fanno mai.</p>
+
+  <h3>Le regole</h3>
+  <ul>
+    <li>Resta nel personaggio da quando ricevi il sacchetto fino alla verità.</li>
+    <li>Il tuo segreto puoi difenderlo come vuoi, anche mentendo.</li>
+    <li>Davanti a un messaggio, una foto o un video puoi dare la spiegazione che preferisci, ma non puoi dire che non esiste.</li>
+    <li>Non inventare oggetti o prove che la tua scheda non ti dà.</li>
+    <li>Le carte restano scoperte, e non si nascondono né si scambiano.</li>
+    <li>La tua scheda non si mostra a nessuno, e quelle degli altri non si sbirciano.</li>
+    <li>Nessuno chiama i carabinieri, nella storia e nemmeno in salotto.</li>
+    <li>Gli oggetti di scena sono finti. Nei bicchieri va solo la bevanda, e nessun gesto si fa sulle persone.</li>
+  </ul>
+
+  <h3>Che cosa portare</h3>
+  <p>Il maglione di Natale e gli accessori indicati nella scheda. A mani e polsi metti solo quello che la tua scheda prevede. Porta il telefono carico, con questa pagina aperta e il codice a portata di mano. Alle carte pensa la regia.</p>
+
+  <h3>Un consiglio</h3>
+  <p>Appena entri usa un paio delle frasi che trovi nella scheda, e il resto verrà da sé. Fai domande, che è molto più comodo che riceverne. E segna nel <a href="#taccuino">taccuino</a> quello che senti, perché dopo un paio d'ore la memoria tradisce.</p>
+</section>
+
+<section class="vista" id="v-taccuino">
+<span class="occhiello">solo tuo, resta sul tuo telefono</span>
+  <h2>Il taccuino</h2>
+  <p>Prima di accusare qualcuno conviene chiedersi che motivo aveva, che cosa avrebbe usato, quando avrebbe potuto farlo e che cosa sapeva.</p>
+  <textarea id="teoria" rows="4" placeholder="La mia teoria…" aria-label="La mia teoria"></textarea>
+  <div class="azioni" style="justify-content:flex-start"><button class="btn alt piccolo" id="copia-tac">Copia per la mia famiglia</button><button class="btn alt piccolo" id="svuota-tac">Svuota</button></div>
+  <p style="color:var(--muted);font-size:.9rem">Puoi segnare tutti, anche chi ti sembra fuori discussione.</p>
+  <div id="sospetti"></div>
+</section>
+
+<section class="vista" id="v-domande">
+<span class="occhiello">prima che tu lo chieda</span>
+  <h2>Domande</h2>
+  <details><summary>Non ho mai recitato. Va bene lo stesso?</summary><p>Va benissimo. La scheda ti suggerisce come parlare, che cosa rispondere e che cosa fare, e a tavola sarete tutti nella stessa barca.</p></details>
+  <details><summary>Posso mentire?</summary><p>Sul tuo segreto sì. Non puoi però negare una prova che è sotto gli occhi di tutti, né inventare oggetti o fatti che la scheda non ti dà.</p></details>
+  <details><summary>E se il colpevole sono io?</summary><p>Lo scopri il giorno prima, aprendo la busta del gioco, e lo sai solo tu. Da quel momento il tuo compito è non farti scoprire fino alla fine.</p></details>
+  <details><summary>Che cosa succede se muoio?</summary><p>Continui a giocare come spirito. Nessuno resta a guardare.</p></details>
+  <details><summary>Che cosa sono le buste?</summary><p>Sono le parti della tua scheda ancora chiuse. La prima si apre il giorno prima, tre durante i round e l'ultima a gioco finito. Quando è il momento la regia dice una parola: la scrivi nella busta e quella si apre.</p></details>
+  <details><summary>Ho perso il codice.</summary><p>Chiedilo in privato a Romina o ad Angelo.</p></details>
+  <details><summary>Il codice non funziona.</summary><p>Controlla di essere sulla pagina del tuo personaggio, perché il codice apre soltanto quella. Maiuscole, spazi e trattini non contano.</p></details>
+  <details><summary>Devo imparare tutto a memoria?</summary><p>No. Basta sapere chi sei e che cosa nascondi. La scheda resta sul telefono e puoi riguardarla quando nessuno ti osserva. Se qualcuno si avvicina, c'è il tasto «Copri».</p></details>
+</section>
+
+<section class="vista" id="v-persona"></section>
+
+<footer>Un gioco di fantasia tra amici: personaggi, famiglie, fatti e segreti sono inventati.</footer>
+</main>
+
+<button class="copri-btn" id="copri">Copri</button>
+<div class="copri-tutto" id="coperta"><div><div class="cera"></div><h2>Scheda coperta</h2><p>Quando sei al sicuro, riaprila.</p><button class="btn" id="scopri">Torna alla scheda</button></div></div>
+
+<nav class="barra" aria-label="Sezioni">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></svg>Casa</a>
+  <a href="#storia" data-v="storia"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13"/></svg>Storia</a>
+  <a href="#famiglie" data-v="famiglie"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5M16 6.5a2.6 2.6 0 010 5M17.5 14c2 .7 3 2.4 3 5"/></svg>Personaggi</a>
+  <a href="#lettere" data-v="lettere"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Lettere</a>
+  <a href="#regole" data-v="regole"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 8h4M10 12h4M10 16h4"/></svg>Il gioco</a>
+  <a href="#taccuino" data-v="taccuino"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/></svg>Taccuino</a>
+</nav>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
