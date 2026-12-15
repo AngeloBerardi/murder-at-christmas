@@ -29,7 +29,7 @@ html, body { margin: 0; height: 100%; background: #070506; color: #eadfcf; font-
 .tast button:hover { background: rgba(255,255,255,.1); }
 .aiuto { position: fixed; bottom: 2vh; font-size: 13px; color: #5d4a40; }
 .lettera { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
-.foglio { width: min(78vw, 1100px); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #efe4cc, #dccaa4); color: #2a1d14; padding: 3vh 4.5vw; border-radius: 4px;
+.foglio { width: min(86vw, 1320px); max-height: 92vh; overflow: hidden; background: linear-gradient(170deg, #efe4cc, #dccaa4); color: #2a1d14; padding: 3vh 4.5vw; border-radius: 4px;
   box-shadow: 0 40px 120px rgba(0,0,0,.8); font-family: 'Mono', monospace; font-size: min(1.45vw, 2.4vh); line-height: 1.45; white-space: pre-wrap; transform: rotate(-.6deg); }
 .foglio .c { display: inline-block; width: .6em; height: 1.1em; background: #2a1d14; vertical-align: -0.15em; animation: lamp 1s steps(1) infinite; }
 @keyframes lamp { 50% { opacity: 0; } }
@@ -55,18 +55,20 @@ const TESTO = `Dodicesima.
 
 Vi avevo promesso i nomi. Non ve li darò io: un nome scritto da noi è un'accusa, e un'accusa si nega. Un nome che dite voi, mettendo insieme quello che avete visto e quello che sapete, no.
 
+Cinque inverni di neve sono caduti sulla Nomentana. Hanno coperto le tracce. Le colpe, no.
+
 Il 19 dicembre di cinque anni fa, sulla Nomentana, in macchina c'erano due persone. Marco Montecchi è rimasto sul ciglio della strada e l'auto non si è fermata. Tre giorni dopo una terza persona ha rimesso a posto la macchina, in nero, senza fare domande.
 
 Il 23 ottobre di due anni fa l'Enoteca Capuleti non è bruciata per caso. Qualcuno ha pagato. Qualcuno ha acceso. Qualcuno ha visto, ed è stato zitto. Dentro dormiva Tonino, il padre di Sara.
 
-E da dieci anni c'è chi racconta ai Capuleti quello che si dice in casa Montecchi.
+E da dieci anni c'è chi racconta ai Capuleti quello che si dice in casa Montecchi. Una casa con un orecchio nelle pareti non è una casa: è un presepe con le comparse pagate.
 
 Abbiamo scritto queste lettere perché nessuno, da oggi, possa più dire di non sapere. Non vi chiediamo di perdonarci. Vi chiediamo di guardarvi in faccia, uno per uno, sapendo tutto quello che sapete.
 
 Scusa, Sara. Scusa, Anna. Scusa, Marco.
 
 Romina e Angelo
-— il Corvo`;
+IL CORVO`;
 let v = '';
 const pin = document.getElementById('pin'), tast = document.getElementById('tast');
 '123456789 0⌫'.split('').forEach(k => { const b = document.createElement('button'); b.textContent = k === ' ' ? '' : k; if (k === ' ') b.style.visibility = 'hidden'; b.onclick = () => premi(k); tast.appendChild(b); });
@@ -83,7 +85,16 @@ let timer, i = 0, html = '';
 function fmt(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>'); }
 function apri() {
   document.getElementById('busta').style.transform = 'scale(1.15) rotate(-4deg)'; document.getElementById('busta').style.opacity = '0';
-  setTimeout(() => { document.getElementById('scena').style.display = 'none'; document.getElementById('lettera').style.display = 'flex'; scrivi(); }, 900);
+  setTimeout(() => { document.getElementById('scena').style.display = 'none'; document.getElementById('lettera').style.display = 'flex'; adatta(); scrivi(); }, 900);
+}
+// il testo intero deve stare nel foglio su qualunque schermo: si prova la grandezza che serve prima di cominciare a battere
+function adatta() {
+  const f = document.getElementById('foglio');
+  f.innerHTML = fmt(TESTO);
+  let s = Math.min(innerWidth * 0.0145, innerHeight * 0.024);
+  f.style.fontSize = s + 'px';
+  while (f.scrollHeight > f.clientHeight + 1 && s > 11) { s -= 0.5; f.style.fontSize = s + 'px'; }
+  f.innerHTML = '';
 }
 function scrivi() {
   const f = document.getElementById('foglio');
