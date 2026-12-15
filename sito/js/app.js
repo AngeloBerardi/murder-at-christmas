@@ -188,7 +188,7 @@ const NOMI_BUSTE = [
   ['sera', 'La busta del gioco', 'Si apre il giorno prima, con la parola della regia'],
   ['r1', 'Busta del primo round', 'Dopo la prima lettera sotto l\'albero'],
   ['r2', 'Busta del secondo round', 'Dopo la seconda lettera'],
-  ['r3', 'Busta delle sette', 'Dopo l\'ultima lettera'],
+  ['r3', 'Busta delle sette', 'Dopo la dodicesima lettera'],
   ['fine', 'L\'ultima busta: la verità', 'Solo a gioco finito']
 ];
 
