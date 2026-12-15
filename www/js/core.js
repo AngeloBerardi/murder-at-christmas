@@ -9,7 +9,7 @@
 
   /* ---------- stato persistente ---------- */
   const KEY = 'mac-telefono-v2';
-  const DEF = { tel: null, round: 1, inizio: {}, modo: 'libero', limite: 10, ricerche: {}, rivelati: [], letti: {}, opz: { oraViva: true, appuntoDario: false, videoRomina: false, pin: '' }, viste: {}, ultimoTick: null, sbloccato: false };
+  const DEF = { tel: null, round: 1, inizio: {}, modo: 'libero', limite: 4, ricerche: {}, rivelati: [], letti: {}, opz: { oraViva: true, appuntoDario: false, videoRomina: false, pin: '' }, viste: {}, ultimoTick: null, sbloccato: false };
   let S;
   try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); S.opz = Object.assign({}, DEF.opz, S.opz); } catch (e) { S = { ...DEF }; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };

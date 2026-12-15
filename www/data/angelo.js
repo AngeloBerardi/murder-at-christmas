@@ -26,6 +26,7 @@
     C.video,
     { id: 'a-albero', t: '2026-12-19 14:57', tipo: 'regali', luogo: 'Casa di Nonna Ada', didascalia: 'Sotto l\'albero', kw: 'albero lettere scatola dario pacchetti', p: { testo: '10 · 11 · 12 · A Dario', carta: '#6b1a1f', carta2: '#1d3b2a', nastro: '#d9b45a' } },
     { id: 'a-credenza', t: '2026-12-19 15:29', tipo: 'calici', luogo: 'Casa di Nonna Ada', didascalia: 'Diciotto calici, pieni', kw: 'calici credenza prosecco brindisi', p: { pieni: true } },
+    { id: 'a-appunto', t: '2026-12-15 22:21', tipo: 'carta', cartella: 'Segnale', round: 3, opz: 'appuntoDario', didascalia: '', kw: 'appunto dario giovedi calice quaderno', p: { testo: 'G. → calice di R.\n\nG. 60.000  —  chiuso', carta: '#f1e9d0', righe: true, fs: 60, max: 24 } },
     { id: 'a-gio-orologio', t: '2026-02-02 21:15', tipo: 'polso', cartella: 'WazzApp', luogo: '', didascalia: '', kw: 'giordano orologio regalo polso compleanno', p: { cosa: 'orologio' } },
     { id: 'a-fortunato', t: '2026-12-13 23:35', tipo: 'ritratto', luogo: 'Via dei Durantini', didascalia: 'Fortunato e la sua fiaschetta', kw: 'fortunato fiaschetta sigaro festa', p: { giacca: '#7a1020', prop: 'sigaro', capelli: '#555555', fondo: '#221a1a' } },
     { id: 'a-brindisi2021', t: '2021-12-19 22:40', tipo: 'calici', luogo: 'Casa di Nonna Ada', didascalia: 'L\'ultimo brindisi con Marco', kw: '2021 marco ultimo brindisi trifoglio', p: { pieni: true, vecchio: true } },
@@ -188,7 +189,7 @@
     { id: 'maria', ultimoAccesso: 'oggi alle 16:41', msg: [
       ['2026-11-08 07:30', 'maria', 'Il Corvo sei tu. Ti si legge in faccia. Pentiti finché sei in tempo, Dio vede tutto.', { kw: 'maria corvo accusa' }],
       ['2026-11-08 08:15', 'me', 'Maria, non sono io. Mi dispiace per la colletta.'],
-      ['2026-12-16 07:12', 'maria', 'Sabato mi siedo vicino a te. Così ti guardo negli occhi quando arriva il momento.'],
+      ['2026-12-16 07:12', 'maria', 'Sabato arrivo tardi, la parrocchia non si chiude da sola. Ti guardo negli occhi appena arrivo.'],
     ] },
     // Chiara
     { id: 'chiara', ultimoAccesso: 'oggi alle 17:40', msg: [
@@ -303,7 +304,7 @@
     home: ['mail', 'calendario', 'foto', 'mappe', 'insta', 'note', 'musica', 'banca', 'salute', 'segnale', 'registratore', 'impostazioni'],
     meteo: { ora: 3 },
     contatti, foto, chat, sms, chiamate, mail, note, eventi,
-    segnale: { con: 'romina', nome: 'Stella', info: 'Messaggi effimeri: 1 settimana', msg: C.vista(C.segnale, 'angelo') },
+    segnale: { con: 'romina', nome: 'Stella', info: 'Messaggi effimeri: 1 settimana', msg: C.vista(C.segnale, 'angelo').concat([['2026-12-15 22:21', 'romina', 'La metà bassa dell\'ultima pagina, quella che ho fotografato io. Guardala e poi cancella.', { round: 3, opz: 'appuntoDario', foto: 'a-appunto' }]]).sort((a, b) => a[0].localeCompare(b[0])) },
     mappe: {
       salvati: [
         { nome: 'Casa di Nonna Ada', ind: 'Viale Libia 138, int. 9', icona: 'home' },

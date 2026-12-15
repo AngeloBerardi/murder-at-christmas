@@ -41,7 +41,7 @@ window.COMUNE = (function () {
       ['2026-12-12 13:36', 'fortunato', 'Sigari ne porto pure io. E la fiaschetta, per la digestione 😎', { kw: 'sigaro fiaschetta fortunato' }],
       ['2026-12-12 13:40', 'romina', 'I calici di Nonna li tiro fuori io. Ognuno ha il suo col nome sotto, come una volta: cercate il vostro quando arrivate.', { kw: 'calici nomi segnabicchiere' }],
       ['2026-12-12 13:41', 'angelo', 'Confermo. Sono diciotto, li ho contati due volte.'],
-      ['2026-12-12 14:02', 'maria', 'Le candele benedette le porto io. E prego che chi scrive quelle lettere trovi il coraggio di guardarci in faccia.'],
+      ['2026-12-12 14:02', 'maria', 'Le candele benedette le porto io, ma arrivo tardi: la cassa non si chiude da sola. E prego che chi scrive quelle lettere trovi il coraggio di guardarci in faccia.'],
       ['2026-12-12 14:05', 'juan', 'Ci sarò.'],
       ['2026-12-12 14:30', 'valeriav', 'Vengo solo perché se manco mi nomina. Non ho altro da dire.'],
       ['2026-12-12 15:02', 'chiara', 'Il prosecco per il brindisi lo porto io 🍾 Romina vengo alle 11 ad aiutarti', { kw: 'prosecco chiara' }],

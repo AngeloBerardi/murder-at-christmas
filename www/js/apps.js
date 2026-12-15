@@ -43,21 +43,24 @@
     apri(win, opz) {
       const ric = S().modo === 'ricerca', lim = S().limite;
       const el = schermata(win, `<div class="tb"><button class="ib" data-back>${sym('arrow_back')}</button><div class="searchpill" style="flex:1;margin:0 8px 0 0">${sym('search')}<input placeholder="Cerca nel telefono" enterkeyhint="search"><button class="ib" data-x style="display:none">${sym('close')}</button></div></div>
-${ric ? `<div class="limit">${sym('manage_search')}<span>Modalità indagine: <b class="cnt"></b> ricerche rimaste in questo round · max 5 risultati</span></div>` : ''}
+${ric ? `<div class="limit">${sym('manage_search')}<span>Modalità indagine: <b class="cnt"></b> ricerche rimaste in questo round · max 3 risultati</span></div>` : ''}
 <div class="body res"></div>`);
       const inp = $('input', el), res = $('.res', el);
       const aggiornaCnt = () => { const c = $('.cnt', el); if (c) c.textContent = Math.max(0, lim - SYS.ricercheUsate()); };
       aggiornaCnt();
-      const recenti = () => { const r = S().viste.ricerche || []; res.innerHTML = r.length ? `<div class="sec">Ricerche recenti</div>` + r.map(q => `<button class="row" data-q="${esc(q)}">${sym('history')}<div class="m"><div class="a">${esc(q)}</div></div></button>`).join('') : `<div class="empty">${ric ? 'Ogni parola cercata consuma una ricerca.<br>Cerca nomi, luoghi, date, oggetti.' : 'Cerca in messaggi, foto, email, note, calendario e app.'}</div>`; $$('[data-q]', res).forEach(b => b.onclick = () => { inp.value = b.dataset.q; esegui(true); }); };
+      const recenti = () => { const r = S().viste.ricerche || []; res.innerHTML = r.length ? `<div class="sec">Ricerche recenti</div>` + r.map(q => `<button class="row" data-q="${esc(q)}">${sym('history')}<div class="m"><div class="a">${esc(q)}</div></div></button>`).join('') : `<div class="empty">${ric ? 'Ogni parola cercata consuma una ricerca.<br>Cerca cose, luoghi, date. I nomi da soli non cercano niente.' : 'Cerca in messaggi, foto, email, note, calendario e app.'}</div>`; $$('[data-q]', res).forEach(b => b.onclick = () => { inp.value = b.dataset.q; esegui(true); }); };
       const esegui = (invio) => {
         const q = inp.value.trim(); $('[data-x]', el).style.display = q ? '' : 'none';
         if (!q) return recenti();
         if (ric && !invio) { res.innerHTML = `<div class="empty">Premi invio per cercare «${esc(q)}»</div>`; return; }
         if (ric) {
+          const NOMI = new Set(['romina', 'angelo', 'anna', 'giordano', 'gio', 'silvia', 'benjamin', 'benji', 'dario', 'fortunato', 'diana', 'juan', 'daniela', 'dani', 'zia', 'ilaria', 'ila', 'chiara', 'danilo', 'maria', 'sara', 'valeria', 'vale', 'moretti', 'vitale', 'capuleti', 'montecchi', 'marco']);
+          const pq = SYS.norm(q).split(/\s+/).filter(Boolean);
+          if (pq.length && pq.every(w => NOMI.has(w))) { res.innerHTML = `<div class="empty">${sym('block')}<br><br>I nomi da soli non cercano niente.<br>Prova con una cosa, un luogo o una data.<br><br><small>Questa ricerca non è stata contata.</small></div>`; return; }
           if (SYS.ricercheUsate() >= lim) { res.innerHTML = `<div class="empty">${sym('lock')}<br><br>Ricerche finite per questo round.<br>Al prossimo round ne avrete altre ${lim}.</div>`; return; }
           S().ricerche[S().round] = SYS.ricercheUsate() + 1;
         }
-        const r = SYS.cerca(q, ric ? 5 : 60);
+        const r = SYS.cerca(q, ric ? 3 : 60);
         if (invio) { const v = S().viste; v.ricerche = [q, ...(v.ricerche || []).filter(x => x !== q)].slice(0, 12); }
         if (ric) { const set = new Set(S().rivelati); r.forEach(x => { set.add(x.k); if (x.apri.app === 'wazzapp') set.add('chat:' + x.apri.chat); }); S().rivelati = [...set]; }
         SYS.save(); aggiornaCnt();
@@ -971,9 +974,9 @@ ${[['Numero di telefono', Pp.numero], ['Modello', 'Pixel 8 (GKWS6)'], ['Versione
 <h3>Round</h3><div class="seg">${[1, 2, 3].map(r => `<button data-r="${r}" class="${s.round === r ? 'on' : ''}">Round ${r}<br><small>${SYS.ROUND_ORA[r].slice(11)}</small></button>`).join('')}</div>
 <p>Il round sblocca i contenuti del round e porta l'orologio all'ora della storia (16:15, 17:30, 18:45). Arrivano le notifiche nuove.</p>
 <h3>Modalità</h3><div class="seg"><button data-m="libero" class="${s.modo === 'libero' ? 'on' : ''}">Telefono libero</button><button data-m="ricerca" class="${s.modo === 'ricerca' ? 'on' : ''}">Solo ricerca</button></div>
-<p>«Solo ricerca» è la regola del documento: le app mostrano solo ciò che è stato trovato con la ricerca, max 5 risultati, <b>${s.limite}</b> ricerche per round (usate in questo round: ${SYS.ricercheUsate()}).</p>
-<div class="seg" style="margin-top:6px">${[5, 10, 15, 99].map(n => `<button data-l="${n}" class="${s.limite === n ? 'on' : ''}">${n === 99 ? '∞' : n}</button>`).join('')}</div>
-<h3>Opzioni</h3>${tg('oraViva', 'Orologio che scorre', "L'ora avanza in tempo reale dentro il round")}${tg('appuntoDario', 'Appunto di Dario (opzione B del round 3)', 'Al round 3 compare sul telefono di Romina il foglietto del patto')}${tg('videoRomina', 'Video dei calici anche sul telefono di Romina', 'Così anche i Montecchi vedono le mani sui calici. Spento: il video è solo sul telefono di Angelo')}
+<p>«Solo ricerca» è la regola del documento: le app mostrano solo ciò che è stato trovato con la ricerca, max 3 risultati, <b>${s.limite}</b> ricerche per round (usate in questo round: ${SYS.ricercheUsate()}).</p>
+<div class="seg" style="margin-top:6px">${[3, 4, 6, 99].map(n => `<button data-l="${n}" class="${s.limite === n ? 'on' : ''}">${n === 99 ? '∞' : n}</button>`).join('')}</div>
+<h3>Opzioni</h3>${tg('oraViva', 'Orologio che scorre', "L'ora avanza in tempo reale dentro il round")}${tg('appuntoDario', 'Appunto di Dario (opzione B del round 3)', 'Al round 3 compare una metà del foglietto del patto su ciascun telefono')}${tg('videoRomina', 'Video dei calici anche sul telefono di Romina', 'Così anche i Montecchi vedono le mani sui calici. Spento: il video è solo sul telefono di Angelo')}
 <div class="sw"><div>PIN di blocco schermo<small>${s.opz.pin ? 'Attivo: ' + s.opz.pin : 'Nessuno: basta scorrere'}</small></div><button class="chip" data-pin>${s.opz.pin ? 'Togli' : 'Imposta'}</button></div>
 <h3>Azioni</h3><button class="btn" data-a="rivela">Rivela tutto (modalità ricerca)</button><button class="btn" data-a="azzera">Azzera ricerche del round</button><button class="btn" data-a="notifiche">Rigenera notifiche</button><button class="btn" data-a="blocca">Blocca lo schermo e consegna</button><button class="btn" data-a="tv">Apri lucchetto della lettera 12 (TV)</button><button class="btn" data-a="riserva">Apri la riserva stampabile</button><button class="btn d" data-a="cambia">Cambia telefono / reset completo</button>
 <p style="margin-top:20px">Regia: tieni premuto l'orologio in alto 3 secondi, oppure Impostazioni › Informazioni › tocca 7 volte «Numero build». PIN 2512.</p></div>`);

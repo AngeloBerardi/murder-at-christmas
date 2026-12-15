@@ -54,7 +54,7 @@
       p: { titolo: 'Ilaria 💛', testo: 'Ilaria  00:31\nNon dire niente. Ti prego. Era buio, è sbucato dal nulla.\n\nTu  00:33\nIla era una persona. Torniamo indietro.\n\nIlaria  00:34\nSe torniamo indietro finiamo dentro tutte e due. Io ho bevuto. Tu eri con me.\n\nIlaria  00:40\nGiura. Non lo diciamo a nessuno. Mai.\n\nTu  00:41\nLo giuro.' } },
     { id: 'r-screen2', t: '2021-12-22 18:44', tipo: 'schermata', cartella: 'nascosta', round: 3, didascalia: 'Screenshot', kw: 'ilaria macchina carrozziere montecchi', disp: 'Screenshot',
       p: { titolo: 'Ilaria 💛', testo: 'Ilaria  18:40\nLa macchina è a posto. Me l\'ha sistemata uno dei Montecchi, quello con la carrozzeria sulla Tiburtina. Non ha fatto domande, ha voluto solo i contanti.\n\nIlaria  18:41\nCancella tutta la chat. Adesso.\n\nTu  18:43\nOk.' } },
-    { id: 'r-appunto', t: '2026-12-15 22:20', tipo: 'carta', cartella: 'Segnale', round: 3, opz: 'appuntoDario', didascalia: '', kw: 'appunto dario giovedi calice quaderno', p: { testo: 'Gio 5/11\n\nI. → calice di A.\nG. → calice di R.\n\n15.000 I. ✓\nG. 60.000  —  chiuso', carta: '#f1e9d0', righe: true, fs: 60, max: 24 } },
+    { id: 'r-appunto', t: '2026-12-15 22:20', tipo: 'carta', cartella: 'Segnale', round: 3, opz: 'appuntoDario', didascalia: '', kw: 'appunto dario giovedi calice quaderno', p: { testo: 'Gio 5/11\n\nI. → calice di A.\n\n15.000 I. ✓', carta: '#f1e9d0', righe: true, fs: 60, max: 24 } },
     // vita normale
     { id: 'r-mare1', t: '2026-08-09 19:48', tipo: 'mare', luogo: 'Sperlonga', didascalia: 'Compleanno di Vale 🎂', p: { testo: '' } },
     { id: 'r-mare2', t: '2026-08-10 11:02', tipo: 'mare', luogo: 'Sperlonga', p: { cielo1: '#5fa8e8', cielo2: '#bfe0f5', sole: 300 } },
@@ -95,6 +95,7 @@
         ['2026-11-12 18:09', 'maria', 'Io lunedì sono passata, ma solo per il collirio.', { round: 2, kw: 'digitale farmacia maria collirio' }],
         ['2026-11-12 18:10', 'ilaria', 'Pure io, per l\'aerosol di mamma. Avrai sbagliato a contare 😘', { round: 2, kw: 'digitale farmacia lunedi' }],
         ['2026-11-12 18:11', 'sara', 'Io per le gocce. Non guardate me.', { round: 2, kw: 'digitale farmacia sara' }],
+        ['2026-11-12 18:11', 'chiara', 'Io ti ho portato il posacenere di ceramica, il mio capolavoro. Storto, ma non lo cambio 😤', { round: 2, kw: 'digitale farmacia posacenere lunedi' }],
         ['2026-11-12 18:12', 'danilo', 'Io non sbaglio a contare.', { round: 2 }],
         ['2026-11-18 09:00', 'chiara', 'Lettera su Benjamin Montecchi, il carrozziere: "ripara in nero anche auto che non dovrebbe riparare". Che vuol dire??'],
         ['2026-11-18 09:04', 'ilaria', 'Boh. Lasciamo perdere queste cose, fanno solo male.'],
@@ -104,6 +105,7 @@
         ['2026-12-12 12:40', 'daniela', 'Il biglietto è arrivato anche a me. Sabato andiamo. Domenica si firma. Romina, mi aspetto che tu sia ragionevole.'],
         ['2026-12-12 12:45', 'me', 'Sabato vi spiego tutto. Dopo decidete voi.'],
         ['2026-12-17 19:05', 'maria', 'Ho incartato sessanta regali per la parrocchia: ho il glitter dorato pure nelle orecchie. E mi bruciano gli occhi, meno male che ho il collirio col contagocce 😵', { kw: 'glitter collirio contagocce maria' }],
+        ['2026-12-17 19:20', 'chiara', 'Ila mi ha prestato lo smalto dorato per sabato 💅✨ Guardate che unghie', { kw: 'smalto dorato unghie glitter ila' }],
         ['2026-12-18 21:30', 'chiara', 'Domani il prosecco lo porto io. I calici li riempiamo io e Romina alle tre e mezza, poi nessuno li tocca 😂', { kw: 'prosecco calici chiara credenza' }],
         ['2026-12-18 21:33', 'valeriam', 'Io vi aiuto a metterli in fila, così ognuno trova il suo nome ✨', { kw: 'calici nomi valeria' }],
         ['2026-12-19 16:40', 'maria', 'Signore, accoglila.', { nonletto: 1 }],
@@ -174,7 +176,7 @@
       ['2026-09-16 13:32', 'danilo', 'Mezzo quartiere non scrive lettere.'],
       ['2026-11-12 18:20', 'danilo', 'Ro, ti è capitato di prendere una boccetta dal retro? Digitale. Non è roba da scherzare, se l\'hai presa per tua madre dimmelo.', { round: 2, kw: 'digitale boccetta' }],
       ['2026-11-12 18:31', 'me', 'Io? No. Non vengo da settembre. Chi è passato?', { round: 2 }],
-      ['2026-11-12 18:34', 'danilo', 'Lunedì 9 mezzo mondo: Maria per il collirio, Sara per le gocce, Ilaria per l\'aerosol, la signora del terzo piano. Qualcuno ha chiesto del bagno, e per il bagno si passa dal retro. Chi, non me lo ricordo.', { round: 2, kw: 'digitale ilaria maria sara lunedi retro' }],
+      ['2026-11-12 18:34', 'danilo', 'Lunedì 9 mezzo mondo: Maria per il collirio, Chiara con un posacenere incartato, Sara per le gocce, Ilaria per l\'aerosol, la signora del terzo piano. Qualcuno ha chiesto del bagno, e per il bagno si passa dal retro. Chi, non me lo ricordo.', { round: 2, kw: 'digitale ilaria maria sara lunedi retro posacenere pacchetto' }],
       ['2026-11-12 18:35', 'me', 'Pensaci, Dani. È importante.', { round: 2 }],
     ] },
     // Sara
@@ -207,7 +209,7 @@
       ['2026-12-03 19:14', 'maria', 'Per me il Corvo è Angelo Montecchi. Mi guarda in un modo. E tu ci parli troppo, Romina. Stai attenta.', { kw: 'corvo angelo' }],
       ['2026-12-03 19:30', 'me', 'Maria lascialo stare.'],
       ['2026-12-03 19:31', 'maria', 'Lo difendi pure. Dio vede tutto.'],
-      ['2026-12-17 19:40', 'maria', 'Sabato al brindisi mi metto accanto a lui. Voglio vedergli gli occhi quando alza il calice.', { kw: 'angelo brindisi maria calice' }],
+      ['2026-12-17 19:40', 'maria', 'Sabato arrivo tardi, devo chiudere la cassa in parrocchia. Appena arrivo gli guardo gli occhi.', { kw: 'angelo maria arrivo tardi parrocchia cassa' }],
       ['2026-12-17 20:02', 'me', 'Maria, per favore.'],
     ] },
     // Juan (bloccato)
@@ -352,7 +354,7 @@
     home: ['mail', 'calendario', 'foto', 'mappe', 'insta', 'note', 'musica', 'banca', 'casa', 'segnale', 'shop', 'impostazioni'],
     meteo: { ora: 3 },
     contatti, foto, chat, sms, chiamate, mail, note, eventi,
-    segnale: { con: 'angelo', nome: 'Campana', info: 'Messaggi effimeri: 1 settimana', msg: C.vista(C.segnale, 'romina').concat([['2026-12-15 22:20', 'angelo', 'L\'ultima pagina. Guardala e poi cancella.', { round: 3, opz: 'appuntoDario', foto: 'r-appunto' }]]).sort((a, b) => a[0].localeCompare(b[0])) },
+    segnale: { con: 'angelo', nome: 'Campana', info: 'Messaggi effimeri: 1 settimana', msg: C.vista(C.segnale, 'romina').concat([['2026-12-15 22:20', 'angelo', 'La metà alta dell\'ultima pagina, quella che ho fotografato io. Guardala e poi cancella.', { round: 3, opz: 'appuntoDario', foto: 'r-appunto' }]]).sort((a, b) => a[0].localeCompare(b[0])) },
     mappe: {
       salvati: [
         { nome: 'Casa di Nonna Ada', ind: 'Viale Libia 138, int. 9', icona: 'home' },
