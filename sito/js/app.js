@@ -68,15 +68,15 @@ function elenco() {
 
 /* ---------- lettere ---------- */
 const LETTERE = [
-  [1, '5 settembre', 'Capuleti', 'Chiedete a Juan Herrera perché ha ancora le chiavi di una casa che non è più sua, e perché la sera aspetta sotto un portone che non lo vuole. Non è amore. È un\'ombra.'],
-  [2, '16 settembre', 'Montecchi', 'Danilo Capuleti vende da sotto il banco ciò per cui, davanti a tutti, chiede la ricetta.'],
-  [3, '27 settembre', 'Capuleti', 'Giordano Montecchi ha perso a carte sessantamila euro che non ha.'],
-  [4, '6 ottobre', 'entrambe le famiglie', 'Fortunato Montecchi e Valeria Vitale hanno una stanza che non è di nessuno dei due.'],
-  [5, '17 ottobre', 'Capuleti', 'Silvia Montecchi sta per perdere casa. Chiedetele perché vuole vendere in fretta.'],
-  [6, '28 ottobre', 'Montecchi', 'L\'enoteca dei Capuleti era fallita prima di bruciare.'],
-  [7, '7 novembre', 'Montecchi', 'Contate la colletta di Natale, poi chiedete a Maria quanto manca.'],
-  [8, '18 novembre', 'Capuleti', 'Benjamin Montecchi ripara in nero anche auto che non dovrebbe riparare.'],
-  [9, '28 novembre', 'Montecchi', 'Chiara Capuleti scrive lettere d\'amore. Angelo le conserva tutte.']
+  [1, "5 settembre", "Capuleti", "Cari Capuleti,\n\nnon mi presento. Non ancora. Vi basti sapere che conosco la vostra casa meglio di chi ci abita, e che quest'anno ho deciso di fare dei regali.\n\nIl primo è per voi, e non ha fiocco: chiedete a Juan Herrera perché tiene ancora le chiavi di una casa che non è più sua. Chiedetegli perché, la sera, aspetta sotto un portone che non lo vuole.\n\nNon chiamatelo amore. È un'ombra: sta ferma sulla soglia, dove la luce non arriva, e aspetta.\n\nNatale è lontano. Io ho tempo."],
+  [2, "16 settembre", "Montecchi", "Cari Montecchi,\n\nIn farmacia il campanello della porta suona per tutti allo stesso modo: uno entra, uno esce. Ma nel retro c'è un'altra porta, e quella non ha campanello.\n\nDanilo Capuleti vende da sotto il banco proprio ciò per cui, davanti a tutti, chiede la ricetta. Il camice è bianco. Il banco, meno.\n\nPensateci la prossima volta che vi dirà «senza ricetta non posso». A voi non può. Ad altri, evidentemente, sì: chiedetevi chi sono, e che uso ne fanno."],
+  [3, "27 settembre", "Capuleti", "Cari Capuleti,\n\nA Natale, in famiglia, si gioca a tombola: due euro la cartella e un mandarino di consolazione per chi perde. Giordano Montecchi gioca un'altra partita, e a un altro prezzo.\n\nHa perso a carte sessantamila euro. Non li ha. Non li ha mai avuti.\n\nChi deve una cifra così non ha più amici: ha creditori che gli sorridono. Quest'anno, a Natale, guardate bene chi gli sorride."],
+  [4, "6 ottobre", "entrambe le famiglie", "A Montecchi e Capuleti,\n\nStavolta scrivo a tutti e due, perché una cosa scritta in due case non si ritira più.\n\nFortunato Montecchi e Valeria Vitale hanno una stanza che non è di nessuno dei due. Ci entrano con la chiave giusta e ne escono con la faccia sbagliata.\n\nA dicembre il vischio si appende sopra le porte, e chi ci passa sotto deve baciarsi. Qualcuno non ha aspettato dicembre.\n\nSarà un piacere vedere chi, a tavola, fingerà di non sapere."],
+  [5, "17 ottobre", "Capuleti", "Cari Capuleti,\n\nNel presepe le casette stanno in piedi con un po' di sughero, un po' di muschio e molta buona volontà. La casa di Silvia Montecchi sta in piedi con meno.\n\nSta per perderla, e a dicembre ci si vergogna di più.\n\nChiedete a Silvia perché ha tanta fretta di vendere. Poi guardatele le mani mentre risponde: parlano meglio della bocca."],
+  [6, "28 ottobre", "Montecchi", "Cari Montecchi,\n\nUna candela serve a vedere. Questa vi serve a vedere i conti, che alla luce sono meno belli.\n\nL'Enoteca Capuleti era fallita prima di bruciare. I debiti c'erano già; il fuoco è arrivato dopo, puntuale come un regalo atteso, e ha risolto molti problemi insieme.\n\nI Capuleti vi hanno apparecchiato una bella tavola di sfortuna. Prima di sedervi a commuovervi, chiedetevi a chi convenisse."],
+  [7, "7 novembre", "Montecchi", "Cari Montecchi,\n\nLa cassetta della colletta di Natale ha un pregio: non protesta. Contate quello che c'è dentro, poi chiedete a Maria Capuleti quanto manca.\n\nLei lo saprà al centesimo. In parrocchia la chiamano la santa. Le sante, si sa, non rubano: si servono, e poi pregano per essere perdonate.\n\nA Natale si fanno tanti regali ai poveri. Qualcuno, quest'anno, ha pensato di cominciare da sé."],
+  [8, "18 novembre", "Capuleti", "Cari Capuleti,\n\nUna mano di vernice fresca è come la carta da regalo: ammorbidisce gli spigoli, nasconde le ammaccature e fa sembrare nuovo ciò che è stato rotto.\n\nBenjamin Montecchi ripara in nero anche auto che non dovrebbe riparare. Niente fattura, niente domande. È bravissimo a non farne.\n\nQuali auto? Non ve lo dico. Per ora."],
+  [9, "28 novembre", "Montecchi", "Cari Montecchi,\n\nChiara Capuleti scrive lettere d'amore. Le scrive ad Angelo, e Angelo le conserva tutte: non una buttata, non una restituita.\n\nSi tengono così i regali che non si ha il coraggio di aprire e nemmeno quello di rifiutare.\n\nUn amore non ricambiato è un albero di Natale acceso in una casa vuota: tutti lo ammirano da fuori e nessuno chiede chi l'abbia addobbato.\n\nChiedetevi quanto sia comodo, per un uomo, essere amato senza dover rispondere."]
 ];
 const SEGUITO = [
   'Romina lo aveva lasciato in estate. Da allora i Capuleti sanno che lui continuava a seguirla.',
@@ -90,7 +90,7 @@ const SEGUITO = [
   'Le lettere che Chiara aveva scritto ad Angelo, senza essere ricambiata, passarono di mano in mano.'
 ];
 function lettere() {
-  $('#fascicolo').innerHTML = LETTERE.map(([n, q, a, t]) => `<div class="foglio"><div class="meta"><span>Lettera n. ${n} · ${q}</span><span>${a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a}</span></div><p>${esc(t)}</p><p class="firma">— Il Corvo</p></div><p class="seguito">${esc(SEGUITO[n - 1])}</p>`).join('');
+  $('#fascicolo').innerHTML = LETTERE.map(([n, q, a, t]) => `<div class="foglio"><div class="meta"><span>Lettera n. ${n} · ${q}</span><span>${a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a}</span></div>${t.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}<p class="firma">IL CORVO</p></div><p class="seguito">${esc(SEGUITO[n - 1])}</p>`).join('');
 }
 
 /* ---------- taccuino ---------- */
