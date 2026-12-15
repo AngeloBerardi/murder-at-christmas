@@ -19,7 +19,7 @@ Si apre in due modi, PIN **2512**:
 - tieni premuto l'orologio della barra di stato per 3 secondi;
 - oppure Impostazioni › Informazioni sullo smartphone › tocca 7 volte «Numero build».
 
-Dalla regia: round 1, 2, 3 (portano l'ora a 16:15, 17:30, 18:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 10 ricerche per round, massimo 5 risultati, le app mostrano solo ciò che è stato trovato), appunto di Dario (opzione B del round 3), video dei calici anche sul telefono di Romina, PIN di blocco, reset.
+Dalla regia: round 1, 2, 3 (portano l'ora a 16:15, 17:30, 18:45 e sbloccano i contenuti), modalità **Telefono libero** o **Solo ricerca** (la regola del documento: 4 ricerche per round, massimo 3 risultati; i nomi dei personaggi da soli non cercano niente, le app mostrano solo ciò che è stato trovato), appunto di Dario (opzione B del round 3), video dei calici anche sul telefono di Romina, PIN di blocco, reset.
 
 La guida completa con la mappa degli indizi è in [docs/REGIA.md](docs/REGIA.md) (contiene la soluzione).
 
