@@ -61,15 +61,9 @@ box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 46px rgba(115,70,25,.45),inset 0
 .lettera .meta{width:100%;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:#54382a;border-bottom:1px solid rgba(122,21,32,.6);padding-bottom:7px;margin-bottom:14px}
 .perg .firma{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:11px;margin:14px 0 0;color:#7a1520;font-family:var(--titolo);font-style:italic;font-weight:700;font-size:1.5rem;letter-spacing:.2em;line-height:1.1}
 .perg .firma .ic{width:30px;height:30px}
-.biglietto{display:grid;grid-template-columns:58px 1fr;margin:22px 0 26px;transform:rotate(-.5deg)}
-.biglietto .nastro{display:flex;align-items:center;justify-content:center;
-background:linear-gradient(90deg,transparent 4px,rgba(220,182,96,.9) 4px,rgba(220,182,96,.9) 5px,transparent 5px,transparent calc(100% - 5px),rgba(220,182,96,.9) calc(100% - 5px),rgba(220,182,96,.9) calc(100% - 4px),transparent calc(100% - 4px)),
-repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),
-linear-gradient(90deg,#690e17,#a8212e 50%,#690e17);box-shadow:2px 0 6px rgba(0,0,0,.3)}
-.biglietto .nastro .ic{width:50px;height:50px;color:#f0dcc0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.biglietto .cornice{position:relative;z-index:1;margin:12px 12px 12px 12px;padding:16px 15px 14px;border:1.5px solid #7a1520;outline:1px solid rgba(122,21,32,.7);outline-offset:-6px}
-.biglietto .tit{font-family:var(--titolo);font-style:italic;font-weight:700;font-size:1.55rem;line-height:1.12;color:#7a1520;margin:0 0 .7rem}
-.biglietto .cornice p{font-size:.9rem;line-height:1.62}
+.biglietto{display:block;margin:22px 0 26px}
+.biglietto a{display:block}
+.biglietto img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .seguito{font-size:.93rem;color:var(--muted);margin:0 6px 30px}
 .crediti{font-size:.74rem;color:var(--muted);text-align:center;margin:6px 0 0;opacity:.8}
 /*FINE-LETTERE-CSS*/
