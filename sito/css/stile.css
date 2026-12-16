@@ -65,7 +65,10 @@ box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 46px rgba(115,70,25,.45),inset 0
 .biglietto a{display:block}
 .biglietto img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .seguito{font-size:.93rem;color:var(--muted);margin:0 6px 30px}
-.nota-volti{color:var(--muted);font-size:.85rem;margin:-4px 0 12px}
+.volti-form{border:1px dashed var(--gold);border-radius:16px;padding:14px 16px 10px;margin:0 0 16px;text-align:center}
+.volti-form[hidden]{display:none}
+.volti-form p{margin:0 0 4px;color:var(--muted);font-size:.9rem}
+.volti-form p.errore{color:#ff9aa6;margin-top:6px}
 /*FINE-LETTERE-CSS*/
 
 .tre{display:grid;gap:10px;margin:16px 0}
@@ -123,7 +126,7 @@ dl.luoghi{margin:0}dl.luoghi dt{font-weight:600;margin-top:12px}dl.luoghi dd{col
 .chip{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.1rem .7rem;font-size:.8rem;margin-top:8px}
 .chip.M{color:var(--mont)}.chip.C{color:var(--cap)}
 .serratura{text-align:center;border:1px solid var(--gold);border-radius:18px;padding:22px 18px;background:rgba(211,171,88,.07);margin:18px 0}
-.serratura input,.busta input{width:100%;max-width:300px;text-align:center;background:#070b0a;border:1px solid var(--line);border-radius:12px;padding:.75rem;font-family:var(--macchina);font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;margin:6px auto 10px;display:block}
+.serratura input,.busta input,.volti-form input{width:100%;max-width:300px;text-align:center;background:#070b0a;border:1px solid var(--line);border-radius:12px;padding:.75rem;font-family:var(--macchina);font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase;margin:6px auto 10px;display:block}
 .errore{color:#ff9aa6;font-size:.92rem;min-height:1.4em;margin:6px 0 0}
 .indice{position:sticky;top:0;z-index:5;display:flex;gap:7px;overflow-x:auto;padding:10px 0;margin:0 0 6px;background:linear-gradient(var(--bg) 75%,transparent);scrollbar-width:none}
 .indice::-webkit-scrollbar{display:none}

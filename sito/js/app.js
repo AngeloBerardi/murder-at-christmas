@@ -12,6 +12,22 @@ async function caricaVolti(kv) {
   PERSONE.forEach(p => { if (foto[p.id]) p.foto = foto[p.id]; });
   if ($('#elenco').children.length) elenco();
 }
+async function sbloccaVolti(password) {
+  let v; try { v = await leggiJson('dati/volti.json'); } catch (e) { throw new Error('rete'); }
+  let o; try { o = await apri(v.p, norm(password)); } catch (e) { throw new Error('password'); }
+  memoria.set('kv', o.kv);
+  await caricaVolti(o.kv);
+}
+document.addEventListener('submit', async ev => {
+  const f = ev.target.closest && ev.target.closest('.volti-form'); if (!f) return;
+  ev.preventDefault();
+  const err = f.querySelector('.errore'), btn = f.querySelector('button'), campo = f.querySelector('input');
+  if (!norm(campo.value)) { err.textContent = 'Scrivi la password.'; return; }
+  btn.disabled = true; err.textContent = ''; btn.textContent = 'Controllo…';
+  try { await sbloccaVolti(campo.value); campo.value = ''; }
+  catch (e) { err.textContent = e.message === 'rete' ? 'Non riesco a collegarmi: controlla la connessione e riprova.' : 'Password sbagliata: controlla di averla copiata tutta.'; }
+  btn.disabled = false; btn.textContent = 'Mostra i volti';
+});
 const GIRI = 150000;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -55,7 +71,7 @@ const EREDI = ['angelo', 'giordano', 'silvia', 'benjamin', 'romina', 'ilaria', '
 const CAPI = ['anna', 'daniela'];
 const CASATI = { M: 'La famiglia di Marco.', C: 'La famiglia dell\'enoteca.' };
 function elenco() {
-  const nv = $('#nota-volti'); if (nv) nv.hidden = PERSONE.some(p => p.foto);
+  document.querySelectorAll('.volti-form').forEach(f => { f.hidden = PERSONE.some(p => p.foto); });
   const riga = p => `<a class="voce" href="#${p.id}">${sigillo(p)}<div><strong>${esc(p.nome)} ${esc(p.cognome)}</strong><span>${esc(p.legame)}</span></div></a>`;
   $('#elenco').innerHTML = ['M', 'C'].map(f => {
     const suoi = PERSONE.filter(p => p.fam === f);
