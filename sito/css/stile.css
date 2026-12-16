@@ -65,7 +65,7 @@ box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 46px rgba(115,70,25,.45),inset 0
 .biglietto a{display:block}
 .biglietto img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
 .seguito{font-size:.93rem;color:var(--muted);margin:0 6px 30px}
-.crediti{font-size:.74rem;color:var(--muted);text-align:center;margin:6px 0 0;opacity:.8}
+.nota-volti{color:var(--muted);font-size:.85rem;margin:-4px 0 12px}
 /*FINE-LETTERE-CSS*/
 
 .tre{display:grid;gap:10px;margin:16px 0}

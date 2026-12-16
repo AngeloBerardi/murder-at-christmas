@@ -55,6 +55,7 @@ const EREDI = ['angelo', 'giordano', 'silvia', 'benjamin', 'romina', 'ilaria', '
 const CAPI = ['anna', 'daniela'];
 const CASATI = { M: 'La famiglia di Marco.', C: 'La famiglia dell\'enoteca.' };
 function elenco() {
+  const nv = $('#nota-volti'); if (nv) nv.hidden = PERSONE.some(p => p.foto);
   const riga = p => `<a class="voce" href="#${p.id}">${sigillo(p)}<div><strong>${esc(p.nome)} ${esc(p.cognome)}</strong><span>${esc(p.legame)}</span></div></a>`;
   $('#elenco').innerHTML = ['M', 'C'].map(f => {
     const suoi = PERSONE.filter(p => p.fam === f);
