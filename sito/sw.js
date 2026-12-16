@@ -1,5 +1,5 @@
-const V = 'mac-0fb5fb8ed1bb';
-const PRE = ["css/stile.css", "font/caveat-600-normal.woff2", "font/cormorant-garamond-500-italic.woff2", "font/cormorant-garamond-500-normal.woff2", "font/cormorant-garamond-700-normal.woff2", "font/lora-400-italic.woff2", "font/lora-400-normal.woff2", "font/lora-600-normal.woff2", "font/special-elite-400-normal.woff2", "img/apple-touch-icon.png", "img/favicon-32.png", "img/icon-192.png", "img/icon-512.png", "index.html", "js/app.js", "manifest.webmanifest"];
+const V = 'mac-3b4ce40a9614';
+const PRE = ["css/stile.css", "font/caveat-600-normal.woff2", "font/cormorant-garamond-500-italic.woff2", "font/cormorant-garamond-500-normal.woff2", "font/cormorant-garamond-700-italic.woff2", "font/cormorant-garamond-700-normal.woff2", "font/lora-400-italic.woff2", "font/lora-400-normal.woff2", "font/lora-600-normal.woff2", "font/special-elite-400-normal.woff2", "img/apple-touch-icon.png", "img/favicon-32.png", "img/icon-192.png", "img/icon-512.png", "index.html", "js/app.js", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(PRE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mac-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

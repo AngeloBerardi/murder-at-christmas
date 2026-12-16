@@ -86,12 +86,27 @@ const SEGUITO = [
   'Per i debiti Silvia rischia davvero di perdere la casa in cui abita.',
   'È la lettera che ha riaperto il discorso sull\'incendio.',
   'Da allora Maria va ripetendo a chiunque che il Corvo è Angelo.',
-  'Di quali auto si tratti, la lettera non lo dice.',
+  'Di quali auto si tratti, per ora nessuno lo sa.',
   'Le lettere che Chiara aveva scritto ad Angelo, senza essere ricambiata, passarono di mano in mano.'
 ];
+/*LETTERE-JS*/
+const LETT_META = [["Prima", "house-keys"], ["Seconda", "medicines"], ["Terza", "poker-hand"], ["Quarta", "vischio"], ["Quinta", "house"], ["Sesta", "candles"], ["Settima", "coins"], ["Ottava", "paint-bucket"], ["Nona", "love-letter"]];
+const ANGOLI = [-9, 7, -4, 11, -6, 5, -12, 8, -3];
 function lettere() {
-  $('#fascicolo').innerHTML = LETTERE.map(([n, q, a, t]) => `<div class="foglio"><div class="meta"><span>Lettera n. ${n} · ${q}</span><span>${a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a}</span></div>${t.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}<p class="firma">IL CORVO</p></div><p class="seguito">${esc(SEGUITO[n - 1])}</p>`).join('');
+  $('#fascicolo').innerHTML = LETTERE.map(([n, q, a, t]) => {
+    const [ord, ic] = LETT_META[n - 1], k = (n - 1) / 12;
+    const carta = `rgb(${Math.round(241 - 20 * k)},${Math.round(229 - 26 * k)},${Math.round(203 - 38 * k)})`;
+    const stile = `--carta:${carta};--fa:${ANGOLI[n - 1]}deg;--r:${n % 2 ? -.5 : .45}deg;--m1x:${14 + (n * 17) % 26}%;--m1y:${14 + (n * 29) % 30}%;--m2x:${60 + (n * 13) % 32}%;--m2y:${58 + (n * 23) % 30}%`;
+    const a2 = a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a;
+    return `<article class="perg lettera" style="${stile}"><svg class="ic filigrana" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-${ic}"/></svg>`
+      + `<div class="intesta"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-${ic}"/></svg><h4 class="ord">${ord}</h4></div>`
+      + `<div class="meta"><span>N. ${n} · ${esc(q)}</span><span>${esc(a2)}</span></div>`
+      + t.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')
+      + `<div class="firma"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-raven"/></svg><span>IL CORVO</span></div></article>`
+      + `<p class="seguito">${esc(SEGUITO[n - 1])}</p>`;
+  }).join('');
 }
+/*FINE-LETTERE-JS*/
 
 /* ---------- taccuino ---------- */
 const VOCI = ['Movente', 'Mezzo', 'Occasione', 'Sapeva'];
