@@ -1,4 +1,4 @@
-const V = 'mac-9ef644268d8f';
+const V = 'mac-7bd8b1dba123';
 const PRE = ["css/stile.css?v=79f0be04", "font/caveat-600-normal.woff2", "font/cormorant-garamond-500-italic.woff2", "font/cormorant-garamond-500-normal.woff2", "font/cormorant-garamond-700-italic.woff2", "font/cormorant-garamond-700-normal.woff2", "font/lora-400-italic.woff2", "font/lora-400-normal.woff2", "font/lora-600-normal.woff2", "font/special-elite-400-normal.woff2", "img/apple-touch-icon.png", "img/biglietto.jpg", "img/favicon-32.png", "img/icon-192.png", "img/icon-512.png", "index.html", "js/app.js?v=b65f0983", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(PRE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mac-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
