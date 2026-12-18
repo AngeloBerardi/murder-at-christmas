@@ -47,7 +47,7 @@
 
 ## Il video dei calici
 
-Nel telefono di Angelo, in tre versioni: **Originale** (round 1), **Migliorato** (round 2), **Dettaglio** (round 3: orologio d'oro di Giordano al calice di Romina, braccialetto rosso di Ilaria a quello di Angelo). I file vanno in `www/video/`: vedi [IMMAGINI.md](IMMAGINI.md).
+Nel telefono di Angelo, in tre versioni: **Originale** (round 1), **Migliorato** (round 2), **Dettaglio** (round 3: ingrandimento sulla mano che prende il calice; orologio e braccialetto non si vedono nel video, stanno nelle foto). I file vanno in `www/video/`: vedi [IMMAGINI.md](IMMAGINI.md).
 
 ## Il cancello
 

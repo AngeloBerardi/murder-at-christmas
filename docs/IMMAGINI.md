@@ -56,13 +56,13 @@ Il link apre la ricerca su Wikimedia Commons: controlla la licenza della foto ch
 
 ## Video (`www/video/`)
 
-Il telefono va lasciato a registrare sulla libreria, rivolto alla credenza: le mani devono comparire alle 15:38 (calice di Romina) e alle 15:41 (calice di Angelo); i segnabicchiere con i nomi devono leggersi. Clip brevi, ben sotto i 100 MB a file (limite di GitHub).
+Il telefono va lasciato a registrare sulla libreria, rivolto alla credenza: le mani devono comparire alle 15:38 (calice di Romina) e alle 15:41 (calice di Angelo); i nomi sui segnabicchiere non devono per forza leggersi nel video (si leggono nella foto `x-nomi`). Clip brevi, ben sotto i 100 MB a file (limite di GitHub).
 
 | File | Round | Contenuto |
 |---|---|---|
 | `calici-1.mp4` | 1 | Originale: poca luce, mosso; non si deve capire chi è. |
-| `calici-2.mp4` | 2 | Migliorato: stabilizzato e schiarito; sigaro, unghie con glitter, segnabicchiere con i nomi leggibili. |
-| `calici-3.mp4` | 3 | Dettaglio sulle mani: orologio d'oro al calice di Romina, braccialetto rosso a quello di Angelo. |
+| `calici-2.mp4` | 2 | Migliorato: stabilizzato e schiarito; sigaro, unghie con glitter. I nomi sui cartoncini non devono per forza leggersi: stanno nella foto `x-nomi`. |
+| `calici-3.mp4` | 3 | Dettaglio sulla mano che prende il calice. Orologio e braccialetto non si vedono nel video: stanno nelle foto. |
 
 Facoltativo: `foto/a-video.jpg` come copertina del video in galleria.
 
