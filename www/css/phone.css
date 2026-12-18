@@ -468,6 +468,7 @@ input, textarea { font: inherit; color: inherit; }
 .viewer .ph { position: relative; }
 .vplayer { justify-content: center; }
 .vplayer .stage { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; touch-action: none; background: #0a0807; }
+.vplayer .stage.vert { aspect-ratio: auto; flex: 1 1 auto; margin: 86px 0 200px; }
 .vplayer .zoom { width: 100%; height: 100%; transition: transform .2s var(--ease); }
 .vplayer .manca { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #c9cad0; background: #222328; }
 .vplayer .manca .sym { font-size: 44px; } .vplayer .manca small { font-family: Mono, monospace; color: #8e9099; }

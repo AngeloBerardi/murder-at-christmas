@@ -147,7 +147,7 @@ window.COMUNE = (function () {
   // il video dei calici: tre versioni, una per round
   const video = { id: 'a-video', t: '2026-12-19 15:30', tipo: 'video', luogo: 'Casa di Nonna Ada', didascalia: 'Per Nonna Ada', kw: 'video filmato calici credenza brindisi ripresa',
     kwR: { 2: 'mani sigaro glitter unghie calici nomi', 3: 'orologio braccialetto rosso polso' }, p: {},
-    video: { durata: '14:12', versioni: [
+    video: { durata: '0:05', versioni: [
       { round: 1, nome: 'Originale', nota: 'poca luce, mosso', file: 'video/calici-1.mp4' },
       { round: 2, nome: 'Migliorato', nota: 'stabilizzato e schiarito', file: 'video/calici-2.mp4' },
       { round: 3, nome: 'Dettaglio', nota: 'ingrandito sulle mani', file: 'video/calici-3.mp4' },

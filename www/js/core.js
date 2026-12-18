@@ -436,18 +436,47 @@
     $$('.ncard', el).forEach(b => b.onclick = () => apriNotifica(b.dataset.n));
     $('.fp', el).onclick = () => sblocca();
   }
+  // SHA-256 sincrono (Geraint Luff, pubblico dominio): serve a non tenere in chiaro nel codice i PIN dei due telefoni
+  const sha256 = ascii => {
+    const rotr = (v, a) => (v >>> a) | (v << (32 - a)), maxWord = Math.pow(2, 32), words = [], bitLen = ascii.length * 8, isC = {};
+    let result = '', hash = [], k = [], pc = 0;
+    for (let c = 2; pc < 64; c++) if (!isC[c]) { for (let i = 0; i < 313; i += c) isC[i] = c; hash[pc] = (Math.pow(c, .5) * maxWord) | 0; k[pc++] = (Math.pow(c, 1 / 3) * maxWord) | 0; }
+    ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) { const j = ascii.charCodeAt(i); if (j >> 8) return ''; words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+    words[words.length] = (bitLen / maxWord) | 0; words[words.length] = bitLen;
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16), old = hash; hash = hash.slice(0, 8);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+        const t1 = hash[7] + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rotr(w15, 7) ^ rotr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rotr(w2, 17) ^ rotr(w2, 19) ^ (w2 >>> 10))) | 0);
+        const t2 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? 0 : '') + b.toString(16); }
+    return result;
+  };
+  // PIN di blocco dei due telefoni (impronta, non il numero): lo conoscono solo le due famiglie, la regia lo consegna a inizio gioco.
+  // Si toglie o si cambia dalla regia; una regia che imposta un PIN proprio ha la precedenza.
+  const PIN_TEL = { romina: 'd67e826b5466af80399c687d5748a57e752ac053c4ee536658e6808b83c9d1d4', angelo: 'd30fb60ff8e2dc1f59f585641008d602187c485d0e7512bff2a4a59b2228e389' };
+  const pinFisso = () => !S.opz.pin && S.opz.pinFisso !== false && !!PIN_TEL[S.tel];
+  const pinAttivo = () => !!S.opz.pin || pinFisso();
+  const pinLen = () => S.opz.pin ? S.opz.pin.length : 4;
+  const pinOk = v => S.opz.pin ? v === S.opz.pin : pinFisso() && sha256('mac-pin|' + S.tel + '|' + v) === PIN_TEL[S.tel];
+  let pinErr = 0, pinFino = 0; // dopo 5 errori il tastierino si ferma per un minuto
   let dopoSblocco = null;
   function sblocca(cb) {
     if (S.sbloccato) { cb && cb(); return; }
-    if (S.opz.pin) {
+    if (pinAttivo()) {
       dopoSblocco = cb;
       const pad = h(`<div class="pinpad"><div class="pt">Inserisci il PIN</div><div class="dots"></div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => `<button>${k}</button>`).join('')}<button class="act" data-a="x">Annulla</button><button>0</button><button class="act" data-a="d">${sym('backspace')}</button></div></div>`);
       let v = '';
       const dots = () => { $('.dots', pad).innerHTML = '<i></i>'.repeat(v.length); };
       $$('button', pad).forEach(b => b.onclick = () => {
-        if (b.dataset.a === 'x') return pad.remove(); if (b.dataset.a === 'd') { v = v.slice(0, -1); return dots(); }
+        if (b.dataset.a === 'x') return pad.remove(); if (Date.now() < pinFino) { $('.pt', pad).textContent = 'Troppi tentativi · riprova tra ' + Math.ceil((pinFino - Date.now()) / 1000) + ' s'; return; } if (b.dataset.a === 'd') { v = v.slice(0, -1); return dots(); }
         v += b.textContent; dots();
-        if (v.length >= S.opz.pin.length) { if (v === S.opz.pin) { pad.remove(); fatto(); } else { v = ''; $('.pt', pad).textContent = 'PIN errato'; navigator.vibrate && navigator.vibrate(200); setTimeout(dots, 300); } }
+        if (v.length >= pinLen()) { if (pinOk(v)) { pinErr = 0; pad.remove(); fatto(); } else { v = ''; pinErr++; if (pinErr >= 5) { pinErr = 0; pinFino = Date.now() + 60000; $('.pt', pad).textContent = 'Troppi tentativi · riprova tra 60 s'; } else $('.pt', pad).textContent = 'PIN errato'; navigator.vibrate && navigator.vibrate(200); setTimeout(dots, 300); } }
       });
       $('#lock').appendChild(pad);
       const fatto = () => { S.sbloccato = true; save(); $('#lock').classList.add('gone'); aggiornaHome(); const c = dopoSblocco; dopoSblocco = null; c && setTimeout(c, 200); };
@@ -717,6 +746,7 @@ ${anno ? `<button class="wg wg-foto" data-ricordo="${anno.id}">${FOTO.img(anno)}
       S.ultimoTick = (D.proprietario.morte ? P(D.proprietario.morte) : P(ROUND_ORA[1])).getTime(); save();
     }
     tick(true);
+    try { if (pinAttivo() && !sessionStorage.getItem('mac-sess')) S.sbloccato = false; sessionStorage.setItem('mac-sess', '1'); } catch (e) { }
     lockScreen(); aggiornaHome(); statusBar();
     if (S.sbloccato) $('#lock').classList.add('gone');
     const boot = h(`<div class="boot"><div class="g">${esc(D.proprietario.boot || '')}</div></div>`); $('#device').appendChild(boot);
@@ -746,7 +776,7 @@ ${Object.entries(TEL.dati).map(([id, d]) => `<button class="big" data-t="${id}">
   };
 
   // API per le app
-  window.SYS = { ridisegna, centra, dimentica, apriRecenti, kwDi, $, $$, h, esc, norm, sym, S, save, ora, P, F, p2, vis, contatto, nomeDi, avatar, avatarMio, colore, chatNome, nonLetti, cerca, ricercheUsate, apriApp, schermata, overlay, indietro, home, toast, barre, euro, NOMI, icona, aggiornaHome, aggiornaTutto, impostaRound, blocca, notifiche: () => notifiche, setNotifiche: n => { notifiche = n; salvaNot(); }, get D() { return D; }, ROUND_ORA, FOTO_REALI, reset() { localStorage.removeItem(KEY); location.reload(); } };
+  window.SYS = { pinAttivo, ridisegna, centra, dimentica, apriRecenti, kwDi, $, $$, h, esc, norm, sym, S, save, ora, P, F, p2, vis, contatto, nomeDi, avatar, avatarMio, colore, chatNome, nonLetti, cerca, ricercheUsate, apriApp, schermata, overlay, indietro, home, toast, barre, euro, NOMI, icona, aggiornaHome, aggiornaTutto, impostaRound, blocca, notifiche: () => notifiche, setNotifiche: n => { notifiche = n; salvaNot(); }, get D() { return D; }, ROUND_ORA, FOTO_REALI, reset() { localStorage.removeItem(KEY); location.reload(); } };
   SYS.usa = id => { D = TEL.dati[id]; if (!D._prep) prepara(D); return D; };
   SYS.indice = () => indice();
   if (!window.NO_AVVIO) window.addEventListener('DOMContentLoaded', () => setTimeout(avvio, 0));

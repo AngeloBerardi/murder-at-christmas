@@ -194,7 +194,7 @@ ${c.gruppo ? `<div class="sec" style="text-align:left">${c.gruppo.membri.length}
       const G = D().segnale;
       win.el.style.background = '#1b1b1d';
       if (S().round < (G.round || 2)) {
-        const el = schermata(win, `<div class="locked-app" style="background:#1b1b1d"><span class="sym" style="color:#3a76f0">lock</span><div style="font-size:22px;color:#fff">Segnale è bloccato</div><div>Troppi tentativi di sblocco non riusciti.<br>Riprova alle 22:30.</div><div style="margin-top:20px">${sym('fingerprint')}</div></div>`, false);
+        const el = schermata(win, `<div class="locked-app" style="background:#1b1b1d"><span class="sym" style="color:#3a76f0">lock</span><div style="font-size:22px;color:#fff">Segnale è bloccato</div><div>Troppi tentativi di sblocco non riusciti.<br>Riprova alle 17:30.</div><div style="margin-top:20px">${sym('fingerprint')}</div></div>`, false);
         return;
       }
       const lista = () => {
@@ -379,7 +379,7 @@ ${m.cartella === 'inbox' ? `<div style="display:flex;gap:10px;margin-top:26px"><
         if (mio !== giro) return;
         if (!b || !/video|octet/.test(b.type)) return manca();
         const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; url = URL.createObjectURL(b);
-        v.onloadedmetadata = () => { if (mio !== giro) return; vid = v; dur = v.duration || 1; pos = stesso && da < dur ? da : 0; v.currentTime = pos; zoom.innerHTML = ''; zoom.appendChild(v); stato(false); disegna(); };
+        v.onloadedmetadata = () => { if (mio !== giro) return; vid = v; stage.classList.toggle('vert', v.videoHeight > v.videoWidth); dur = v.duration || 1; pos = stesso && da < dur ? da : 0; v.currentTime = pos; zoom.innerHTML = ''; zoom.appendChild(v); stato(false); disegna(); };
         v.onerror = manca; v.src = url;
       }).catch(manca);
     };
@@ -954,7 +954,7 @@ ${[['Numero di telefono', Pp.numero], ['Modello', 'Pixel 8 (GKWS6)'], ['Versione
         5: ['Spazio di archiviazione', () => `<div style="text-align:center;padding:14px"><span style="font-size:40px">118 GB</span><br><span style="color:var(--tx2)">usati di 128 GB</span></div>${barraQ('Foto e video', [58, '74 GB'], '#4285f4')}${barraQ('App', [19, '24 GB'], '#34a853')}${barraQ('Audio', [7, '9 GB'], '#fbbc05')}${barraQ('Documenti e altro', [9, '11 GB'], '#ea4335')}`],
         6: ['Suoni e vibrazione', () => ['Contenuti multimediali', 'Chiamate', 'Suoneria e notifiche', 'Sveglia'].map((t, n) => `<div style="padding:10px 20px"><div style="font-size:14px">${t}</div><input type="range" value="${[60, 80, 55, 90][n]}" style="width:100%;accent-color:var(--acc2)"></div>`).join('') + riga('vibration', 'Vibrazione al tocco', '', interr(true)) + riga('do_not_disturb_on', 'Non disturbare', 'Disattivato', interr(false))],
         7: ['Sfondo e stile', () => `<div class="sec">Colori dello sfondo</div><div class="chips">${['#e8a3b5', '#a8c7fa', '#c4eed0', '#ffdcc1', '#e6dfff'].map(c => `<button style="width:46px;height:46px;border-radius:50%;background:${c};flex:none"></button>`).join('')}</div>` + riga('dark_mode', 'Tema scuro', 'Attivo', interr(true)) + riga('format_size', 'Dimensioni del testo', 'Predefinite')],
-        8: ['Sicurezza e privacy', () => riga('lock', 'Blocco schermo', S().opz.pin ? 'PIN' : 'Scorrimento') + riga('fingerprint', 'Sblocco con impronta', '1 impronta registrata') + riga('location_searching', 'Trova il mio dispositivo', 'Attivo') + riga('shield', 'Controllo di sicurezza', 'Nessun problema rilevato') + riga('password', 'Gestore delle password', 'Richiede la verifica del titolare')],
+        8: ['Sicurezza e privacy', () => riga('lock', 'Blocco schermo', SYS.pinAttivo() ? 'PIN' : 'Scorrimento') + riga('fingerprint', 'Sblocco con impronta', '1 impronta registrata') + riga('location_searching', 'Trova il mio dispositivo', 'Attivo') + riga('shield', 'Controllo di sicurezza', 'Nessun problema rilevato') + riga('password', 'Gestore delle password', 'Richiede la verifica del titolare')],
         10: ['Account', () => riga('account_circle', Pp.nome, Pp.mail) + riga('sync', 'Sincronizzazione automatica', 'Contatti, calendario, foto', interr(true)) + riga('person_add', 'Aggiungi account', '')],
       };
       const sotto = i => { const e2 = schermata(win, tb(PAGINE[i][0]) + `<div class="body">${PAGINE[i][1]()}</div>`); $$('[data-sw]', e2).forEach(b => b.onclick = () => b.classList.toggle('on')); };
@@ -977,7 +977,7 @@ ${[['Numero di telefono', Pp.numero], ['Modello', 'Pixel 8 (GKWS6)'], ['Versione
 <p>«Solo ricerca» è la regola del documento: le app mostrano solo ciò che è stato trovato con la ricerca, max 3 risultati, <b>${s.limite}</b> ricerche per round (usate in questo round: ${SYS.ricercheUsate()}).</p>
 <div class="seg" style="margin-top:6px">${[3, 4, 6, 99].map(n => `<button data-l="${n}" class="${s.limite === n ? 'on' : ''}">${n === 99 ? '∞' : n}</button>`).join('')}</div>
 <h3>Opzioni</h3>${tg('oraViva', 'Orologio che scorre', "L'ora avanza in tempo reale dentro il round")}${tg('appuntoDario', 'Appunto di Dario (opzione B del round 3)', 'Al round 3 compare una metà del foglietto del patto su ciascun telefono')}${tg('videoRomina', 'Video dei calici anche sul telefono di Romina', 'Così anche i Montecchi vedono le mani sui calici. Spento: il video è solo sul telefono di Angelo')}
-<div class="sw"><div>PIN di blocco schermo<small>${s.opz.pin ? 'Attivo: ' + s.opz.pin : 'Nessuno: basta scorrere'}</small></div><button class="chip" data-pin>${s.opz.pin ? 'Togli' : 'Imposta'}</button></div>
+<div class="sw"><div>PIN di blocco schermo<small>${s.opz.pin ? 'Attivo: ' + s.opz.pin : SYS.pinAttivo() ? 'Attivo: il PIN di questo telefono' : 'Nessuno: basta scorrere'}</small></div><button class="chip" data-pin>${SYS.pinAttivo() ? 'Togli' : 'Imposta'}</button></div>
 <h3>Azioni</h3><button class="btn" data-a="rivela">Rivela tutto (modalità ricerca)</button><button class="btn" data-a="azzera">Azzera ricerche del round</button><button class="btn" data-a="notifiche">Rigenera notifiche</button><button class="btn" data-a="blocca">Blocca lo schermo e consegna</button><button class="btn" data-a="tv">Apri lucchetto della lettera 12 (TV)</button><button class="btn" data-a="riserva">Apri la riserva stampabile</button><button class="btn d" data-a="cambia">Cambia telefono / reset completo</button>
 <p style="margin-top:20px">Regia: tieni premuto l'orologio in alto 3 secondi, oppure Impostazioni › Informazioni › tocca 7 volte «Numero build». PIN 2512.</p></div>`);
       const rifai = () => { SYS.ridisegna(win, () => APPS.regia.apri(win)); SYS.aggiornaHome(); };
@@ -985,7 +985,7 @@ ${[['Numero di telefono', Pp.numero], ['Modello', 'Pixel 8 (GKWS6)'], ['Versione
       $$('[data-m]', el).forEach(b => b.onclick = () => { s.modo = b.dataset.m; SYS.save(); rifai(); SYS.aggiornaHome(); });
       $$('[data-l]', el).forEach(b => b.onclick = () => { s.limite = +b.dataset.l; SYS.save(); rifai(); });
       $$('[data-o]', el).forEach(b => b.onclick = () => { s.opz[b.dataset.o] = !s.opz[b.dataset.o]; if (b.dataset.o === 'oraViva') s.inizio[s.round] = Date.now(); SYS.save(); rifai(); });
-      $('[data-pin]', el).onclick = () => { if (s.opz.pin) { s.opz.pin = ''; SYS.save(); rifai(); return; } const ov = overlay(win, `<h3>PIN di blocco</h3><p>4 cifre. Per sbloccare i giocatori dovranno conoscerlo.</p><input inputmode="numeric" maxlength="6"><div class="acts"><button data-x>Annulla</button><button data-ok>Salva</button></div>`, 'dialog'); $('[data-x]', ov).onclick = () => ov.chiudi(); $('[data-ok]', ov).onclick = () => { s.opz.pin = $('input', ov).value.replace(/\D/g, ''); SYS.save(); ov.chiudi(); rifai(); }; };
+      $('[data-pin]', el).onclick = () => { if (SYS.pinAttivo()) { s.opz.pin = ''; s.opz.pinFisso = false; SYS.save(); rifai(); return; } const ov = overlay(win, `<h3>PIN di blocco</h3><p>4 cifre. Per sbloccare i giocatori dovranno conoscerlo.</p><input inputmode="numeric" maxlength="6"><div class="acts"><button data-x>Annulla</button><button data-ok>Salva</button></div>`, 'dialog'); $('[data-x]', ov).onclick = () => ov.chiudi(); $('[data-ok]', ov).onclick = () => { s.opz.pin = $('input', ov).value.replace(/\D/g, ''); SYS.save(); ov.chiudi(); rifai(); }; };
       $$('[data-a]', el).forEach(b => b.onclick = () => {
         const a = b.dataset.a;
         if (a === 'rivela') { s.modo = 'libero'; SYS.save(); toast('Telefono libero'); rifai(); }
