@@ -4,7 +4,14 @@ const BUSTE = {};
 const BASE = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
 const sost = o => JSON.parse(JSON.stringify(o).split('{{URL}}').join(BASE));
 async function leggiJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
-async function buste(id) { if (!BUSTE[id]) BUSTE[id] = await leggiJson('dati/' + id + '.json'); return BUSTE[id]; }
+async function buste(id) {
+  if (!BUSTE[id]) {
+    let d = null;   // la scheda tradotta, se c'è (quelle di regia restano in italiano)
+    if (LINGUA !== 'it') { try { d = await leggiJson('dati/' + LINGUA + '/' + id + '.json'); } catch (e) {} }
+    BUSTE[id] = d || await leggiJson('dati/' + id + '.json');
+  }
+  return BUSTE[id];
+}
 async function caricaVolti(kv) {
   const v = await leggiJson('dati/volti.json');
   const chiave = await crypto.subtle.importKey('raw', b64(kv), 'AES-GCM', false, ['decrypt']);
@@ -22,11 +29,11 @@ document.addEventListener('submit', async ev => {
   const f = ev.target.closest && ev.target.closest('.volti-form'); if (!f) return;
   ev.preventDefault();
   const err = f.querySelector('.errore'), btn = f.querySelector('button'), campo = f.querySelector('input');
-  if (!norm(campo.value)) { err.textContent = 'Scrivi la password.'; return; }
-  btn.disabled = true; err.textContent = ''; btn.textContent = 'Controllo…';
+  if (!norm(campo.value)) { err.textContent = T('Scrivi la password.'); return; }
+  btn.disabled = true; err.textContent = ''; btn.textContent = T('Controllo…');
   try { await sbloccaVolti(campo.value); campo.value = ''; }
-  catch (e) { err.textContent = e.message === 'rete' ? 'Non riesco a collegarmi: controlla la connessione e riprova.' : 'Password sbagliata: controlla di averla copiata tutta.'; }
-  btn.disabled = false; btn.textContent = 'Mostra i volti';
+  catch (e) { err.textContent = e.message === 'rete' ? T('Non riesco a collegarmi: controlla la connessione e riprova.') : T('Password sbagliata: controlla di averla copiata tutta.'); }
+  btn.disabled = false; btn.textContent = T('Mostra i volti');
 });
 const GIRI = 150000;
 
@@ -40,6 +47,64 @@ const memoria = {
   set(k, v) { try { localStorage.setItem('mac.' + k, v); } catch (e) {} },
   del(k) { try { localStorage.removeItem('mac.' + k); } catch (e) {} }
 };
+
+/* ---------- lingua: italiano (testo di partenza), inglese, spagnolo ---------- */
+const LINGUE = ['it', 'en', 'es'];
+const ARRIVO = location.hash;
+let LINGUA = 'it', PACCO = null, DIZ = {};
+const T = (s, ...a) => (DIZ[s] || s).replace(/\{(\d)\}/g, (_, i) => a[i]);
+(function () {
+  const u = new URL(location.href), q = u.searchParams.get('lang');
+  if (LINGUE.includes(q)) {
+    LINGUA = q; memoria.set('lingua', q);
+    if (memoria.get('lingua') === q) { u.searchParams.delete('lang'); try { history.replaceState(null, '', u.href); } catch (e) {} }
+  } else if (LINGUE.includes(memoria.get('lingua'))) LINGUA = memoria.get('lingua');
+})();
+function traduciPagina() {
+  const nodi = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) nodi.push(w.currentNode);
+  nodi.forEach(n => {
+    if (n.parentElement.closest('svg, script')) return;
+    const t = DIZ[n.nodeValue.replace(/\s+/g, ' ').trim()];
+    if (t) n.nodeValue = n.nodeValue.match(/^\s*/)[0] + t + n.nodeValue.match(/\s*$/)[0];
+  });
+  $$('[placeholder], [aria-label], [alt]').forEach(el => ['placeholder', 'aria-label', 'alt'].forEach(a => { const v = el.getAttribute(a); if (v && DIZ[v]) el.setAttribute(a, DIZ[v]); }));
+  $('.biglietto').insertAdjacentHTML('afterend', `<details class="trad-biglietto"><summary>${esc(PACCO.biglietto_titolo)}</summary><p>${esc(PACCO.biglietto)}</p></details>`);
+  $('#v-home .azioni').insertAdjacentHTML('beforebegin', `<p class="nota-lingua">${esc(PACCO.nota)}</p>`);
+  document.documentElement.lang = LINGUA;
+  document.title = PACCO.titolo;
+}
+async function caricaLingua() {
+  if (LINGUA !== 'it') {
+    try { PACCO = await leggiJson('lingue/' + LINGUA + '.json'); DIZ = PACCO.testi; traduciPagina(); }
+    catch (e) { LINGUA = 'it'; PACCO = null; DIZ = {}; }
+  }
+  document.documentElement.classList.remove('traduco');
+  $$('.lingue [data-lingua]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lingua === LINGUA));
+}
+// Se il telefono non è in italiano e nessuno ha ancora scelto, si propone la lingua senza imporla.
+function suggerisciLingua() {
+  if (memoria.get('lingua')) return;
+  const tel = String((navigator.languages || [])[0] || navigator.language || 'it').slice(0, 2).toLowerCase();
+  if (tel === 'it') return;
+  const l = tel === 'es' ? 'es' : 'en', box = $('#suggerisci');
+  box.innerHTML = `<button type="button" data-lingua="${l}" lang="${l}">${l === 'es' ? 'Léelo en español' : 'Read it in English'}</button><button type="button" data-chiudi lang="${l}" aria-label="${l === 'es' ? 'Seguir en italiano' : 'Keep Italian'}">×</button>`;
+  box.hidden = false;
+}
+function cambiaLingua(l) {
+  if (l === LINGUA) { memoria.set('lingua', l); $('#suggerisci').hidden = true; return; }
+  const u = new URL(location.href);
+  u.searchParams.set('lang', l);
+  // chi è arrivato con il link dell'invito non deve perdere il codice cambiando lingua
+  if (u.hash && ARRIVO.startsWith(u.hash + '-') && !memoria.get('codice.' + u.hash.slice(1))) u.hash = ARRIVO;
+  location.replace(u.href);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lingua]');
+  if (b) { cambiaLingua(b.dataset.lingua); return; }
+  if (e.target.closest('[data-chiudi]')) { memoria.set('lingua', 'it'); $('#suggerisci').hidden = true; }
+});
+
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
@@ -53,10 +118,10 @@ async function apri(pacco, frase) {
 
 async function copia(testo, bottone) {
   const prima = bottone.textContent;
-  try { await navigator.clipboard.writeText(testo); bottone.textContent = 'Copiato ✓'; }
+  try { await navigator.clipboard.writeText(testo); bottone.textContent = T('Copiato ✓'); }
   catch (e) {
     const t = document.createElement('textarea'); t.value = testo; t.rows = 6; t.readOnly = true;
-    bottone.insertAdjacentElement('afterend', t); t.select(); bottone.textContent = 'Selezionato: copia a mano';
+    bottone.insertAdjacentElement('afterend', t); t.select(); bottone.textContent = T('Selezionato: copia a mano');
   }
   setTimeout(() => bottone.textContent = prima, 2500);
 }
@@ -75,10 +140,10 @@ function elenco() {
   const riga = p => `<a class="voce" href="#${p.id}">${sigillo(p)}<div><strong>${esc(p.nome)} ${esc(p.cognome)}</strong><span>${esc(p.legame)}</span></div></a>`;
   $('#elenco').innerHTML = ['M', 'C'].map(f => {
     const suoi = PERSONE.filter(p => p.fam === f);
-    const gruppi = [['Chi tiene le fila', suoi.filter(p => CAPI.includes(p.id))],
-      ['Gli eredi', suoi.filter(p => EREDI.includes(p.id))],
-      ['Intorno a loro', suoi.filter(p => !CAPI.includes(p.id) && !EREDI.includes(p.id))]];
-    return `<div class="famiglia ${f}"><h3>${FAM[f]}</h3><span>indagano sui ${FAM[f === 'M' ? 'C' : 'M']}</span></div><p class="casato">${CASATI[f]}</p>` +
+    const gruppi = [[T('Chi tiene le fila'), suoi.filter(p => CAPI.includes(p.id))],
+      [T('Gli eredi'), suoi.filter(p => EREDI.includes(p.id))],
+      [T('Intorno a loro'), suoi.filter(p => !CAPI.includes(p.id) && !EREDI.includes(p.id))]];
+    return `<div class="famiglia ${f}"><h3>${FAM[f]}</h3><span>${T('indagano sui {0}', FAM[f === 'M' ? 'C' : 'M'])}</span></div><p class="casato">${T(CASATI[f])}</p>` +
       gruppi.map(([t, v]) => `<h4 class="gruppo">${t}</h4>${v.map(riga).join('')}`).join('');
   }).join('');
 }
@@ -111,16 +176,16 @@ const LETT_META = [["Prima", "house-keys"], ["Seconda", "medicines"], ["Terza", 
 const ANGOLI = [-9, 7, -4, 11, -6, 5, -12, 8, -3];
 function lettere() {
   $('#fascicolo').innerHTML = LETTERE.map(([n, q, a, t]) => {
-    const [ord, ic] = LETT_META[n - 1], k = (n - 1) / 12;
+    const L = PACCO && PACCO.lettere[n - 1], [ordIt, ic] = LETT_META[n - 1], k = (n - 1) / 12, ord = L ? L.ordine : ordIt;
     const carta = `rgb(${Math.round(241 - 20 * k)},${Math.round(229 - 26 * k)},${Math.round(203 - 38 * k)})`;
     const stile = `--carta:${carta};--fa:${ANGOLI[n - 1]}deg;--r:${n % 2 ? -.5 : .45}deg;--m1x:${14 + (n * 17) % 26}%;--m1y:${14 + (n * 29) % 30}%;--m2x:${60 + (n * 13) % 32}%;--m2y:${58 + (n * 23) % 30}%`;
-    const a2 = a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a;
+    const a2 = PACCO ? PACCO.destinatari[a] : a.startsWith('entrambe') ? 'A ' + a : 'Alla famiglia ' + a;
     return `<article class="perg lettera" style="${stile}"><svg class="ic filigrana" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-${ic}"/></svg>`
       + `<div class="intesta"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-${ic}"/></svg><h4 class="ord">${ord}</h4></div>`
-      + `<div class="meta"><span>N. ${n} · ${esc(q)}</span><span>${esc(a2)}</span></div>`
-      + t.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')
-      + `<div class="firma"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-raven"/></svg><span>IL CORVO</span></div></article>`
-      + `<p class="seguito">${esc(SEGUITO[n - 1])}</p>`;
+      + `<div class="meta"><span>N. ${n} · ${esc(L ? L.quando : q)}</span><span>${esc(a2)}</span></div>`
+      + (L ? L.testo : t).split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')
+      + `<div class="firma"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-raven"/></svg><span>${esc(PACCO ? PACCO.firma : 'IL CORVO')}</span></div></article>`
+      + `<p class="seguito">${esc(L ? L.seguito : SEGUITO[n - 1])}</p>`;
   }).join('');
 }
 /*FINE-LETTERE-JS*/
@@ -135,8 +200,8 @@ function taccuino() {
   $('#teoria').value = tac.teoria || '';
   $('#sospetti').innerHTML = sospettabili().map(p => { const s = tac[p.id] || {}; return `
     <div class="sosp" data-id="${p.id}"><header><b>${esc(p.nome)}${p.nome === 'Valeria' ? ' ' + esc(p.cognome) : ''}</b><small>${FAM[p.fam]}</small></header>
-    <div class="toggle">${VOCI.map(v => `<button type="button" data-v="${v}" aria-pressed="${!!(s.v && s.v[v])}">${v}</button>`).join('')}</div>
-    <textarea rows="1" placeholder="Appunti" aria-label="Appunti su ${esc(p.nome)}">${esc(s.n || '')}</textarea></div>`; }).join('');
+    <div class="toggle">${VOCI.map(v => `<button type="button" data-v="${v}" aria-pressed="${!!(s.v && s.v[v])}">${T(v)}</button>`).join('')}</div>
+    <textarea rows="1" placeholder="${T('Appunti')}" aria-label="${T('Appunti su {0}', esc(p.nome))}">${esc(s.n || '')}</textarea></div>`; }).join('');
 }
 $('#sospetti').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
@@ -146,13 +211,13 @@ $('#sospetti').addEventListener('click', e => {
 $('#sospetti').addEventListener('input', e => { const id = e.target.closest('.sosp').dataset.id; (tac[id] || (tac[id] = {})).n = e.target.value; salvaTac(); });
 $('#teoria').addEventListener('input', e => { tac.teoria = e.target.value; salvaTac(); });
 $('#copia-tac').addEventListener('click', e => {
-  const righe = sospettabili().map(p => { const s = tac[p.id]; if (!s) return ''; const v = VOCI.filter(x => s.v && s.v[x]); if (!v.length && !s.n) return ''; return `• ${p.nome}${p.nome === 'Valeria' ? ' ' + p.cognome : ''}: ${v.join(', ')}${s.n ? ' — ' + s.n : ''}`; }).filter(Boolean);
-  copia('I miei sospetti\n' + (tac.teoria ? tac.teoria + '\n' : '') + righe.join('\n'), e.target);
+  const righe = sospettabili().map(p => { const s = tac[p.id]; if (!s) return ''; const v = VOCI.filter(x => s.v && s.v[x]); if (!v.length && !s.n) return ''; return `• ${p.nome}${p.nome === 'Valeria' ? ' ' + p.cognome : ''}: ${v.map(x => T(x)).join(', ')}${s.n ? ' — ' + s.n : ''}`; }).filter(Boolean);
+  copia(T('I miei sospetti') + '\n' + (tac.teoria ? tac.teoria + '\n' : '') + righe.join('\n'), e.target);
 });
 let confermaSvuota = 0;
 $('#svuota-tac').addEventListener('click', e => {
-  if (!confermaSvuota) { e.target.textContent = 'Sicuro? Tocca ancora'; confermaSvuota = setTimeout(() => { confermaSvuota = 0; e.target.textContent = 'Svuota'; }, 3000); return; }
-  clearTimeout(confermaSvuota); confermaSvuota = 0; e.target.textContent = 'Svuota';
+  if (!confermaSvuota) { e.target.textContent = T('Sicuro? Tocca ancora'); confermaSvuota = setTimeout(() => { confermaSvuota = 0; e.target.textContent = T('Svuota'); }, 3000); return; }
+  clearTimeout(confermaSvuota); confermaSvuota = 0; e.target.textContent = T('Svuota');
   Object.keys(tac).forEach(k => delete tac[k]); salvaTac(); taccuino();
 });
 
@@ -165,28 +230,28 @@ function pagina(p) {
   const mio = ++giro;
   const el = $('#v-persona');
   const nome = p.nome + ' ' + p.cognome;
-  el.innerHTML = `<a class="indietro" href="#famiglie">← Tutti i personaggi</a>
+  el.innerHTML = `<a class="indietro" href="#famiglie">${T('← Tutti i personaggi')}</a>
     <div class="testa">${sigillo(p, 'grande')}<h2>${esc(nome)}</h2><div class="ruolo">${esc(p.ruolo)}</div>
-    <span class="chip ${p.fam}">${FAM[p.fam]} · indaga sui ${FAM[p.fam === 'M' ? 'C' : 'M']}</span><div class="motto">«${esc(p.motto)}»</div></div>
-    <div class="card"><h3 style="margin-top:0">Quello che sanno tutti</h3>${p.pubblico.map(x => `<p>${esc(x)}</p>`).join('')}</div>
+    <span class="chip ${p.fam}">${FAM[p.fam]} · ${T('indaga sui {0}', FAM[p.fam === 'M' ? 'C' : 'M'])}</span><div class="motto">«${esc(p.motto)}»</div></div>
+    <div class="card"><h3 style="margin-top:0">${T('Quello che sanno tutti')}</h3>${p.pubblico.map(x => `<p>${esc(x)}</p>`).join('')}</div>
     <div id="privata">
       <form class="serratura" autocomplete="off">
-        <div class="cera"></div><h3 style="margin:0 0 4px">La scheda segreta di ${esc(p.nome)}</h3>
-        <p>Sei tu? Scrivi il tuo codice personale.</p>
-        <input name="codice" aria-label="Codice personale" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CODICE">
-        <button class="btn" type="submit">Apri la mia scheda</button>
+        <div class="cera"></div><h3 style="margin:0 0 4px">${T('La scheda segreta di {0}', esc(p.nome))}</h3>
+        <p>${T('Sei tu? Scrivi il tuo codice personale.')}</p>
+        <input name="codice" aria-label="${T('Codice personale')}" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="${T('CODICE')}">
+        <button class="btn" type="submit">${T('Apri la mia scheda')}</button>
         <div class="errore" role="alert"></div>
       </form>
     </div>`;
   const form = $('form', el);
   const prova = async (codice, silenzioso) => {
     const err = $('.errore', form), btn = $('button', form);
-    if (!window.crypto || !crypto.subtle) { err.textContent = 'Questo browser non riesce ad aprire la scheda: prova con Chrome o Safari aggiornati.'; return; }
-    btn.disabled = true; btn.textContent = 'Rompo il sigillo…';
+    if (!window.crypto || !crypto.subtle) { err.textContent = T('Questo browser non riesce ad aprire la scheda: prova con Chrome o Safari aggiornati.'); return; }
+    btn.disabled = true; btn.textContent = T('Rompo il sigillo…');
     try {
       let pacchi;
       try { pacchi = await buste(p.id); }
-      catch (e) { if (mio === giro) { err.textContent = silenzioso ? '' : 'Non riesco a scaricare la scheda: controlla la connessione e riprova.'; btn.disabled = false; btn.textContent = 'Apri la mia scheda'; } return; }
+      catch (e) { if (mio === giro) { err.textContent = silenzioso ? '' : T('Non riesco a scaricare la scheda: controlla la connessione e riprova.'); btn.disabled = false; btn.textContent = T('Apri la mia scheda'); } return; }
       const s = sost(await apri(pacchi.s, norm(codice)));
       if (mio !== giro) return;
       if (s.kv) {
@@ -198,8 +263,8 @@ function pagina(p) {
       s.regia ? schedaRegia(p, s, norm(codice)) : scheda(p, s, norm(codice), mio);
     } catch (e) {
       if (mio !== giro) return;
-      if (silenzioso) memoria.del('codice.' + p.id); else err.textContent = 'Il sigillo non si rompe: codice sbagliato.';
-      btn.disabled = false; btn.textContent = 'Apri la mia scheda';
+      if (silenzioso) memoria.del('codice.' + p.id); else err.textContent = T('Il sigillo non si rompe: codice sbagliato.');
+      btn.disabled = false; btn.textContent = T('Apri la mia scheda');
     }
   };
   form.addEventListener('submit', e => { e.preventDefault(); const v = form.codice.value; if (norm(v)) prova(v); });
@@ -212,9 +277,9 @@ function vaiA(el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function indice(voci) { return `<div class="indice">${voci.map(([id, t]) => `<button type="button" data-vai="${id}">${t}</button>`).join('')}</div>`; }
 function carteHtml(c) {
   const una = (tipo, a) => `<div class="carte">${a.map(([n, d]) => `<div class="carta"><i>${tipo}</i><b>${esc(n)}</b><span>«${esc(d)}»</span></div>`).join('')}</div>`;
-  return una('Mezzo', c.mezzo) + una('Traccia', c.traccia);
+  return una(T('Mezzo'), c.mezzo) + una(T('Traccia'), c.traccia);
 }
-function chiudiScheda(p) { return `<div class="azioni"><button class="btn alt piccolo" type="button" data-esci="${p.id}">Chiudi e dimentica il codice su questo telefono</button></div>`; }
+function chiudiScheda(p) { return `<div class="azioni"><button class="btn alt piccolo" type="button" data-esci="${p.id}">${T('Chiudi e dimentica il codice su questo telefono')}</button></div>`; }
 
 const NOMI_BUSTE = [
   ['sera', 'La busta del gioco', 'Si apre il giorno prima, con la parola della regia'],
@@ -226,19 +291,19 @@ const NOMI_BUSTE = [
 
 function scheda(p, s, codice, mio) {
   const el = $('#privata');
-  el.innerHTML = indice([['p-breve', 'In breve'], ['p-sei', 'Chi sei'], ['p-segreto', 'Segreto'], ['p-sai', 'Cosa sai'], ['p-persone', 'Persone'], ['p-recita', 'Recitare'], ['p-vesti', 'Vestirsi'], ['p-domande', 'Interrogatorio'], ['p-carte', 'Carte'], ['p-buste', 'Buste']]) + `
-    <div class="card parte segreto" id="p-breve"><h3 style="margin-top:0">In poche parole</h3><div class="velo"><dl class="breve">${s.breve.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${esc(t)}</dd>`).join('')}</dl></div><button type="button" class="scopri"><span>Sono solo: mostra</span></button></div>
-    <div class="card parte" id="p-sei"><h3 style="margin-top:0">Chi sei</h3>${s.sei.map(x => `<p>${esc(x)}</p>`).join('')}</div>
-    <div class="card parte segreto" id="p-segreto"><h3 style="margin-top:0">Il tuo segreto</h3><div class="velo">${s.segreto.map(x => `<p>${esc(x)}</p>`).join('')}</div><button type="button" class="scopri"><span>Sono solo: mostra il segreto</span></button></div>
-    <div class="card parte" id="p-sai"><h3 style="margin-top:0">Che cosa sai</h3>${testo(s.sai)}<h3>Che cosa non sai</h3>${testo(s.nonsai)}<h3>Che cosa vuoi oggi</h3>${testo(s.vuoi)}</div>
-    <div class="card parte" id="p-persone"><h3 style="margin-top:0">Le persone che contano per te</h3>${s.persone.map(([id, t]) => { const q = chi(id); return `<div class="persona">${sigillo(q)}<div><b>${esc(q.nome)} ${esc(q.cognome)}</b>${esc(t)}</div></div>`; }).join('')}</div>
-    <div class="card parte" id="p-recita"><h3 style="margin-top:0">Come recitarlo</h3>${testo(s.recita)}<h3>Frasi da usare</h3><ul class="frasi">${s.frasi.map(x => `<li>«${esc(x)}»</li>`).join('')}</ul></div>
-    <div class="card parte" id="p-vesti"><h3 style="margin-top:0">Cosa indossare e portare</h3>${lista(s.indossa)}</div>
-    <div class="card parte" id="p-domande"><h3 style="margin-top:0">Se ti chiedono…</h3>${s.domande.map(([q, a]) => `<div class="qa"><b>${esc(q)}</b>${esc(a)}</div>`).join('')}</div>
-    <div class="card parte" id="p-carte"><h3 style="margin-top:0">Le tue quattro carte</h3><p>Le terrai scoperte davanti a te, e chiunque potrà leggerle e chiedertene conto. Se in un telefono o nel video compare qualcosa che somiglia a una carta, guarda chi ce l'ha davanti. Sotto ogni carta trovi come spiegarla.</p>${carteHtml(s.carte)}</div>
-    <div class="parte" id="p-buste"><h2 style="margin-top:22px">Le buste sigillate</h2><p>Si aprono una alla volta, con la parola che dirà la regia.</p>
-    ${NOMI_BUSTE.map(([k, t, q]) => `<div class="busta" data-busta="${k}"><div class="cera"></div><h3>${t}</h3><div class="quando">${q}</div>
-      <form autocomplete="off"><input name="parola" aria-label="Parola della regia per: ${t}" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="PAROLA"><button class="btn piccolo" type="submit">Rompi il sigillo</button><div class="errore" role="alert"></div></form></div>`).join('')}</div>
+  el.innerHTML = indice([['p-breve', 'In breve'], ['p-sei', 'Chi sei'], ['p-segreto', 'Segreto'], ['p-sai', 'Cosa sai'], ['p-persone', 'Persone'], ['p-recita', 'Recitare'], ['p-vesti', 'Vestirsi'], ['p-domande', 'Interrogatorio'], ['p-carte', 'Carte'], ['p-buste', 'Buste']].map(([id, t]) => [id, T(t)])) + `
+    <div class="card parte segreto" id="p-breve"><h3 style="margin-top:0">${T('In poche parole')}</h3><div class="velo"><dl class="breve">${s.breve.map(([q, t]) => `<dt>${esc(q)}</dt><dd>${esc(t)}</dd>`).join('')}</dl></div><button type="button" class="scopri"><span>${T('Sono solo: mostra')}</span></button></div>
+    <div class="card parte" id="p-sei"><h3 style="margin-top:0">${T('Chi sei')}</h3>${s.sei.map(x => `<p>${esc(x)}</p>`).join('')}</div>
+    <div class="card parte segreto" id="p-segreto"><h3 style="margin-top:0">${T('Il tuo segreto')}</h3><div class="velo">${s.segreto.map(x => `<p>${esc(x)}</p>`).join('')}</div><button type="button" class="scopri"><span>${T('Sono solo: mostra il segreto')}</span></button></div>
+    <div class="card parte" id="p-sai"><h3 style="margin-top:0">${T('Che cosa sai')}</h3>${testo(s.sai)}<h3>${T('Che cosa non sai')}</h3>${testo(s.nonsai)}<h3>${T('Che cosa vuoi oggi')}</h3>${testo(s.vuoi)}</div>
+    <div class="card parte" id="p-persone"><h3 style="margin-top:0">${T('Le persone che contano per te')}</h3>${s.persone.map(([id, t]) => { const q = chi(id); return `<div class="persona">${sigillo(q)}<div><b>${esc(q.nome)} ${esc(q.cognome)}</b>${esc(t)}</div></div>`; }).join('')}</div>
+    <div class="card parte" id="p-recita"><h3 style="margin-top:0">${T('Come recitarlo')}</h3>${testo(s.recita)}<h3>${T('Frasi da usare')}</h3><ul class="frasi">${s.frasi.map(x => `<li>«${esc(x)}»</li>`).join('')}</ul></div>
+    <div class="card parte" id="p-vesti"><h3 style="margin-top:0">${T('Cosa indossare e portare')}</h3>${lista(s.indossa)}</div>
+    <div class="card parte" id="p-domande"><h3 style="margin-top:0">${T('Se ti chiedono…')}</h3>${s.domande.map(([q, a]) => `<div class="qa"><b>${esc(q)}</b>${esc(a)}</div>`).join('')}</div>
+    <div class="card parte" id="p-carte"><h3 style="margin-top:0">${T('Le tue quattro carte')}</h3><p>${T("Le terrai scoperte davanti a te, e chiunque potrà leggerle e chiedertene conto. Se in un telefono o nel video compare qualcosa che somiglia a una carta, guarda chi ce l'ha davanti. Sotto ogni carta trovi come spiegarla.")}</p>${carteHtml(s.carte)}</div>
+    <div class="parte" id="p-buste"><h2 style="margin-top:22px">${T('Le buste sigillate')}</h2><p>${T('Si aprono una alla volta, con la parola che dirà la regia.')}</p>
+    ${NOMI_BUSTE.map(([k, t, q]) => `<div class="busta" data-busta="${k}"><div class="cera"></div><h3>${T(t)}</h3><div class="quando">${T(q)}</div>
+      <form autocomplete="off"><input name="parola" aria-label="${T('Parola della regia per: {0}', T(t))}" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="${T('PAROLA')}"><button class="btn piccolo" type="submit">${T('Rompi il sigillo')}</button><div class="errore" role="alert"></div></form></div>`).join('')}</div>
     ${chiudiScheda(p)}`;
   $('#copri').classList.add('on');
   $$('.scopri', el).forEach(b => b.addEventListener('click', () => b.closest('.segreto').classList.add('aperto')));
@@ -254,7 +319,7 @@ function scheda(p, s, codice, mio) {
         div.insertAdjacentHTML('beforeend', `<div class="dentro">${contenutoBusta(k, b)}</div>`);
       } catch (e) {
         btn.disabled = false;
-        if (!silenzioso) err.textContent = 'Non è la parola giusta. Aspetta la regia.';
+        if (!silenzioso) err.textContent = T('Non è la parola giusta. Aspetta la regia.');
       }
     };
     form.addEventListener('submit', e => { e.preventDefault(); const v = form.parola.value; if (norm(v)) prova(v); });
@@ -265,13 +330,13 @@ function scheda(p, s, codice, mio) {
 
 function contenutoBusta(k, b) {
   const comune = `<div class="comune">${b.comune.map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
-  if (k === 'fine') return comune + `${racconto(b.verita)}<h3>La tua fine</h3><p><em>${esc(b.epilogo)}</em></p>
-    <details><summary>Il pomeriggio, minuto per minuto</summary>${b.cronologia.map(([q, t]) => `<p><b>${esc(q)}</b> · ${esc(t)}</p>`).join('')}</details>
-    <details><summary>Chi nascondeva che cosa</summary>${b.segreti.map(([n, t]) => `<p><b>${esc(n)}</b>: ${esc(t)}</p>`).join('')}</details>`;
+  if (k === 'fine') return comune + `${racconto(b.verita)}<h3>${T('La tua fine')}</h3><p><em>${esc(b.epilogo)}</em></p>
+    <details><summary>${T('Il pomeriggio, minuto per minuto')}</summary>${b.cronologia.map(([q, t]) => `<p><b>${esc(q)}</b> · ${esc(t)}</p>`).join('')}</details>
+    <details><summary>${T('Chi nascondeva che cosa')}</summary>${b.segreti.map(([n, t]) => `<p><b>${esc(n)}</b>: ${esc(t)}</p>`).join('')}</details>`;
   const teste = b.teste && b.teste.length ? `<div class="teste"><h3>${esc(b.teste[0])}</h3><p>${esc(b.teste[1])}</p><small>${esc(b.teste[2])}</small></div>` : '';
-  if (k !== 'sera') return comune + teste + `<h3 style="margin-top:0">Per te</h3>${testo(b.punti)}`;
-  return comune + `<h3 style="margin-top:0">Il tuo pomeriggio</h3><ul class="orari">${b.passi.map(([q, t]) => `<li${t.startsWith('LA VERITÀ') ? ' class="verita"' : ''}><b>${esc(q)}</b>${esc(t)}</li>`).join('')}</ul>
-    ${b.messaggi.length ? `<details><summary>Ripassa quello che hai scritto (${b.messaggi.length} messaggi)</summary><p>Oggi qualcuno potrebbe chiederti conto di ogni parola.</p>${b.messaggi.map(([d, dove, testo, mio]) => `<div class="msg${mio ? ' mio' : ''}"><small>${esc(d)} · ${esc(dove)}</small>${esc(testo)}</div>`).join('')}</details>` : ''}`;
+  if (k !== 'sera') return comune + teste + `<h3 style="margin-top:0">${T('Per te')}</h3>${testo(b.punti)}`;
+  return comune + `<h3 style="margin-top:0">${T('Il tuo pomeriggio')}</h3><ul class="orari">${b.passi.map(([q, t]) => `<li${/^(LA VERITÀ|TODAY'S TRUTH|LA VERDAD)/.test(t) ? ' class="verita"' : ''}><b>${esc(q)}</b>${esc(t)}</li>`).join('')}</ul>
+    ${b.messaggi.length ? `<details><summary>${T('Ripassa quello che hai scritto ({0} messaggi)', b.messaggi.length)}</summary><p>${T('Oggi qualcuno potrebbe chiederti conto di ogni parola.')}</p>${b.messaggi.map(([d, dove, testo, mio, originale]) => `<div class="msg${mio ? ' mio' : ''}"><small>${esc(d)} · ${esc(dove)}</small>${esc(testo)}${originale ? `<em class="orig" lang="it">${esc(originale)}</em>` : ''}</div>`).join('')}</details>` : ''}`;
 }
 
 /* ---------- scheda di regia ---------- */
@@ -382,7 +447,7 @@ function mostra() {
   $$('nav.barra a').forEach(a => a.classList.toggle('on', a.dataset.v === (p ? 'famiglie' : nome)));
   if (p) pagina(p); else { giro++; $('#v-persona').innerHTML = ''; }
   const io = chi(memoria.get('io'));
-  const m = $('#mia'); m.href = io ? '#' + io.id : '#famiglie'; m.textContent = io ? 'La scheda di ' + io.nome : 'Apri la mia scheda';
+  const m = $('#mia'); m.href = io ? '#' + io.id : '#famiglie'; m.textContent = io ? T('La scheda di {0}', io.nome) : T('Apri la mia scheda');
   scrollTo(0, 0);
 }
 addEventListener('hashchange', mostra);
@@ -413,14 +478,17 @@ function neve() {
 
 function consiglioTelefono() {
   const ua = navigator.userAgent || '';
-  const come = /iPhone|iPad|iPod/.test(ua) ? 'Tocca il tasto Condividi e poi «Aggiungi alla schermata Home»: si apre come un\'app a schermo intero.'
-    : /Android/.test(ua) ? 'Tocca i tre puntini del browser e poi «Installa app» (o «Aggiungi a schermata Home»): si apre come un\'app.'
-    : 'Su telefono puoi aggiungerlo alla schermata Home dal menu del browser, così si apre come un\'app.';
-  $('#tienilo-t').textContent = come + ' Apri la tua scheda una volta con la rete: poi resta sul telefono e si legge anche senza.';
+  const come = /iPhone|iPad|iPod/.test(ua) ? T('Tocca il tasto Condividi e poi «Aggiungi alla schermata Home»: si apre come un\'app a schermo intero.')
+    : /Android/.test(ua) ? T('Tocca i tre puntini del browser e poi «Installa app» (o «Aggiungi a schermata Home»): si apre come un\'app.')
+    : T('Su telefono puoi aggiungerlo alla schermata Home dal menu del browser, così si apre come un\'app.');
+  $('#tienilo-t').textContent = T('{0} Apri la tua scheda una volta con la rete: poi resta sul telefono e si legge anche senza.', come);
 }
 async function avvia() {
+  await caricaLingua();
+  suggerisciLingua();
   try { PERSONE = await leggiJson('dati/persone.json'); }
-  catch (e) { $('main').insertAdjacentHTML('afterbegin', '<p class="errore" role="alert" style="text-align:center;padding:24px 0">Non riesco a caricare i personaggi. Controlla la connessione e riprova.</p>'); return; }
+  catch (e) { $('main').insertAdjacentHTML('afterbegin', '<p class="errore" role="alert" style="text-align:center;padding:24px 0">' + T('Non riesco a caricare i personaggi. Controlla la connessione e riprova.') + '</p>'); return; }
+  if (PACCO) PERSONE.forEach(p => { ['ruolo', 'motto', 'legame'].forEach(k => p[k] = T(p[k])); p.pubblico = p.pubblico.map(x => T(x)); });
   const kv = memoria.get('kv');
   if (kv) { try { await caricaVolti(kv); } catch (e) {} }
   elenco(); lettere(); taccuino(); calici(); consiglioTelefono(); mostra(); neve();

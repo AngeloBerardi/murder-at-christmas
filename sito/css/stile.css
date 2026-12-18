@@ -212,3 +212,14 @@ nav.barra a{flex:1;max-width:110px;text-align:center;text-decoration:none;color:
 nav.barra a svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav.barra a.on{color:var(--gold)}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.8rem;text-align:center}
+/* lingua */
+.traduco main,.traduco nav.barra{visibility:hidden}
+.lingue{display:flex;justify-content:flex-end;gap:2px;margin:-24px -8px 6px 0}
+.lingue button{min-width:40px;min-height:36px;border-radius:999px;border:1px solid transparent;font-size:.76rem;letter-spacing:.08em;color:var(--muted)}
+.lingue button[aria-pressed=true]{color:var(--gold);border-color:var(--line);font-weight:600}
+#suggerisci{display:flex;justify-content:center;gap:4px;margin:0 0 14px}
+#suggerisci[hidden]{display:none}
+#suggerisci button{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:.3rem 1rem;color:var(--gold);font-size:.9rem;background:var(--bg2)}
+#suggerisci [data-chiudi]{min-width:40px;padding:0;color:var(--muted)}
+.nota-lingua{font-size:.88rem;color:var(--muted);text-align:center}
+.msg .orig{display:block;font-size:.84em;opacity:.65;margin-top:4px}
