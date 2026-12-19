@@ -50,7 +50,7 @@ Il link apre la ricerca su Wikimedia Commons: controlla la licenza della foto ch
 | `r-roma-notte.jpg` | Romina | 1 | Roma di notte. | [cerca](https://commons.wikimedia.org/w/index.php?search=Rome%20night%20rooftops&title=Special:MediaSearch&type=image) |
 | `a-sera.jpg` | Angelo | 1 | Viale Libia di giorno. | [cerca](https://commons.wikimedia.org/w/index.php?search=Viale%20Libia%20Roma&title=Special:MediaSearch&type=image) |
 | `a-calcetto.jpg` | Angelo | 1 | Campo da calcetto. | [cerca](https://commons.wikimedia.org/w/index.php?search=five-a-side%20football%20pitch&title=Special:MediaSearch&type=image) |
-| `a-scatola.jpg` | Angelo | 2 | **Essenziale.** Scatola di latta con lucchetto a combinazione. | [cerca](https://commons.wikimedia.org/w/index.php?search=tin%20box%20combination%20padlock&title=Special:MediaSearch&type=image) |
+| `a-scatola.jpg` | Angelo | 2 | **Essenziale.** Bauletto di legno con lucchetto a combinazione a 3 cifre. | [cerca](https://commons.wikimedia.org/w/index.php?search=tin%20box%20combination%20padlock&title=Special:MediaSearch&type=image) |
 | `r-auto.jpg` | Romina | 3 | **Essenziale.** Panda rossa di notte davanti al civico 62 (05/11). | [cerca](https://commons.wikimedia.org/w/index.php?search=red%20Fiat%20Panda%20night%20street&title=Special:MediaSearch&type=image) |
 | `a-posta.jpg` | Angelo | 2 | Auto grigia davanti alle Poste (Piazza Bologna). | [cerca](https://commons.wikimedia.org/w/index.php?search=grey%20car%20parked%20Piazza%20Bologna&title=Special:MediaSearch&type=image) |
 

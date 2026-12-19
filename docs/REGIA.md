@@ -13,7 +13,7 @@
 | Cosa | Valore | Dove lo trovano |
 |---|---|---|
 | PIN della lettera 12 (TV, `tv.html`) | **1912** | Telefono di Angelo, nota «Nonna», round 3 (parola: «nonna») |
-| Lucchetto della scatola di Dario | **4771** | **47** nel telefono di Romina (nota «Scatola D.»), **71** in quello di Angelo (nota «Scatola»), round 3 |
+| Lucchetto della scatola di Dario | **471** (3 cifre) | **47** nel telefono di Romina (nota «Scatola D.»), **1** in quello di Angelo (nota «Scatola»), round 3 |
 | Appunto nella scatola | «Gio 5/11 — I. → calice di A., G. → calice di R.» | Opzione B: Regia › «Appunto di Dario» lo fa comparire anche sul telefono di Romina |
 | Calici | Romina a un capo della fila, Angelo all'altro, ognuno col suo segnabicchiere (cartoncino col nome) | Nota «Calici 19/12», foto «I calici col nome» (`x-nomi`) |
 
